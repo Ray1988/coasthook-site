@@ -12,10 +12,12 @@
     (function () {
       var ua = navigator.userAgent || '';
       var isAndroid = /Android/i.test(ua);
-      var target = isAndroid
-        ? 'https://play.google.com/store/apps/details?id=com.onwatermarine.app'
-        : 'https://apps.apple.com/us/app/id6785412778';
-      window.location.replace(target);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isAndroid) {
+        window.location.replace('https://play.google.com/store/apps/details?id=com.onwatermarine.app');
+      } else if (isIOS) {
+        window.location.replace('https://apps.apple.com/us/app/id6785412778');
+      }
     })();
   </script>
   <style>
@@ -36,7 +38,7 @@
       border: 1px solid #26354D;
       border-radius: 16px;
       padding: 32px;
-      max-width: 420px;
+      max-width: 440px;
     }
     .btn {
       display: inline-block;
@@ -48,14 +50,35 @@
     }
     .ios { background: #38BDF8; color: #082F49; }
     .android { background: #0F172A; color: #F8FAFC; border: 1px solid #334155; }
+    .home {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #94A3B8;
+      text-decoration: none;
+    }
+    .home:hover { color: #38BDF8; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1 style="margin:0 0 10px;">CoastHook</h1>
-    <p style="color:#94A3B8;font-size:14px;margin:0 0 18px;">Redirecting you to the app store…</p>
-    <a class="btn ios" href="https://apps.apple.com/us/app/id6785412778">App Store (iOS)</a>
-    <a class="btn android" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app">Google Play</a>
+    <p id="status" style="color:#94A3B8;font-size:14px;margin:0 0 18px;">Choose your platform to download CoastHook:</p>
+    <div>
+      <a class="btn ios" href="https://apps.apple.com/us/app/id6785412778">App Store (iOS)</a>
+      <a class="btn android" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app">Google Play</a>
+    </div>
+    <a class="home" href="https://coasthook.com/">&larr; Learn more at coasthook.com</a>
   </div>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isMobile) {
+        var el = document.getElementById('status');
+        if (el) el.textContent = 'Redirecting you to the app store\u2026';
+      }
+    })();
+  </script>
 </body>
 </html>

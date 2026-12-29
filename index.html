@@ -13,7 +13,9 @@
   <meta property="og:description" content="32 Puget Sound &amp; Strait boat ramp launch forecasts, wind-vs-current chop, 30-second GPS Troll Speed Drift Check, WDFW creel stats, river flows, and piers." />
   <meta property="og:url" content="https://coasthook.com/" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
 
   <style>
     :root {
@@ -273,7 +275,40 @@
       gap: 18px;
       flex-wrap: wrap;
       padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
+    }
+    .ramp-photo-wrap {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 4px;
+      height: 255px;
+      background: #070F17;
+    }
+    @media (max-width: 600px) {
+      .ramp-photo-wrap { height: 195px; }
+    }
+    .ramp-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 63%;
+      display: block;
+    }
+    .ramp-photo-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 14px 10px;
+      background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #D6E2EE;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .ramp-flag-copy { max-width: 670px; }
     .flag-kicker {
@@ -540,29 +575,29 @@
         <!-- LIVE_PULSE_START -->
           <div class="pulse-head">
             <span class="pulse-dot"></span>
-            <span class="mono">LIVE LAUNCH &amp; WATER SNAPSHOT &middot; DEC 28, 9:32 PM PT</span>
+            <span class="mono">LIVE LAUNCH &amp; WATER SNAPSHOT &middot; DEC 29, 4:11 AM PT</span>
           </div>
-          <a class="pulse-row" href="/ramps/misery-point-seabeck/">
+          <a class="pulse-row" href="/ramps/brownsville-marina/">
             <div>
-              <div class="pulse-cat">Puget Sound Boat Launch &middot; Area 12</div>
-              <div class="pulse-title">Misery Point Boat Launch (Seabeck)</div>
-              <div class="pulse-sub mono">6:38a–9:48a &middot; 7–13 kt S &middot; Wind-Protected Ramp</div>
+              <div class="pulse-cat">Puget Sound Boat Launch &middot; Area 10</div>
+              <div class="pulse-title">Brownsville Marina Boat Launch</div>
+              <div class="pulse-sub mono">8:02a–11:42a &middot; 5–12 kt SSE &middot; Glass Water</div>
             </div>
-            <span class="pill">96 GLASS LAUNCH</span>
+            <span class="pill">98 GLASS LAUNCH</span>
           </a>
-          <a class="pulse-row" href="/ramps/ediz-hook-ramp/">
+          <a class="pulse-row" href="/ramps/port-angeles-boat-haven/">
             <div>
               <div class="pulse-cat">Strait &amp; San Juans Launch &middot; Area 6</div>
-              <div class="pulse-title">Ediz Hook Public Boat Launch</div>
-              <div class="pulse-sub mono">6:37a–9:24a &middot; 5 kt S &middot; Wind-Protected Ramp</div>
+              <div class="pulse-title">West Port Angeles Boat Haven</div>
+              <div class="pulse-sub mono">6:38a–10:18a &middot; 4–20 kt ESE &middot; Open Fetch</div>
             </div>
-            <span class="pill">96 GLASS LAUNCH</span>
+            <span class="pill pill-amber">59 MODERATE CHOP</span>
           </a>
-          <a class="pulse-row" href="/rivers/skykomish-goldbar/">
+          <a class="pulse-row" href="/rivers/green-auburn/">
             <div>
-              <div class="pulse-cat">Steelhead &amp; Salmon River &middot; Gold Bar</div>
-              <div class="pulse-title">Skykomish River</div>
-              <div class="pulse-sub mono">2,420 CFS &middot; Prime 1.5k–5.5k CFS</div>
+              <div class="pulse-cat">Steelhead &amp; Salmon River &middot; Auburn</div>
+              <div class="pulse-title">Green River</div>
+              <div class="pulse-sub mono">1,070 CFS &middot; Prime 600–2.5k CFS</div>
             </div>
             <span class="pill">DROPPING · PRIME</span>
           </a>
@@ -570,9 +605,9 @@
             <div>
               <div class="pulse-cat">Tonight Shore &amp; Squid Pier &middot; Area 11</div>
               <div class="pulse-title">Des Moines Marina Pier</div>
-              <div class="pulse-sub mono">6:30–8:45p &middot; 3 mph S</div>
+              <div class="pulse-sub mono">7:45–10:15p &middot; 5–13 mph SE</div>
             </div>
-            <span class="pill">90 PRIME</span>
+            <span class="pill">96 PRIME</span>
           </a>
           <!-- LIVE_PULSE_END -->
       </aside>
@@ -593,6 +628,14 @@
           </div>
           <a class="btn btn-secondary" href="/ramps/">All 32 Boat Ramps &rarr;</a>
         </div>
+
+        <figure class="ramp-photo-wrap">
+          <img src="/assets/don-armeni-5am-launch.jpg" alt="Pre-dawn salmon boat trailers lined up at Don Armeni Boat Ramp in West Seattle with the Seattle skyline across Elliott Bay" loading="eager" width="1440" height="1080" />
+          <figcaption class="ramp-photo-cap">
+            <span>DON ARMENI BOAT RAMP &middot; AREA 10 (WEST SEATTLE)</span>
+            <span>PRE-DAWN LAUNCH LINEUP ACROSS ELLIOTT BAY</span>
+          </figcaption>
+        </figure>
 
         <div class="ma-grid">
           <div class="ma-col">

@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
   <title>Skagit River Flow (CFS), Hydrograph &amp; Steelhead Level (Mount Vernon) | CoastHook</title>
-  <meta name="description" content="Live 15-min USGS river flow (13,900 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skagit River near Mount Vernon, WA." />
+  <meta name="description" content="Live 15-min USGS river flow (13,600 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skagit River near Mount Vernon, WA." />
   <link rel="canonical" href="https://coasthook.com/rivers/skagit-mtvernon/" />
   <meta property="og:title" content="Skagit River Flow (CFS), Hydrograph &amp; Steelhead Level (Mount Vernon) | CoastHook" />
-  <meta property="og:description" content="Live 15-min USGS river flow (13,900 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skagit River near Mount Vernon, WA." />
+  <meta property="og:description" content="Live 15-min USGS river flow (13,600 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skagit River near Mount Vernon, WA." />
   <meta property="og:url" content="https://coasthook.com/rivers/skagit-mtvernon/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,7 +21,7 @@
     {
       "@type": "Place",
       "name": "Skagit River",
-      "description": "Live 15-min USGS river flow (13,900 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skagit River near Mount Vernon, WA.",
+      "description": "Live 15-min USGS river flow (13,600 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skagit River near Mount Vernon, WA.",
       "url": "https://coasthook.com/rivers/skagit-mtvernon/",
       "address": {
         "@type": "PostalAddress",
@@ -49,7 +51,7 @@
           "name": "Is the Skagit River dropping or rising today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latest 15-minute USGS reading is 13,900 CFS at 14.01 ft (-6% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 8k\u201322k CFS."
+            "text": "Latest 15-minute USGS reading is 13,600 CFS at 13.9 ft (-6% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 8k\u201322k CFS."
           }
         },
         {
@@ -543,6 +545,38 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+.field-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0 6px;
+  height: 248px;
+  background: #070F17;
+}
+@media (max-width: 600px) { .field-photo { height: 190px; } }
+.field-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  display: block;
+}
+.field-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #D6E2EE;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body>
@@ -564,20 +598,20 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">83 GOOD</span>
+                  <span class="pill" id="live-status">71 GOOD</span>
                   <span class="meta-loc">Puget Sound &middot; Mount Vernon, WA</span>
                 </div>
                 <h1>Skagit River</h1>
                 <p class="lede">Live USGS discharge and river stage near Mount Vernon (USGS 12200500), benchmarked against the 8k–22k CFS steelhead and salmon flow band.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 28, 9:32 PM PT<br/>Mon 12/28</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 29, 4:11 AM PT<br/>Tue 12/29</div>
             </section>
-
+            
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Live USGS Discharge</div>
-                <div class="inst-v " id="live-window">13,900 CFS</div>
-                <div class="inst-s">Stage 14.01 ft (-6% in 24h)</div>
+                <div class="inst-v " id="live-window">13,600 CFS</div>
+                <div class="inst-s">Stage 13.9 ft (-6% in 24h)</div>
               </div>
               <div class="inst">
                 <div class="inst-k">24-Hour River Trend</div>
@@ -608,10 +642,10 @@ footer {
         <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">5.5k</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">15.3k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">25.1k</text>
         <rect x="52" y="41.2" width="610" height="96.39999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="41.2" x2="662" y2="41.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
         
-        <polyline points="52.0,88.1 66.9,88.7 81.8,89.4 96.6,89.4 111.5,87.4 126.4,88.7 141.3,90.1 156.1,90.8 171.0,90.8 185.9,91.5 200.8,92.9 215.7,93.6 230.5,92.9 245.4,91.5 260.3,94.9 275.2,97.0 290.0,97.0" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="290.0,97.0 304.9,93.6 319.8,92.9 334.7,94.2 349.6,95.6 364.4,94.9 379.3,94.2 394.2,101.1 409.1,114.9 424.0,114.2 438.8,112.2 453.7,111.5 468.6,110.8 483.5,110.8 498.3,112.8 513.2,115.6 528.1,118.4 543.0,121.1 557.9,120.4 572.7,115.6 587.6,117.0 602.5,118.4 617.4,119.7 632.2,120.4 647.1,121.1 662.0,112.8" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="290.0" y1="20" x2="290.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="290.0" cy="97.0" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="290.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
-        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="290.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="364.4" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/04</text>
+        <polyline points="52.0,89.4 65.9,89.4 79.7,87.4 93.6,89.4 107.5,90.8 121.3,90.8 135.2,91.5 149.0,92.2 162.9,92.9 176.8,93.6 190.6,90.8 204.5,93.6 218.4,96.3 232.2,97.0 246.1,97.7 260.0,98.4 273.8,99.1" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="273.8,99.1 287.7,92.9 301.5,94.2 315.4,95.6 329.3,94.9 343.1,94.2 357.0,101.1 370.9,114.9 384.7,114.2 398.6,112.2 412.5,111.5 426.3,110.8 440.2,110.8 454.0,112.8 467.9,115.6 481.8,118.4 495.6,121.1 509.5,120.4 523.4,115.6 537.2,117.0 551.1,118.4 565.0,119.7 578.8,120.4 592.7,121.1 606.5,112.8 620.4,94.2 634.3,90.8 648.1,90.8 662.0,90.8" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="273.8" y1="20" x2="273.8" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="273.8" cy="99.1" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="273.8" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="273.8" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/05</text>
       </svg>
     </div>
     <div class="chart-legend">
@@ -641,7 +675,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Mon 12/28 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">13,900 CFS</td><td>55% Rain</td><td><span class="pill">83 GOOD</span></td></tr><tr><td class="td-day">Tue 12/29</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">14,300 CFS</td><td>96% Rain</td><td><span class="pill pill-amber">58 FAIR</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">13,300 CFS</td><td>51% Rain</td><td><span class="pill">83 GOOD</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">11,800 CFS</td><td>Dry</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">11,200 CFS</td><td>Dry</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">11,200 CFS</td><td>Dry</td><td><span class="pill">EARLY · FAVORABLE</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">10,500 CFS</td><td>58% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr>
+                        <tr><td class="td-day">Tue 12/29 · Today</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">13,600 CFS</td><td>84% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">13,300 CFS</td><td>59% Rain</td><td><span class="pill">83 GOOD</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">11,800 CFS</td><td>Dry</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">11,200 CFS</td><td>Dry</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">11,200 CFS</td><td>Dry</td><td><span class="pill">EARLY · FAVORABLE</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">10,500 CFS</td><td>73% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">Morning Early</td><td class="td-mono">14,800 CFS</td><td>56% Rain</td><td><span class="pill pill-amber">EARLY · WATCH FLOW</span></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -654,7 +688,7 @@ footer {
                   <div class="panel-head"><h2>Gage &amp; Watershed Benchmarks</h2></div>
                   <ul class="kv-list">
                     <li><span class="kv-k">USGS Gage Reference</span><span class="kv-v mono">USGS 12200500</span></li>
-                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">14.01 ft (13,900 CFS)</span></li>
+                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">13.9 ft (13,600 CFS)</span></li>
                     <li><span class="kv-k">Green Water Band</span><span class="kv-v mono">8k–22k CFS</span></li>
                     <li><span class="kv-k">High / Muddy Threshold</span><span class="kv-v mono">28,000 CFS</span></li>
                     <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">830</span></li>
@@ -686,7 +720,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Skagit River</h2></div>
-              <div class="qa-item"><h3>What CFS flow fishes best on the Skagit River?</h3><p>On the Skagit River at Mount Vernon (USGS 12200500), bank and drift-boat anglers typically look for flows inside 8k–22k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 28,000 CFS.</p></div><div class="qa-item"><h3>Is the Skagit River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 13,900 CFS at 14.01 ft (-6% Drop, DROPPING · PRIME). Dropping on green recession inside 8k–22k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Skagit River?</h3><p>Public launches and walk-ins include Faber Ferry, Hamilton, Sedro-Woolley, Young&#x27;s Bar. Check WDFW E-Rules · Selective gear &amp; closures vary</p></div>
+              <div class="qa-item"><h3>What CFS flow fishes best on the Skagit River?</h3><p>On the Skagit River at Mount Vernon (USGS 12200500), bank and drift-boat anglers typically look for flows inside 8k–22k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 28,000 CFS.</p></div><div class="qa-item"><h3>Is the Skagit River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 13,600 CFS at 13.9 ft (-6% Drop, DROPPING · PRIME). Dropping on green recession inside 8k–22k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Skagit River?</h3><p>Public launches and walk-ins include Faber Ferry, Hamilton, Sedro-Woolley, Young&#x27;s Bar. Check WDFW E-Rules · Selective gear &amp; closures vary</p></div>
             </section>
 
             <section class="panel">
@@ -694,7 +728,7 @@ footer {
                 <h2>Closest Washington Steelhead &amp; Salmon Rivers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">44.4 mi</span></div><div class="near-sub">9,520 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skykomish-goldbar/"><div class="near-top"><span class="near-name">Skykomish River</span><span class="near-dist">52.1 mi</span></div><div class="near-sub">2,420 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">78.5 mi</span></div><div class="near-sub">1,060 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">98.7 mi</span></div><div class="near-sub">4,330 CFS · HIGH FLOW</div></a><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">100.5 mi</span></div><div class="near-sub">2,600 CFS · HIGH FLOW</div></a><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">100.6 mi</span></div><div class="near-sub">2,370 CFS · FISHABLE · RISING</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">44.4 mi</span></div><div class="near-sub">9,210 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skykomish-goldbar/"><div class="near-top"><span class="near-name">Skykomish River</span><span class="near-dist">52.1 mi</span></div><div class="near-sub">2,400 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">78.5 mi</span></div><div class="near-sub">1,070 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">98.7 mi</span></div><div class="near-sub">4,040 CFS · HIGH FLOW</div></a><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">100.5 mi</span></div><div class="near-sub">2,350 CFS · HIGH FLOW</div></a><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">100.6 mi</span></div><div class="near-sub">2,100 CFS · FISHABLE · RISING</div></a></div>
             </section>
             
     <script>

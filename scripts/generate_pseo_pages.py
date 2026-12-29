@@ -518,6 +518,38 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+.field-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0 6px;
+  height: 248px;
+  background: #070F17;
+}
+@media (max-width: 600px) { .field-photo { height: 190px; } }
+.field-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  display: block;
+}
+.field-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #D6E2EE;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 """
 
 
@@ -772,7 +804,9 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{BASE_URL}/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{BASE_URL}/assets/don-armeni-5am-launch.jpg" />
   {ld_tag}
   <style>{CSS}</style>
 </head>
@@ -980,6 +1014,18 @@ def build_all():
             </a>
             """)
 
+        ramp_hub_photo = ""
+        if folder == "ramps":
+            ramp_hub_photo = """
+        <figure class="field-photo">
+          <img src="/assets/don-armeni-5am-launch.jpg" alt="Pre-dawn salmon boat trailers lined up at Don Armeni Boat Ramp in West Seattle looking across Elliott Bay toward the Seattle skyline" width="1440" height="1080" />
+          <figcaption>
+            <span>DON ARMENI BOAT RAMP &middot; AREA 10 (WEST SEATTLE)</span>
+            <span>PRE-DAWN LAUNCH LINEUP ACROSS ELLIOTT BAY</span>
+          </figcaption>
+        </figure>
+        """
+
         hub_body = f"""
         <div class="crumb"><a href="/">CoastHook</a> / {esc(hub_title)}</div>
         <section class="spot-head">
@@ -993,7 +1039,7 @@ def build_all():
           </div>
           <div class="stamp">Updated {esc(pt_stamp)}<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
-
+        {ramp_hub_photo}
         <section class="hub-grid">
           {''.join(cards_html)}
         </section>
@@ -1331,6 +1377,18 @@ def build_all():
                 </section>
                 """
 
+            spot_photo_html = ""
+            if sid == "don-armeni-ramp":
+                spot_photo_html = """
+            <figure class="field-photo">
+              <img src="/assets/don-armeni-5am-launch.jpg" alt="Pre-dawn salmon boat trailers lined up at Don Armeni Boat Ramp in West Seattle with the Seattle skyline across Elliott Bay" width="1440" height="1080" />
+              <figcaption>
+                <span>DON ARMENI 5-LANE CONCRETE LAUNCH &middot; ALKI / WEST SEATTLE</span>
+                <span>PRE-DAWN LAUNCH LINEUP FACING ELLIOTT BAY</span>
+              </figcaption>
+            </figure>
+            """
+
             spot_body = f"""
             <div class="crumb"><a href="/">CoastHook</a> / <a href="/{folder}/">{esc(hub_title)}</a> / {esc(name)}</div>
             <section class="spot-head">
@@ -1344,7 +1402,7 @@ def build_all():
               </div>
               <div class="stamp" id="live-updated">Snapshot {esc(pt_stamp)}<br/>{esc(day_label)}</div>
             </section>
-
+            {spot_photo_html}
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">{esc(stat1[0])}</div>

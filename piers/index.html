@@ -11,7 +11,9 @@
   <meta property="og:description" content="Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks." />
   <meta property="og:url" content="https://coasthook.com/piers/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   
   <style>
 :root {
@@ -491,6 +493,38 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+.field-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0 6px;
+  height: 248px;
+  background: #070F17;
+}
+@media (max-width: 600px) { .field-photo { height: 190px; } }
+.field-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  display: block;
+}
+.field-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #D6E2EE;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body>
@@ -513,27 +547,27 @@ footer {
           <div class="spot-head-main">
             <div class="eyebrow-row">
               <span class="pill pill-teal">16 Washington Locations</span>
-              <span class="meta-loc">Ranked for Mon 12/28</span>
+              <span class="meta-loc">Ranked for Tue 12/29</span>
             </div>
             <h1>Puget Sound Squid Piers</h1>
             <p class="lede">Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks.</p>
           </div>
-          <div class="stamp">Updated Dec 28, 9:32 PM PT<br/>NOAA + NWS 2.5km + USGS</div>
+          <div class="stamp">Updated Dec 29, 4:11 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
-
+        
         <section class="hub-grid">
           
             <a class="hub-card" href="/piers/des-moines-pier/">
               <div>
                 <div class="hub-card-top">
                   <h3>Des Moines Marina Pier</h3>
-                  <span class="pill">90 PRIME</span>
+                  <span class="pill">96 PRIME</span>
                 </div>
                 <div class="hub-region">Area 11 · Des Moines</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>6:30–8:45p</strong></span>
-                <span>3 mph S · Calm Wind</span>
+                <span><strong>7:45–10:15p</strong></span>
+                <span>5–13 mph SE · Calm Wind</span>
               </div>
             </a>
             
@@ -541,13 +575,13 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Redondo Beach Pier</h3>
-                  <span class="pill">90 PRIME</span>
+                  <span class="pill">96 PRIME</span>
                 </div>
                 <div class="hub-region">Area 11 · Des Moines</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>6:30–8:45p</strong></span>
-                <span>6 mph S · Calm Wind</span>
+                <span><strong>7:30–10:00p</strong></span>
+                <span>6–14 mph SE · Calm Wind</span>
               </div>
             </a>
             
@@ -555,27 +589,41 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Les Davis Pier</h3>
-                  <span class="pill">90 PRIME</span>
+                  <span class="pill">96 PRIME</span>
                 </div>
                 <div class="hub-region">Area 11 · Tacoma</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>6:30–8:45p</strong></span>
-                <span>4 mph SE · Calm Wind</span>
+                <span><strong>7:30–10:00p</strong></span>
+                <span>4–15 mph SE · Calm Wind</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/edmonds-pier/">
+            <a class="hub-card" href="/piers/waterman-pier/">
               <div>
                 <div class="hub-card-top">
-                  <h3>Edmonds Fishing Pier</h3>
-                  <span class="pill">89 PRIME</span>
+                  <h3>Waterman Pier</h3>
+                  <span class="pill">94 PRIME</span>
                 </div>
-                <div class="hub-region">Area 9 · Edmonds</div>
+                <div class="hub-region">Area 10 · Port Orchard</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>5:01–7:15p</strong></span>
-                <span>8–14 mph SSE · Exposed Wind</span>
+                <span><strong>7:45–10:15p</strong></span>
+                <span>3–17 mph SSE · Exposed Wind</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/piers/seattle-pier-62/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Seattle Pier 62 (Waterfront)</h3>
+                  <span class="pill">89 PRIME</span>
+                </div>
+                <div class="hub-region">Area 10 · Downtown</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>6:45–9:45p</strong></span>
+                <span>5–17 mph ESE · Bluff Sheltered</span>
               </div>
             </a>
             
@@ -588,8 +636,36 @@ footer {
                 <div class="hub-region">Area 10 · West Seattle</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>5:01–7:30p</strong></span>
-                <span>5 mph S · Calm Wind</span>
+                <span><strong>6:45–9:45p</strong></span>
+                <span>6–17 mph SE · Exposed Wind</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/piers/steilacoom-pier/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Steilacoom Pier (Clyde Davidson)</h3>
+                  <span class="pill">89 PRIME</span>
+                </div>
+                <div class="hub-region">Area 13 · Steilacoom</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>7:30–10:30p</strong></span>
+                <span>6–17 mph SSE · Bluff Sheltered</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/piers/boston-harbor-pier/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Boston Harbor Marina Pier</h3>
+                  <span class="pill">89 PRIME</span>
+                </div>
+                <div class="hub-region">Area 13 · Olympia</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>8:30–11:30p</strong></span>
+                <span>3–14 mph SSE · Calm Wind</span>
               </div>
             </a>
             
@@ -602,78 +678,8 @@ footer {
                 <div class="hub-region">Area 10 · Southworth</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>5:30–8:30p</strong></span>
-                <span>5 mph S · Calm Wind</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/piers/waterman-pier/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Waterman Pier</h3>
-                  <span class="pill">86 PRIME</span>
-                </div>
-                <div class="hub-region">Area 10 · Port Orchard</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>6:45–9:00p</strong></span>
-                <span>7 mph S · Bluff Sheltered</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/piers/boston-harbor-pier/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Boston Harbor Marina Pier</h3>
-                  <span class="pill">84 GOOD</span>
-                </div>
-                <div class="hub-region">Area 13 · Olympia</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>7:00–10:00p</strong></span>
-                <span>5 mph S · Calm Wind</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/piers/steilacoom-pier/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Steilacoom Pier (Clyde Davidson)</h3>
-                  <span class="pill">83 GOOD</span>
-                </div>
-                <div class="hub-region">Area 13 · Steilacoom</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>6:15–9:15p</strong></span>
-                <span>6 mph S · Calm Wind</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/piers/kingston-pier/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Kingston Fishing Pier</h3>
-                  <span class="pill">81 GOOD</span>
-                </div>
-                <div class="hub-region">Area 10 · Kingston</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>5:01–7:15p</strong></span>
-                <span>9–15 mph S · Exposed Wind</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/piers/mukilteo-pier/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Mukilteo Lighthouse Pier</h3>
-                  <span class="pill">79 GOOD</span>
-                </div>
-                <div class="hub-region">Area 8-2 · Mukilteo</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>6:15–9:15p</strong></span>
-                <span>13 mph SSE · Bluff Sheltered</span>
+                <span><strong>6:45–9:30p</strong></span>
+                <span>6–17 mph SSE · Exposed Wind</span>
               </div>
             </a>
             
@@ -681,27 +687,55 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Shilshole Marina Pier (A-Dock)</h3>
-                  <span class="pill pill-amber">65 FAIR</span>
+                  <span class="pill">86 PRIME</span>
                 </div>
                 <div class="hub-region">Area 10 · Ballard</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>6:00–9:00p</strong></span>
-                <span>13 mph S · Exposed Wind</span>
+                <span><strong>6:15–7:15a</strong></span>
+                <span>8–16 mph SE · Bluff Sheltered</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/seattle-pier-62/">
+            <a class="hub-card" href="/piers/edmonds-pier/">
               <div>
                 <div class="hub-card-top">
-                  <h3>Seattle Pier 62 (Waterfront)</h3>
-                  <span class="pill pill-amber">65 FAIR</span>
+                  <h3>Edmonds Fishing Pier</h3>
+                  <span class="pill">85 GOOD</span>
                 </div>
-                <div class="hub-region">Area 10 · Downtown</div>
+                <div class="hub-region">Area 9 · Edmonds</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>5:01–7:30p</strong></span>
-                <span>12 mph S · Exposed Wind</span>
+                <span><strong>5:45–7:15a</strong></span>
+                <span>9–18 mph SE · Bluff Sheltered</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/piers/kingston-pier/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Kingston Fishing Pier</h3>
+                  <span class="pill">73 GOOD</span>
+                </div>
+                <div class="hub-region">Area 10 · Kingston</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>5:30–8:30p</strong></span>
+                <span>7–22 mph SSE · Exposed Wind</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/piers/mukilteo-pier/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Mukilteo Lighthouse Pier</h3>
+                  <span class="pill pill-amber">65 FAIR</span>
+                </div>
+                <div class="hub-region">Area 8-2 · Mukilteo</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>8:15–11:15a</strong></span>
+                <span>10–20 mph SE · Bluff Sheltered</span>
               </div>
             </a>
             
@@ -709,27 +743,13 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Illahee State Park Pier</h3>
-                  <span class="pill">CLOSES DUSK</span>
+                  <span class="pill">78 GOOD</span>
                 </div>
                 <div class="hub-region">Area 10 · Bremerton</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>Closes Dusk</strong></span>
-                <span>5–12 mph S · Calm Wind</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/piers/point-defiance-pier/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Point Defiance Boathouse Pier</h3>
-                  <span class="pill">CLOSES DUSK</span>
-                </div>
-                <div class="hub-region">Area 11 · Tacoma</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>Closes Dusk</strong></span>
-                <span>5 mph S · Calm Wind</span>
+                <span><strong>8:15–10:30a</strong></span>
+                <span>3–10 mph SSE · Calm Wind</span>
               </div>
             </a>
             
@@ -737,13 +757,27 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Fox Island Fishing Pier</h3>
-                  <span class="pill">CLOSES DUSK</span>
+                  <span class="pill">77 GOOD</span>
                 </div>
                 <div class="hub-region">Area 13 · Fox Island</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>Closes Dusk</strong></span>
-                <span>8 mph S · Exposed Wind</span>
+                <span><strong>8:45–10:30a</strong></span>
+                <span>8–12 mph SE · Exposed Wind</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/piers/point-defiance-pier/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Point Defiance Boathouse Pier</h3>
+                  <span class="pill">74 GOOD</span>
+                </div>
+                <div class="hub-region">Area 11 · Tacoma</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>8:30–10:45a</strong></span>
+                <span>7–12 mph ESE · Exposed Wind</span>
               </div>
             </a>
             

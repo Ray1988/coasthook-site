@@ -11,7 +11,9 @@
   <meta property="og:description" content="15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA rain-flow projections, and WDFW access points on 10 Washington rivers." />
   <meta property="og:url" content="https://coasthook.com/rivers/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   
   <style>
 :root {
@@ -491,6 +493,38 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+.field-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0 6px;
+  height: 248px;
+  background: #070F17;
+}
+@media (max-width: 600px) { .field-photo { height: 190px; } }
+.field-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  display: block;
+}
+.field-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #D6E2EE;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body>
@@ -513,41 +547,27 @@ footer {
           <div class="spot-head-main">
             <div class="eyebrow-row">
               <span class="pill pill-teal">10 Washington Locations</span>
-              <span class="meta-loc">Ranked for Mon 12/28</span>
+              <span class="meta-loc">Ranked for Tue 12/29</span>
             </div>
             <h1>Washington Steelhead &amp; Salmon Rivers</h1>
             <p class="lede">15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA rain-flow projections, and WDFW access points on 10 Washington rivers.</p>
           </div>
-          <div class="stamp">Updated Dec 28, 9:32 PM PT<br/>NOAA + NWS 2.5km + USGS</div>
+          <div class="stamp">Updated Dec 29, 4:11 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
-
+        
         <section class="hub-grid">
           
-            <a class="hub-card" href="/rivers/skykomish-goldbar/">
+            <a class="hub-card" href="/rivers/green-auburn/">
               <div>
                 <div class="hub-card-top">
-                  <h3>Skykomish River</h3>
-                  <span class="pill">83 GOOD</span>
+                  <h3>Green River</h3>
+                  <span class="pill">88 PRIME</span>
                 </div>
-                <div class="hub-region">Puget Sound · Gold Bar</div>
+                <div class="hub-region">Puget Sound · Auburn</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>2,420 CFS</strong></span>
-                <span>Prime 1.5k–5.5k CFS</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/rivers/skagit-mtvernon/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Skagit River</h3>
-                  <span class="pill">83 GOOD</span>
-                </div>
-                <div class="hub-region">Puget Sound · Mount Vernon</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>13,900 CFS</strong></span>
-                <span>Prime 8k–22k CFS</span>
+                <span><strong>1,070 CFS</strong></span>
+                <span>Prime 600–2.5k CFS</span>
               </div>
             </a>
             
@@ -560,22 +580,8 @@ footer {
                 <div class="hub-region">SW WA · Castle Rock</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>8,770 CFS</strong></span>
+                <span><strong>8,560 CFS</strong></span>
                 <span>Prime 4k–10k CFS</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/rivers/green-auburn/">
-              <div>
-                <div class="hub-card-top">
-                  <h3>Green River</h3>
-                  <span class="pill">76 GOOD</span>
-                </div>
-                <div class="hub-region">Puget Sound · Auburn</div>
-              </div>
-              <div class="hub-metrics">
-                <span><strong>1,060 CFS</strong></span>
-                <span>Prime 600–2.5k CFS</span>
               </div>
             </a>
             
@@ -588,7 +594,7 @@ footer {
                 <div class="hub-region">SW WA · Satsop</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>2,880 CFS</strong></span>
+                <span><strong>2,780 CFS</strong></span>
                 <span>Prime 800–3k CFS</span>
               </div>
             </a>
@@ -602,7 +608,7 @@ footer {
                 <div class="hub-region">SW WA · Hwy 101</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>2,090 CFS</strong></span>
+                <span><strong>2,060 CFS</strong></span>
                 <span>Prime 600–2.5k CFS</span>
               </div>
             </a>
@@ -616,8 +622,36 @@ footer {
                 <div class="hub-region">Puget Sound · Monroe</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9,520 CFS</strong></span>
+                <span><strong>9,210 CFS</strong></span>
                 <span>Prime 3k–12k CFS</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/rivers/skagit-mtvernon/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Skagit River</h3>
+                  <span class="pill">71 GOOD</span>
+                </div>
+                <div class="hub-region">Puget Sound · Mount Vernon</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>13,600 CFS</strong></span>
+                <span>Prime 8k–22k CFS</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/rivers/skykomish-goldbar/">
+              <div>
+                <div class="hub-card-top">
+                  <h3>Skykomish River</h3>
+                  <span class="pill">71 GOOD</span>
+                </div>
+                <div class="hub-region">Puget Sound · Gold Bar</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>2,400 CFS</strong></span>
+                <span>Prime 1.5k–5.5k CFS</span>
               </div>
             </a>
             
@@ -625,12 +659,12 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Bogachiel River</h3>
-                  <span class="pill pill-amber">59 FAIR</span>
+                  <span class="pill pill-red">47 SKIP</span>
                 </div>
                 <div class="hub-region">Olympic Pen. · Forks</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>2,370 CFS</strong></span>
+                <span><strong>2,100 CFS</strong></span>
                 <span>Prime 800–3.2k CFS</span>
               </div>
             </a>
@@ -639,12 +673,12 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Hoh River</h3>
-                  <span class="pill pill-red">41 SKIP</span>
+                  <span class="pill pill-red">29 SKIP</span>
                 </div>
                 <div class="hub-region">Olympic Pen. · Hwy 101</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>4,330 CFS</strong></span>
+                <span><strong>4,040 CFS</strong></span>
                 <span>Prime 1.2k–4k CFS</span>
               </div>
             </a>
@@ -653,12 +687,12 @@ footer {
               <div>
                 <div class="hub-card-top">
                   <h3>Calawah River</h3>
-                  <span class="pill pill-red">41 SKIP</span>
+                  <span class="pill pill-red">29 SKIP</span>
                 </div>
                 <div class="hub-region">Olympic Pen. · Forks</div>
               </div>
               <div class="hub-metrics">
-                <span><strong>2,600 CFS</strong></span>
+                <span><strong>2,350 CFS</strong></span>
                 <span>Prime 500–2.2k CFS</span>
               </div>
             </a>

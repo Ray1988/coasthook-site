@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
   <title>Calawah River Flow (CFS), Hydrograph &amp; Steelhead Level (Forks) | CoastHook</title>
-  <meta name="description" content="Live 15-min USGS river flow (2,600 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Calawah River near Forks, WA." />
+  <meta name="description" content="Live 15-min USGS river flow (2,350 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Calawah River near Forks, WA." />
   <link rel="canonical" href="https://coasthook.com/rivers/calawah-forks/" />
   <meta property="og:title" content="Calawah River Flow (CFS), Hydrograph &amp; Steelhead Level (Forks) | CoastHook" />
-  <meta property="og:description" content="Live 15-min USGS river flow (2,600 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Calawah River near Forks, WA." />
+  <meta property="og:description" content="Live 15-min USGS river flow (2,350 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Calawah River near Forks, WA." />
   <meta property="og:url" content="https://coasthook.com/rivers/calawah-forks/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,7 +21,7 @@
     {
       "@type": "Place",
       "name": "Calawah River",
-      "description": "Live 15-min USGS river flow (2,600 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Calawah River near Forks, WA.",
+      "description": "Live 15-min USGS river flow (2,350 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Calawah River near Forks, WA.",
       "url": "https://coasthook.com/rivers/calawah-forks/",
       "address": {
         "@type": "PostalAddress",
@@ -49,7 +51,7 @@
           "name": "Is the Calawah River dropping or rising today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latest 15-minute USGS reading is 2,600 CFS at 6.59 ft (+11% Rise, HIGH FLOW). High water above 500\u20132.2k CFS \u00b7 fish slow inside seams."
+            "text": "Latest 15-minute USGS reading is 2,350 CFS at 6.32 ft (+5% Rise, HIGH FLOW). High water above 500\u20132.2k CFS \u00b7 fish slow inside seams."
           }
         },
         {
@@ -543,6 +545,38 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+.field-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0 6px;
+  height: 248px;
+  background: #070F17;
+}
+@media (max-width: 600px) { .field-photo { height: 190px; } }
+.field-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  display: block;
+}
+.field-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #D6E2EE;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body>
@@ -564,24 +598,24 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill pill-red" id="live-status">41 SKIP</span>
+                  <span class="pill pill-red" id="live-status">29 SKIP</span>
                   <span class="meta-loc">Olympic Pen. &middot; Forks, WA</span>
                 </div>
                 <h1>Calawah River</h1>
                 <p class="lede">Live USGS discharge and river stage near Forks (USGS 12043000), benchmarked against the 500–2.2k CFS steelhead and salmon flow band.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 28, 9:32 PM PT<br/>Mon 12/28</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 29, 4:11 AM PT<br/>Tue 12/29</div>
             </section>
-
+            
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Live USGS Discharge</div>
-                <div class="inst-v " id="live-window">2,600 CFS</div>
-                <div class="inst-s">Stage 6.59 ft (+11% in 24h)</div>
+                <div class="inst-v " id="live-window">2,350 CFS</div>
+                <div class="inst-s">Stage 6.32 ft (+5% in 24h)</div>
               </div>
               <div class="inst">
                 <div class="inst-k">24-Hour River Trend</div>
-                <div class="inst-v " id="live-wind">+11% Rise</div>
+                <div class="inst-v " id="live-wind">+5% Rise</div>
                 <div class="inst-s">HIGH FLOW</div>
               </div>
               <div class="inst">
@@ -605,13 +639,13 @@ footer {
                   
     <div class="chart-box">
       <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="USGS 48-hour observed and NOAA 7-day forecast river flow hydrograph">
-        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">118</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">1.6k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">3.1k</text>
-        <rect x="52" y="60.3" width="610" height="77.3" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="60.3" x2="662" y2="60.3" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
+        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">111</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">1.6k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">3.1k</text>
+        <rect x="52" y="61.8" width="610" height="75.8" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="61.8" x2="662" y2="61.8" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
         
-        <polyline points="52.0,59.4 66.9,59.0 81.8,57.6 96.6,58.0 111.5,56.7 126.4,53.5 141.3,50.8 156.1,52.1 171.0,54.0 185.9,54.9 200.8,58.0 215.7,60.8 230.5,62.1 245.4,63.5 260.3,60.3 275.2,41.2 290.0,42.1" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="290.0,42.1 304.9,56.7 319.8,56.7 334.7,61.2 349.6,67.1 364.4,66.7 379.3,58.0 394.2,52.6 409.1,54.9 424.0,56.2 438.8,54.0 453.7,52.6 468.6,56.2 483.5,59.0 498.3,62.1 513.2,68.5 528.1,75.8 543.0,81.7 557.9,88.5 572.7,94.4 587.6,99.9 602.5,104.0 617.4,107.6 632.2,106.3 647.1,99.0 662.0,92.2" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="290.0" y1="20" x2="290.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="290.0" cy="42.1" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="290.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
-        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="290.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="364.4" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/04</text>
+        <polyline points="52.0,59.5 65.9,59.1 79.7,56.8 93.6,54.6 107.5,53.3 121.3,53.7 135.2,55.1 149.0,58.2 162.9,60.4 176.8,62.2 190.6,64.4 204.5,64.9 218.4,55.9 232.2,41.2 246.1,46.1 260.0,51.9 273.8,55.1" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="273.8,55.1 287.7,58.2 301.5,62.6 315.4,68.4 329.3,68.0 343.1,59.5 357.0,54.2 370.9,56.4 384.7,57.7 398.6,55.5 412.5,54.2 426.3,57.7 440.2,60.4 454.0,63.5 467.9,69.8 481.8,76.9 495.6,82.7 509.5,89.4 523.4,95.2 537.2,100.6 551.1,104.6 565.0,108.2 578.8,106.8 592.7,99.7 606.5,93.0 620.4,89.0 634.3,88.5 648.1,89.9 662.0,89.9" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="273.8" y1="20" x2="273.8" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="273.8" cy="55.1" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="273.8" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="273.8" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/05</text>
       </svg>
     </div>
     <div class="chart-legend">
@@ -641,7 +675,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Mon 12/28 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">2,600 CFS</td><td>45% Showers</td><td><span class="pill pill-red">41 SKIP</span></td></tr><tr><td class="td-day">Tue 12/29</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">2,180 CFS</td><td>99% Rain</td><td><span class="pill pill-amber">58 FAIR</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">Fish Soft Edges</td><td class="td-mono">2,370 CFS</td><td>89% Rain</td><td><span class="pill pill-red">29 SKIP</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">Fish Soft Edges</td><td class="td-mono">2,370 CFS</td><td>74% Rain</td><td><span class="pill pill-red">29 SKIP</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,020 CFS</td><td>38% Showers</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,450 CFS</td><td>45% Showers</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,190 CFS</td><td>88% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr>
+                        <tr><td class="td-day">Tue 12/29 · Today</td><td class="td-mono">Fish Soft Edges</td><td class="td-mono">2,350 CFS</td><td>93% Rain</td><td><span class="pill pill-red">29 SKIP</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">Fish Soft Edges</td><td class="td-mono">2,370 CFS</td><td>93% Rain</td><td><span class="pill pill-red">29 SKIP</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">Fish Soft Edges</td><td class="td-mono">2,370 CFS</td><td>81% Rain</td><td><span class="pill pill-red">29 SKIP</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,020 CFS</td><td>41% Showers</td><td><span class="pill">83 GOOD</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,450 CFS</td><td>55% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,190 CFS</td><td>91% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">Morning Early</td><td class="td-mono">1,600 CFS</td><td>87% Rain</td><td><span class="pill pill-amber">EARLY · WATCH FLOW</span></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -654,7 +688,7 @@ footer {
                   <div class="panel-head"><h2>Gage &amp; Watershed Benchmarks</h2></div>
                   <ul class="kv-list">
                     <li><span class="kv-k">USGS Gage Reference</span><span class="kv-v mono">USGS 12043000</span></li>
-                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">6.59 ft (2,600 CFS)</span></li>
+                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">6.32 ft (2,350 CFS)</span></li>
                     <li><span class="kv-k">Green Water Band</span><span class="kv-v mono">500–2.2k CFS</span></li>
                     <li><span class="kv-k">High / Muddy Threshold</span><span class="kv-v mono">3,200 CFS</span></li>
                     <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">400</span></li>
@@ -686,7 +720,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Calawah River</h2></div>
-              <div class="qa-item"><h3>What CFS flow fishes best on the Calawah River?</h3><p>On the Calawah River at Forks (USGS 12043000), bank and drift-boat anglers typically look for flows inside 500–2.2k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 3,200 CFS.</p></div><div class="qa-item"><h3>Is the Calawah River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 2,600 CFS at 6.59 ft (+11% Rise, HIGH FLOW). High water above 500–2.2k CFS · fish slow inside seams.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Calawah River?</h3><p>Public launches and walk-ins include Rearing Pond (Confluence). Check WDFW OP Rules · Drops fast after rain</p></div>
+              <div class="qa-item"><h3>What CFS flow fishes best on the Calawah River?</h3><p>On the Calawah River at Forks (USGS 12043000), bank and drift-boat anglers typically look for flows inside 500–2.2k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 3,200 CFS.</p></div><div class="qa-item"><h3>Is the Calawah River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 2,350 CFS at 6.32 ft (+5% Rise, HIGH FLOW). High water above 500–2.2k CFS · fish slow inside seams.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Calawah River?</h3><p>Public launches and walk-ins include Rearing Pond (Confluence). Check WDFW OP Rules · Drops fast after rain</p></div>
             </section>
 
             <section class="panel">
@@ -694,7 +728,7 @@ footer {
                 <h2>Closest Washington Steelhead &amp; Salmon Rivers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">4.8 mi</span></div><div class="near-sub">2,370 CFS · FISHABLE · RISING</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">12.5 mi</span></div><div class="near-sub">4,330 CFS · HIGH FLOW</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">54.0 mi</span></div><div class="near-sub">2,090 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">78.4 mi</span></div><div class="near-sub">2,880 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">100.5 mi</span></div><div class="near-sub">13,900 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">109.0 mi</span></div><div class="near-sub">9,520 CFS · DROPPING · PRIME</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">4.8 mi</span></div><div class="near-sub">2,100 CFS · FISHABLE · RISING</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">12.5 mi</span></div><div class="near-sub">4,040 CFS · HIGH FLOW</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">54.0 mi</span></div><div class="near-sub">2,060 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">78.4 mi</span></div><div class="near-sub">2,780 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">100.5 mi</span></div><div class="near-sub">13,600 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">109.0 mi</span></div><div class="near-sub">9,210 CFS · DROPPING · PRIME</div></a></div>
             </section>
             
     <script>

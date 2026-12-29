@@ -25,7 +25,8 @@ IOS_APP_ID = "6785412778"
 IOS_BASE_URL = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778"
 ANDROID_BASE_URL = "https://play.google.com/store/apps/details?id=com.onwatermarine.app"
 APPLE_PROVIDER_TOKEN = os.environ.get("COASTHOOK_APPLE_PT", "").strip()
-LEGAL_LASTMOD = "2026-12-13"
+PRIVACY_LASTMOD = "2026-12-29"
+TERMS_LASTMOD = "2026-12-13"
 DOWNLOAD_LASTMOD = "2026-12-29"
 WC_EXPANSION_LASTMOD = "2026-12-29"
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -983,11 +984,11 @@ def build_west_coast_directories(lastmod_iso):
             "title": "Oregon Coast Boat Launches, Rivers, Crabbing & Piers | CoastHook",
             "desc": "Oregon Coast fishing and launch directory: bar-crossing NOAA tide stations, coastal steelhead USGS river gages, bay crabbing slack windows, and public piers.",
             "lede": "Bar-crossing tide stations, coastal river USGS gages, bay crabbing slack windows, and public fishing docks from Astoria and Tillamook down to Coos Bay and Brookings.",
-            "live_note": "Live in CoastHook today: US West Coast NOAA harmonic tide and current stations, Troll HUD 30-second GPS drift check, and Catch Logbook. Dedicated Oregon 7-day river hydrographs and ODFW bar-crossing cards arrive in the February 2027 regional release.",
+            "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Puget Sound and Washington, plus coastwide NOAA tide predictions, major current stations (including Yaquina Bay), GPS Troll HUD, and Catch Logbook. Dedicated Oregon 7-day river hydrographs, bay crabbing scores, and bar-crossing cards arrive in February 2027.",
             "faqs": [
                 (
                     "Does CoastHook already cover Oregon Coast tides and currents?",
-                    "Yes. CoastHook's mobile app pulls live NOAA harmonic tide and current stations along the entire Oregon Coast today, along with the GPS Troll HUD drift check and Catch Logbook. Automated 7-day Oregon coastal river hydrographs and bay-by-bay condition scoring are scheduled for February 2027.",
+                    "CoastHook's mobile app already includes NOAA tide station lookups along the Oregon Coast and major current stations such as Yaquina Bay, plus the GPS Troll HUD and Catch Logbook. Full 7-day ranked Oregon boat launches, coastal river hydrographs, and bay crabbing cards launch in February 2027 (today's 7-day planners focus on Puget Sound and Washington).",
                 ),
                 (
                     "Why does ebb tide matter so much on Oregon Coast bars?",
@@ -1117,11 +1118,11 @@ def build_west_coast_directories(lastmod_iso):
             "title": "California Boat Launches, Rivers, Crabbing & Ocean Piers | CoastHook",
             "desc": "California coastal fishing directory: harbor boat launches, CDFW low-flow steelhead river gages, Dungeness crabbing snare tides, and public ocean piers.",
             "lede": "Harbor launch NOAA stations, CDFW low-flow steelhead river thresholds, Dungeness crabbing tide windows, and public ocean piers from Crescent City to Southern California.",
-            "live_note": "Live in CoastHook today: US West Coast NOAA harmonic tide and current stations, Troll HUD 30-second GPS drift check, and Catch Logbook. Automated California 7-day USGS low-flow status cards and swell-period pier rankings arrive in the February 2027 regional release.",
+            "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Puget Sound and Washington, plus coastwide NOAA tide predictions, major current stations (including Humboldt Bay and San Francisco Bay), GPS Troll HUD, and Catch Logbook. Dedicated California 7-day USGS low-flow cards and swell-period launch scores arrive in February 2027.",
             "faqs": [
                 (
                     "Does CoastHook cover California tides and currents today?",
-                    "Yes. CoastHook's mobile app provides live NOAA tide and current station lookups across California harbors and piers today, plus the Troll HUD drift check and Catch Logbook. Regional California river low-flow cards and swell-period launch scores roll out in February 2027.",
+                    "CoastHook's mobile app already includes NOAA tide station lookups along California and major current stations such as Humboldt Bay and San Francisco Bay, plus the GPS Troll HUD and Catch Logbook. Full 7-day ranked California river low-flow cards, harbors, and pier swell scores launch in February 2027 (today's 7-day planners focus on Puget Sound and Washington).",
                 ),
                 (
                     "What are CDFW coastal river low-flow closures?",
@@ -1320,8 +1321,8 @@ def build_west_coast_directories(lastmod_iso):
         </section>
 
         {app_callout_block(
-            f"Check live {st_name} NOAA tides and currents on your phone",
-            f"Open CoastHook on iOS or Android for US West Coast NOAA tide and current stations, the 30-second GPS Troll HUD drift check, and Catch Logbook today, with full {st_name} river hydrographs landing in February 2027.",
+            f"Browse live WA planners & {st_name} NOAA tides today",
+            f"CoastHook's 7-day ranked planners currently cover Washington (32 ramps, 10 rivers, 16 piers), while NOAA tide stations and GPS Troll HUD work along the coast today. Dedicated {st_name} 7-day regional cards launch in February 2027.",
             campaign=f"web_{code}_hub",
             medium="state_hub_cta",
         )}
@@ -1428,8 +1429,8 @@ def build_west_coast_directories(lastmod_iso):
             </section>
 
             {app_callout_block(
-                f"Get {st_name} NOAA tides and Troll HUD on iOS or Android",
-                f"Browse US West Coast NOAA tide and current stations free without an account today, and stay ready for automated {st_name} regional condition cards in February 2027.",
+                f"Preview CoastHook today ({st_name} 7-day cards arriving Feb 2027)",
+                f"Today's app features full 7-day ranked planners for Washington plus NOAA tide lookups and GPS Troll HUD along the coast. Dedicated {st_name} 7-day river, ramp, and crabbing planners ship in February 2027.",
                 campaign=f"web_{code}_{sec['slug']}",
                 medium="state_dir_cta",
             )}
@@ -1465,8 +1466,8 @@ def build_all():
     sitemap_items = [
         (f"{BASE_URL}/", lastmod_iso, "daily"),
         (f"{BASE_URL}/download/", DOWNLOAD_LASTMOD, "monthly"),
-        (f"{BASE_URL}/privacy.html", LEGAL_LASTMOD, "yearly"),
-        (f"{BASE_URL}/terms.html", LEGAL_LASTMOD, "yearly"),
+        (f"{BASE_URL}/privacy.html", PRIVACY_LASTMOD, "yearly"),
+        (f"{BASE_URL}/terms.html", TERMS_LASTMOD, "yearly"),
     ]
 
     configs = [
@@ -1635,8 +1636,8 @@ def build_all():
             if fishery == "squid":
                 page_title = f"{name} Squid Tide, Wind Shelter & Tonight's Window | CoastHook"
                 page_desc = (
-                    f"Tonight's squid jigging window ({clean_text(s.get('bestWindow',''))}), bluff wind shelter "
-                    f"({clean_text(s.get('windDisplay',''))}), and 7-day NOAA night tide chart at {name} in {sub}, WA."
+                    f"Live tonight squid jigging window, shoreline bluff wind shelter, dock lighting notes, "
+                    f"and 7-day NOAA evening tide chart for {name} in {sub}, WA ({region})."
                 )
                 lede = (
                     f"Night tide height, dock orientation ({clean_text(s.get('windSubLabel','Puget Sound shoreline'))}), "
@@ -1698,8 +1699,8 @@ def build_all():
                 else:
                     page_title = f"{name}: Launch Wind, Tide & Slack Forecast ({region}) | CoastHook"
                 page_desc = (
-                    f"Marine wind ({clean_text(s.get('windKtDisplay'))}), ramp chop rating ({clean_text(s.get('ratingBadge'))}), "
-                    f"and NOAA slack-water salmon window ({clean_text(s.get('bestWindow'))}) for {name} in {sub}, WA."
+                    f"Live marine launch wind (kt), wind-against-current chop check, launch-to-haul tide curve, "
+                    f"and 7-day NOAA slack-water salmon windows for {name} in {sub}, WA ({region})."
                 )
                 lede = (
                     f"Morning launch wind, wind-against-current chop check, and ramp tide stages for {name} "
@@ -1760,8 +1761,8 @@ def build_all():
                 chg_str = f" ({chg:+.0f}% in 24h)" if isinstance(chg, (int, float)) else ""
                 page_title = f"{name} Flow (CFS), Hydrograph & Steelhead Level ({sub}) | CoastHook"
                 page_desc = (
-                    f"Live 15-min USGS river flow ({cfs_val}), 48h hydrograph, NOAA rain-flow forecast, "
-                    f"and WDFW public access points on the {name} near {sub}, WA."
+                    f"Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, 7-day NOAA rain-flow forecast, "
+                    f"and WDFW public access points for the {name} near {sub}, WA."
                 )
                 lede = (
                     f"Live USGS discharge and river stage near {sub} ({clean_text(s.get('accessSubLabel'))}), "
@@ -2067,11 +2068,34 @@ def build_all():
                 home_txt,
                 flags=re.S,
             )
+            if APPLE_PROVIDER_TOKEN:
+                pt_q = urllib.parse.quote(APPLE_PROVIDER_TOKEN)
+                home_txt = re.sub(
+                    r'(https://apps\.apple\.com/us/app/coasthook-puget-sound-fishing/id6785412778\?)(?:pt=[^&"]*&amp;|pt=[^&"]*&)?',
+                    rf'\1pt={pt_q}&amp;',
+                    home_txt,
+                )
             with open(home_path, "w", encoding="utf-8") as f:
                 f.write(home_txt)
             if os.path.isdir(LIVE_SITE_DIR) and os.path.abspath(DOCS_DIR) != os.path.abspath(LIVE_SITE_DIR):
                 with open(os.path.join(LIVE_SITE_DIR, "index.html"), "w", encoding="utf-8") as f:
                     f.write(home_txt)
+
+    # Also sync APPLE_PT into download/index.html when COASTHOOK_APPLE_PT is set
+    if APPLE_PROVIDER_TOKEN:
+        for base in [DOCS_DIR, LIVE_SITE_DIR]:
+            dl_path = os.path.join(base, "download", "index.html")
+            if os.path.exists(dl_path):
+                dl_txt = open(dl_path, encoding="utf-8").read()
+                dl_txt = re.sub(r'var APPLE_PT = "[^"]*";', f'var APPLE_PT = "{APPLE_PROVIDER_TOKEN}";', dl_txt)
+                pt_q = urllib.parse.quote(APPLE_PROVIDER_TOKEN)
+                dl_txt = re.sub(
+                    r'(https://apps\.apple\.com/us/app/coasthook-puget-sound-fishing/id6785412778\?)(?:pt=[^&"]*&amp;|pt=[^&"]*&)?',
+                    rf'\1pt={pt_q}&amp;',
+                    dl_txt,
+                )
+                with open(dl_path, "w", encoding="utf-8") as f:
+                    f.write(dl_txt)
 
     # Write sitemap.xml (daily lastmod for dynamic forecast pages; static lastmod for legal docs)
     sm_entries = "\n".join(

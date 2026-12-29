@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <title>Skykomish River Flow (CFS), Hydrograph &amp; Steelhead Level (Gold Bar) | CoastHook</title>
+  <meta name="description" content="Live 15-min USGS river flow (2,420 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skykomish River near Gold Bar, WA." />
+  <link rel="canonical" href="https://coasthook.com/rivers/skykomish-goldbar/" />
+  <meta property="og:title" content="Skykomish River Flow (CFS), Hydrograph &amp; Steelhead Level (Gold Bar) | CoastHook" />
+  <meta property="og:description" content="Live 15-min USGS river flow (2,420 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skykomish River near Gold Bar, WA." />
+  <meta property="og:url" content="https://coasthook.com/rivers/skykomish-goldbar/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Place",
+      "name": "Skykomish River",
+      "description": "Live 15-min USGS river flow (2,420 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skykomish River near Gold Bar, WA.",
+      "url": "https://coasthook.com/rivers/skykomish-goldbar/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gold Bar",
+        "addressRegion": "WA",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 47.8373,
+        "longitude": -121.6668
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What CFS flow fishes best on the Skykomish River?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the Skykomish River at Gold Bar (USGS 12134500), bank and drift-boat anglers typically look for flows inside 1.5k\u20135.5k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 7,500 CFS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Skykomish River dropping or rising today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Latest 15-minute USGS reading is 2,420 CFS at 6.34 ft (-8% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 1.5k\u20135.5k CFS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the public WDFW access points on the Skykomish River?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Public launches and walk-ins include Big Eddy, Jonker, Ben Howard Hole, Lewis Street. Check WDFW E-Rules \u00b7 Selective gear in season"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <style>
+:root {
+  --bg: #081119;
+  --bg-elev: #0D1924;
+  --panel: #101F2D;
+  --panel-alt: #0B1620;
+  --line: #1D3144;
+  --line-soft: #152535;
+  --text: #EAF0F6;
+  --muted: #8A9EB2;
+  --dim: #5E7388;
+  --teal: #2DD4BF;
+  --teal-soft: rgba(45, 212, 191, 0.11);
+  --green: #34D399;
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.12);
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--sans);
+  background: radial-gradient(900px 420px at 18% -6%, rgba(24, 68, 90, 0.34) 0%, transparent 70%), var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+
+header {
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(8, 17, 25, 0.88);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.topbar {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 750;
+  font-size: 17px;
+  letter-spacing: -0.25px;
+  color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--teal-soft);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13.5px;
+  flex-wrap: wrap;
+}
+.nav-links a { color: var(--muted); font-weight: 550; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+.nav-links a.active {
+  color: var(--teal);
+}
+.nav-store {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text) !important;
+  font-size: 12.5px;
+}
+.nav-store:hover { border-color: var(--teal); }
+
+.crumb {
+  padding: 20px 0 8px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.crumb a { color: var(--muted); }
+
+.spot-head {
+  padding: 8px 0 22px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.spot-head-main { max-width: 700px; }
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: var(--green);
+  background: var(--green-soft);
+}
+.pill-amber {
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+.pill-red {
+  color: var(--red);
+  background: var(--red-soft);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+.pill-teal {
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-color: rgba(45, 212, 191, 0.32);
+}
+.meta-loc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+h1 {
+  font-size: clamp(25px, 4vw, 35px);
+  font-weight: 780;
+  letter-spacing: -0.65px;
+  line-height: 1.15;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.lede {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 680px;
+}
+.stamp {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--dim);
+  text-align: right;
+}
+
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+@media (max-width: 860px) {
+  .inst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stamp { text-align: left; }
+}
+@media (max-width: 480px) {
+  .inst-grid { grid-template-columns: 1fr; }
+}
+.inst {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+.inst-k {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.inst-v {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 720;
+  color: var(--text);
+  line-height: 1.25;
+}
+.inst-v.text-val {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 680;
+}
+.inst-s {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.panel-head h2 {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.panel-note {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.chart-box {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--panel-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 12px 10px 6px;
+}
+.chart-svg {
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+  display: block;
+}
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+table.outlook {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 560px;
+}
+table.outlook th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--muted);
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+table.outlook td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+table.outlook tr:last-child td { border-bottom: none; }
+table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
+.td-day { font-weight: 650; color: var(--text); white-space: nowrap; }
+.td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+@media (max-width: 780px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.kv-list { list-style: none; }
+.kv-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13.5px;
+}
+.kv-list li:last-child { border-bottom: none; }
+.kv-k { color: var(--muted); flex-shrink: 0; }
+.kv-v { color: var(--text); text-align: right; font-weight: 550; }
+
+.access-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.access-item:last-child { border-bottom: none; }
+.access-name { font-weight: 650; font-size: 14px; color: var(--text); }
+.access-meta { font-family: var(--mono); font-size: 11.5px; color: var(--teal); margin: 2px 0 4px; }
+.access-dir { font-size: 13px; color: var(--muted); }
+
+.app-strip {
+  background: linear-gradient(180deg, #102131 0%, #0C1824 100%);
+  border: 1px solid #233E56;
+  border-radius: 11px;
+  padding: 20px 22px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.app-strip-copy { max-width: 590px; }
+.app-strip h2 { font-size: 17px; font-weight: 720; margin-bottom: 5px; }
+.app-strip p { font-size: 13.5px; color: var(--muted); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 680;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary {
+  background: var(--teal);
+  color: #062229;
+}
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { border-color: var(--teal); }
+
+.qa-item {
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.qa-item:first-of-type { border-top: none; padding-top: 2px; }
+.qa-item h3 { font-size: 15px; font-weight: 660; margin-bottom: 5px; color: var(--text); }
+.qa-item p { font-size: 13.8px; color: var(--muted); line-height: 1.55; }
+
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (max-width: 780px) {
+  .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .nearby-grid { grid-template-columns: 1fr; }
+}
+.near-card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  transition: border-color 0.14s;
+}
+.near-card:hover { border-color: var(--teal); text-decoration: none; }
+.near-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.near-name { font-size: 14px; font-weight: 660; color: var(--text); }
+.near-dist { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; }
+.near-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 12px;
+  margin: 18px 0 34px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.12s;
+}
+.hub-card:hover { border-color: var(--teal); text-decoration: none; transform: translateY(-1px); }
+.hub-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.hub-card h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.hub-region { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.hub-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hub-metrics strong { color: var(--text); font-weight: 650; }
+
+footer {
+  border-top: 1px solid var(--line-soft);
+  margin-top: 48px;
+  padding: 26px 0 42px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.foot-links a { color: var(--muted); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v10a4 4 0 0 1-8 0v-1"/><polyline points="5 15 8 12 11 15"/><circle cx="16" cy="4" r="1.5"/></svg></span>CoastHook</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/ramps/" class="">Boat Ramps</a>
+        <a href="/rivers/" class="active">WA Rivers</a>
+        <a href="/piers/" class="">Squid Piers</a>
+        <a class="nav-store" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Android</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+            <div class="crumb"><a href="/">CoastHook</a> / <a href="/rivers/">Washington Steelhead &amp; Salmon Rivers</a> / Skykomish River</div>
+            <section class="spot-head">
+              <div class="spot-head-main">
+                <div class="eyebrow-row">
+                  <span class="pill" id="live-status">83 GOOD</span>
+                  <span class="meta-loc">Puget Sound &middot; Gold Bar, WA</span>
+                </div>
+                <h1>Skykomish River</h1>
+                <p class="lede">Live USGS discharge and river stage near Gold Bar (USGS 12134500), benchmarked against the 1.5k–5.5k CFS steelhead and salmon flow band.</p>
+              </div>
+              <div class="stamp" id="live-updated">Snapshot Dec 28, 9:25 PM PT<br/>Mon 12/28</div>
+            </section>
+
+            <section class="inst-grid" aria-label="Current conditions">
+              <div class="inst">
+                <div class="inst-k">Live USGS Discharge</div>
+                <div class="inst-v " id="live-window">2,420 CFS</div>
+                <div class="inst-s">Stage 6.34 ft (-8% in 24h)</div>
+              </div>
+              <div class="inst">
+                <div class="inst-k">24-Hour River Trend</div>
+                <div class="inst-v " id="live-wind">-8% Drop</div>
+                <div class="inst-s">DROPPING · PRIME</div>
+              </div>
+              <div class="inst">
+                <div class="inst-k">Prime Fishable Band</div>
+                <div class="inst-v " id="live-tide">1.5k–5.5k CFS</div>
+                <div class="inst-s">Blowout above 7,500 CFS</div>
+              </div>
+              <div class="inst">
+                <div class="inst-k">Target Run &amp; WDFW Code</div>
+                <div class="inst-v text-val">Winter Steelhead · Fall Salmon</div>
+                <div class="inst-s">WDFW Code 844 · Check E-Rules</div>
+              </div>
+            </section>
+
+            
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>Skykomish River 48-Hour USGS Flow &amp; Forecast Hydrograph</h2>
+                    <span class="panel-note">USGS 12134500</span>
+                  </div>
+                  
+    <div class="chart-box">
+      <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="USGS 48-hour observed and NOAA 7-day forecast river flow hydrograph">
+        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">780</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">3.6k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">6.4k</text>
+        <rect x="52" y="41.2" width="610" height="96.39999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="41.2" x2="662" y2="41.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
+        
+        <polyline points="52.0,109.9 66.9,109.9 81.8,109.2 96.6,109.2 111.5,109.0 126.4,109.2 141.3,109.2 156.1,110.4 171.0,110.4 185.9,111.4 200.8,111.8 215.7,112.6 230.5,113.3 245.4,114.0 260.3,114.7 275.2,115.5 290.0,115.5" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="290.0,115.5 304.9,116.7 319.8,118.1 334.7,119.1 349.6,120.0 364.4,120.8 379.3,116.7 394.2,112.8 409.1,113.5 424.0,114.0 438.8,111.8 453.7,112.6 468.6,116.4 483.5,119.6 498.3,120.8 513.2,122.2 528.1,123.4 543.0,124.4 557.9,125.3 572.7,125.8 587.6,126.8 602.5,127.8 617.4,128.5 632.2,129.2 647.1,130.2 662.0,130.9" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="290.0" y1="20" x2="290.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="290.0" cy="115.5" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="290.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="290.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="364.4" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/04</text>
+      </svg>
+    </div>
+    <div class="chart-legend">
+      <span><i class="legend-dot" style="background:#2DD4BF;"></i>48h USGS Observed (CFS)</span>
+      <span><i class="legend-dot" style="background:#FBBF24;"></i>NOAA NWPS Forecast</span>
+      <span><i class="legend-dot" style="background:#34D399;"></i>Prime Fishable Band (1,500–5,500 CFS)</span>
+    </div>
+    
+                </section>
+                
+
+            
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>7-Day Conditions Outlook</h2>
+                    <span class="panel-note">NOAA + NWS 2.5km Forecast</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="outlook">
+                      <thead>
+                        <tr>
+                          <th>Day</th>
+                          <th>Best Window</th>
+                          <th>Projected Flow</th>
+                          <th>Rain &amp; Flow Trend</th>
+                          <th>Rating</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="td-day">Mon 12/28 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">2,420 CFS</td><td>42% Showers</td><td><span class="pill">83 GOOD</span></td></tr><tr><td class="td-day">Tue 12/29</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,270 CFS</td><td>99% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">7:30a – 2:30p</td><td class="td-mono">2,530 CFS</td><td>74% Rain</td><td><span class="pill pill-red">47 SKIP</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">2,540 CFS</td><td>Dry</td><td><span class="pill">82 GOOD</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,140 CFS</td><td>Dry</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,990 CFS</td><td>31% Cloudy</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,850 CFS</td><td>68% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                
+
+            <section class="two-col">
+              
+                <div class="panel">
+                  <div class="panel-head"><h2>Gage &amp; Watershed Benchmarks</h2></div>
+                  <ul class="kv-list">
+                    <li><span class="kv-k">USGS Gage Reference</span><span class="kv-v mono">USGS 12134500</span></li>
+                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">6.34 ft (2,420 CFS)</span></li>
+                    <li><span class="kv-k">Green Water Band</span><span class="kv-v mono">1.5k–5.5k CFS</span></li>
+                    <li><span class="kv-k">High / Muddy Threshold</span><span class="kv-v mono">7,500 CFS</span></li>
+                    <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">844</span></li>
+                    <li><span class="kv-k">Gage Coordinates</span><span class="kv-v mono"><a href="https://www.google.com/maps/search/?api=1&amp;query=47.8373,-121.6668" target="_blank" rel="noopener">47.8373°N, 121.6668°W &nearr;</a></span></li>
+                  </ul>
+                  <p style="font-size:12.8px;color:var(--dim);margin-top:10px;">Check WDFW E-Rules · Selective gear in season</p>
+                </div>
+                
+                    <div class="panel">
+                      <div class="panel-head"><h2>Public Access &amp; Boat Launches</h2><span class="panel-note">WDFW Managed Sites</span></div>
+                      <div class="access-item"><div class="access-name">Big Eddy</div><div class="access-meta">Hand Launch · Parking · Year-round &middot; State Parks &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=47.83604,-121.65763" target="_blank" rel="noopener">Map &nearr;</a></div><div class="access-dir">East on US-2 from Gold Bar across Skykomish River Bridge; access on right next to bridge.</div></div><div class="access-item"><div class="access-name">Jonker</div><div class="access-meta">Bank Walk-In · Parking · Year-round &middot; WDFW &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=47.85845,-121.81466" target="_blank" rel="noopener">Map &nearr;</a></div><div class="access-dir">East on US-2 in Sultan, right on JW Mann Rd across Skykomish River Bridge; access 0.2 mi on left.</div></div><div class="access-item"><div class="access-name">Ben Howard Hole</div><div class="access-meta">Concrete Boat Ramp · Parking · Year-round &middot; WDFW &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=47.84514,-121.92746" target="_blank" rel="noopener">Map &nearr;</a></div><div class="access-dir">South from Monroe on SR-203 across Skykomish River Bridge, left on Ben Howard Rd 2.0 mi; access on left.</div></div><div class="access-item"><div class="access-name">Lewis Street</div><div class="access-meta">Concrete Boat Ramp · Parking · Year-round &middot; WDFW &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=47.84644,-121.97226" target="_blank" rel="noopener">Map &nearr;</a></div><div class="access-dir">In Monroe heading south on SR-203; access on right immediately before Skykomish River Bridge.</div></div>
+                    </div>
+                    
+                
+            </section>
+
+            
+    <section class="app-strip">
+      <div class="app-strip-copy">
+        <h2>Get notified when the Skykomish River drops into prime shape</h2>
+        <p>Instead of refreshing USGS tables all week, use CoastHook on iOS or Android to compare all 10 Washington steelhead rivers side by side and catch the green drop after a storm.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </section>
+    
+
+            <section class="panel">
+              <div class="panel-head"><h2>Common Questions for Skykomish River</h2></div>
+              <div class="qa-item"><h3>What CFS flow fishes best on the Skykomish River?</h3><p>On the Skykomish River at Gold Bar (USGS 12134500), bank and drift-boat anglers typically look for flows inside 1.5k–5.5k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 7,500 CFS.</p></div><div class="qa-item"><h3>Is the Skykomish River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 2,420 CFS at 6.34 ft (-8% Drop, DROPPING · PRIME). Dropping on green recession inside 1.5k–5.5k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Skykomish River?</h3><p>Public launches and walk-ins include Big Eddy, Jonker, Ben Howard Hole, Lewis Street. Check WDFW E-Rules · Selective gear in season</p></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Closest Washington Steelhead &amp; Salmon Rivers</h2>
+                <span class="panel-note">Sorted by straight-line distance</span>
+              </div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">17.7 mi</span></div><div class="near-sub">9,520 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">44.1 mi</span></div><div class="near-sub">1,060 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">52.1 mi</span></div><div class="near-sub">13,900 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">103.2 mi</span></div><div class="near-sub">2,880 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">115.5 mi</span></div><div class="near-sub">2,090 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">119.9 mi</span></div><div class="near-sub">4,330 CFS · HIGH FLOW</div></a></div>
+            </section>
+            
+    <script>
+    (function() {
+      var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=rivers";
+      fetch(api, { mode: "cors" }).then(function(r) {
+        return r.ok ? r.json() : null;
+      }).then(function(data) {
+        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
+        var s = data.days[0].spots.find(function(x) { return x.id === "skykomish-goldbar"; });
+        if (!s) return;
+        var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        set("live-window", (s.bestWindow || "").replace("->", "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
+        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : (s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : ""));
+        set("live-status", s.ratingBadge || s.windowSubLabel);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-updated", "Live NOAA/USGS sync · " + dLbl);
+      }).catch(function() {});
+    })();
+    </script>
+    
+            
+  </main>
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, NOAA, and USGS.</div>
+      <div class="foot-links">
+        <a href="/ramps/">Boat Ramps</a>
+        <a href="/rivers/">WA Rivers</a>
+        <a href="/piers/">Squid Piers</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/rivers/skykomish-goldbar/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
   <title>Skykomish River Flow (CFS), Hydrograph &amp; Steelhead Level (Gold Bar) | CoastHook</title>
   <meta name="description" content="Live 15-min USGS river flow (2,400 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Skykomish River near Gold Bar, WA." />
@@ -18,6 +19,29 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CoastHook",
+          "item": "https://coasthook.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Washington Steelhead & Salmon Rivers",
+          "item": "https://coasthook.com/rivers/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Skykomish River",
+          "item": "https://coasthook.com/rivers/skykomish-goldbar/"
+        }
+      ]
+    },
     {
       "@type": "Place",
       "name": "Skykomish River",
@@ -587,8 +611,10 @@ footer {
         <a href="/ramps/" class="">Boat Ramps</a>
         <a href="/rivers/" class="active">WA Rivers</a>
         <a href="/piers/" class="">Squid Piers</a>
-        <a class="nav-store" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">iOS App</a>
-        <a class="nav-store" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Android</a>
+        <a href="/or/" class="">OR</a>
+        <a href="/ca/" class="">CA</a>
+        <a class="nav-store" data-store-cta="ios" data-campaign="web_rivers_skykomish-goldbar_nav" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_rivers_skykomish-goldbar_nav&amp;mt=8" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" data-store-cta="android" data-campaign="web_rivers_skykomish-goldbar_nav" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dtop_nav%26utm_campaign%3Dweb_rivers_skykomish-goldbar_nav" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
   </header>
@@ -604,7 +630,7 @@ footer {
                 <h1>Skykomish River</h1>
                 <p class="lede">Live USGS discharge and river stage near Gold Bar (USGS 12134500), benchmarked against the 1.5k–5.5k CFS steelhead and salmon flow band.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 29, 5:19 AM PT<br/>Tue 12/29</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 29, 5:37 AM PT<br/>Tue 12/29</div>
             </section>
             
             <section class="inst-grid" aria-label="Current conditions">
@@ -642,7 +668,7 @@ footer {
         <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">780</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">3.6k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">6.4k</text>
         <rect x="52" y="41.2" width="610" height="96.39999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="41.2" x2="662" y2="41.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
         
-        <polyline points="52.0,108.5 66.2,108.5 80.4,109.2 94.6,109.0 108.7,109.9 122.9,111.1 137.1,111.1 151.3,111.4 165.5,112.6 179.7,113.3 193.9,114.0 208.0,114.7 222.2,115.0 236.4,115.0 250.6,115.5 264.8,115.7 279.0,115.9" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="52.0,109.2 66.2,109.0 80.4,109.2 94.6,109.7 108.7,109.9 122.9,110.6 137.1,111.1 151.3,111.8 165.5,112.8 179.7,113.5 193.9,114.0 208.0,114.3 222.2,115.0 236.4,115.0 250.6,115.9 264.8,115.7 279.0,115.9" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <polyline points="279.0,115.9 293.2,119.1 307.3,120.0 321.5,120.8 335.7,116.7 349.9,112.8 364.1,113.5 378.3,114.0 392.5,111.8 406.7,112.6 420.8,116.4 435.0,119.6 449.2,120.8 463.4,122.2 477.6,123.4 491.8,124.4 506.0,125.3 520.1,125.8 534.3,126.8 548.5,127.8 562.7,128.5 576.9,129.2 591.1,130.2 605.3,130.9 619.4,131.4 633.6,131.6 647.8,132.3 662.0,132.8" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
         <line x1="279.0" y1="20" x2="279.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="279.0" cy="115.9" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="279.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
         <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="279.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="364.1" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/05</text>
@@ -675,7 +701,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Tue 12/29 · Today</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,400 CFS</td><td>92% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">7:30a – 2:30p</td><td class="td-mono">2,530 CFS</td><td>71% Rain</td><td><span class="pill pill-red">47 SKIP</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">2,540 CFS</td><td>Dry</td><td><span class="pill">82 GOOD</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,140 CFS</td><td>Dry</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,990 CFS</td><td>35% Showers</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,850 CFS</td><td>83% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,750 CFS</td><td>66% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr>
+                        <tr><td class="td-day">Tue 12/29 · Today</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,400 CFS</td><td>92% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Wed 12/30</td><td class="td-mono">7:30a – 2:30p</td><td class="td-mono">2,530 CFS</td><td>71% Rain</td><td><span class="pill pill-red">47 SKIP</span></td></tr><tr><td class="td-day">Thu 12/31</td><td class="td-mono">7:30a – 3:00p</td><td class="td-mono">2,540 CFS</td><td>Dry</td><td><span class="pill">82 GOOD</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,140 CFS</td><td>Dry</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,990 CFS</td><td>35% Showers</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,850 CFS</td><td>83% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,750 CFS</td><td>74% Rain</td><td><span class="pill">RECEDING OUTLOOK</span></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -712,8 +738,8 @@ footer {
         <p>Instead of refreshing USGS tables all week, use CoastHook on iOS or Android to compare all 10 Washington steelhead rivers side by side and catch the green drop after a storm.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">App Store (iOS)</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Google Play</a>
+        <a class="btn btn-primary" data-store-cta="ios" data-campaign="web_rivers_skykomish-goldbar" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_rivers_skykomish-goldbar&amp;mt=8" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a class="btn btn-ghost" data-store-cta="android" data-campaign="web_rivers_skykomish-goldbar" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dspot_cta%26utm_campaign%3Dweb_rivers_skykomish-goldbar" target="_blank" rel="noopener">Google Play</a>
       </div>
     </section>
     
@@ -728,7 +754,7 @@ footer {
                 <h2>Closest Washington Steelhead &amp; Salmon Rivers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">17.7 mi</span></div><div class="near-sub">9,180 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">44.1 mi</span></div><div class="near-sub">1,060 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">52.1 mi</span></div><div class="near-sub">13,500 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">103.2 mi</span></div><div class="near-sub">2,740 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">115.5 mi</span></div><div class="near-sub">2,040 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">119.9 mi</span></div><div class="near-sub">3,980 CFS · FISHABLE</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">17.7 mi</span></div><div class="near-sub">9,150 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">44.1 mi</span></div><div class="near-sub">1,060 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">52.1 mi</span></div><div class="near-sub">13,500 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">103.2 mi</span></div><div class="near-sub">2,740 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">115.5 mi</span></div><div class="near-sub">2,040 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">119.9 mi</span></div><div class="near-sub">3,980 CFS · FISHABLE</div></a></div>
             </section>
             
     <script>
@@ -755,15 +781,18 @@ footer {
   </main>
   <footer>
     <div class="wrap foot-row">
-      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, NOAA, and USGS.</div>
+      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, ODFW, CDFW, NOAA, and USGS.</div>
       <div class="foot-links">
         <a href="/ramps/">Boat Ramps</a>
         <a href="/rivers/">WA Rivers</a>
         <a href="/piers/">Squid Piers</a>
+        <a href="/or/">Oregon</a>
+        <a href="/ca/">California</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </div>
     </div>
   </footer>
+  <script defer src="/assets/analytics.js"></script>
 </body>
 </html>

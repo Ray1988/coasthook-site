@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://coasthook.com/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://coasthook.com/download/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://coasthook.com/privacy.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://coasthook.com/terms.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://coasthook.com/download/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://coasthook.com/privacy.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq></url>
+  <url><loc>https://coasthook.com/terms.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq></url>
   <url><loc>https://coasthook.com/ramps/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://coasthook.com/ramps/brownsville-marina/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://coasthook.com/ramps/des-moines-marina/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
@@ -65,4 +65,14 @@
   <url><loc>https://coasthook.com/piers/illahee-pier/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://coasthook.com/piers/fox-island-pier/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://coasthook.com/piers/point-defiance-pier/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://coasthook.com/or/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/or/ramps/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/or/rivers/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/or/crabbing/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/or/piers/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/ca/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/ca/ramps/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/ca/rivers/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/ca/crabbing/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coasthook.com/ca/piers/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
 </urlset>

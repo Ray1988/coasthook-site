@@ -3,75 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download CoastHook — West Coast Fishing &amp; Tides</title>
-  <meta property="og:title" content="CoastHook — West Coast Fishing &amp; Tides" />
-  <meta property="og:description" content="Live NOAA tides, wind chop, Precision Troll HUD, AI private catch logbook, pier forecasts, creel stats &amp; river flows." />
+  <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/download/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <title>Download CoastHook: West Coast Fishing, Tides, Ramps &amp; Rivers (iOS &amp; Android)</title>
+  <meta name="description" content="Download CoastHook free on iOS and Android. Live NOAA tides, Puget Sound boat ramp chop, 15-minute USGS steelhead river hydrographs, squid pier forecasts, and GPS Troll HUD." />
+  <link rel="canonical" href="https://coasthook.com/download/" />
+  <meta property="og:title" content="Download CoastHook for iOS &amp; Android" />
+  <meta property="og:description" content="Live NOAA tides, boat ramp chop, Precision Troll HUD, USGS river flows, squid pier forecasts &amp; private AI catch logbook." />
   <meta property="og:url" content="https://coasthook.com/download/" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script>
     (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      var rawCt = (params.get('ct') || params.get('utm_campaign') || params.get('src') || 'web_download').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'web_download';
+      var rawMed = (params.get('utm_medium') || 'smart_redirect').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'smart_redirect';
+      var iosUrl = 'https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=' + encodeURIComponent(rawCt) + '&mt=8';
+      var playRef = 'utm_source=coasthook_web&utm_medium=' + rawMed + '&utm_campaign=' + rawCt;
+      var androidUrl = 'https://play.google.com/store/apps/details?id=com.onwatermarine.app&referrer=' + encodeURIComponent(playRef);
+
+      window.__CH_STORE_URLS = { ios: iosUrl, android: androidUrl, ct: rawCt };
+
       var ua = navigator.userAgent || '';
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       if (isAndroid) {
-        window.location.replace('https://play.google.com/store/apps/details?id=com.onwatermarine.app');
+        window.location.replace(androidUrl);
       } else if (isIOS) {
-        window.location.replace('https://apps.apple.com/us/app/id6785412778');
+        window.location.replace(iosUrl);
       }
     })();
   </script>
   <style>
+    :root {
+      --bg: #081119; --bg-elev: #0D1924; --line: #1D3144;
+      --text: #EAF0F6; --muted: #8A9EB2; --teal: #2DD4BF;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0B1220;
-      color: #F8FAFC;
+      font-family: var(--sans);
+      background: radial-gradient(760px 380px at 50% 0%, rgba(25, 74, 96, 0.34) 0%, transparent 70%), var(--bg);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      margin: 0;
       padding: 20px;
       text-align: center;
     }
     .card {
-      background: #162133;
-      border: 1px solid #26354D;
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 440px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 28px;
+      max-width: 450px;
+      width: 100%;
     }
+    h1 { font-size: 26px; font-weight: 780; letter-spacing: -0.4px; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin-bottom: 20px; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .btn {
-      display: inline-block;
-      margin: 8px 6px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 680;
       text-decoration: none;
     }
-    .ios { background: #38BDF8; color: #082F49; }
-    .android { background: #0F172A; color: #F8FAFC; border: 1px solid #334155; }
+    .ios { background: var(--teal); color: #062229; }
+    .android { background: #101F2D; color: var(--text); border: 1px solid var(--line); }
+    .android:hover { border-color: var(--teal); }
     .home {
-      display: inline-block;
-      margin-top: 16px;
-      font-size: 13px;
-      color: #94A3B8;
-      text-decoration: none;
+      display: inline-block; margin-top: 18px; font-size: 13px; color: var(--muted); text-decoration: none;
     }
-    .home:hover { color: #38BDF8; }
+    .home:hover { color: var(--teal); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1 style="margin:0 0 10px;">CoastHook</h1>
-    <p id="status" style="color:#94A3B8;font-size:14px;margin:0 0 18px;">Choose your platform to download CoastHook:</p>
-    <div>
-      <a class="btn ios" href="https://apps.apple.com/us/app/id6785412778">App Store (iOS)</a>
-      <a class="btn android" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app">Google Play</a>
+  <main class="card">
+    <h1>CoastHook</h1>
+    <p id="status">Free NOAA tides, Puget Sound boat ramp chop, USGS steelhead river hydrographs, and GPS Troll HUD. No login required.</p>
+    <div class="row">
+      <a id="cta-ios" class="btn ios" data-store-cta="ios" data-campaign="web_download" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_download&amp;mt=8">App Store (iOS)</a>
+      <a id="cta-android" class="btn android" data-store-cta="android" data-campaign="web_download" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Ddownload_page%26utm_campaign%3Dweb_download">Google Play</a>
     </div>
-    <a class="home" href="https://coasthook.com/">&larr; Learn more at coasthook.com</a>
-  </div>
+    <a class="home" href="https://coasthook.com/">&larr; Browse live forecasts on coasthook.com</a>
+  </main>
   <script>
     (function () {
+      var urls = window.__CH_STORE_URLS;
+      if (urls) {
+        var iosEl = document.getElementById('cta-ios');
+        var andEl = document.getElementById('cta-android');
+        if (iosEl) { iosEl.href = urls.ios; iosEl.setAttribute('data-campaign', urls.ct); }
+        if (andEl) { andEl.href = urls.android; andEl.setAttribute('data-campaign', urls.ct); }
+      }
       var ua = navigator.userAgent || '';
       var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       if (isMobile) {
@@ -80,5 +106,6 @@
       }
     })();
   </script>
+  <script defer src="/assets/analytics.js"></script>
 </body>
 </html>

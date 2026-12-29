@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/piers/waterman-pier/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
   <title>Waterman Pier Squid Tide, Wind Shelter &amp; Tonight&#x27;s Window | CoastHook</title>
   <meta name="description" content="Tonight&#x27;s squid jigging window (7:45–10:15p), bluff wind shelter (7–17 mph S), and 7-day NOAA night tide chart at Waterman Pier in Port Orchard, WA." />
@@ -18,6 +19,29 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CoastHook",
+          "item": "https://coasthook.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Puget Sound Squid Piers",
+          "item": "https://coasthook.com/piers/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Waterman Pier",
+          "item": "https://coasthook.com/piers/waterman-pier/"
+        }
+      ]
+    },
     {
       "@type": "Place",
       "name": "Waterman Pier",
@@ -587,8 +611,10 @@ footer {
         <a href="/ramps/" class="">Boat Ramps</a>
         <a href="/rivers/" class="">WA Rivers</a>
         <a href="/piers/" class="active">Squid Piers</a>
-        <a class="nav-store" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">iOS App</a>
-        <a class="nav-store" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Android</a>
+        <a href="/or/" class="">OR</a>
+        <a href="/ca/" class="">CA</a>
+        <a class="nav-store" data-store-cta="ios" data-campaign="web_piers_waterman-pier_nav" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_piers_waterman-pier_nav&amp;mt=8" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" data-store-cta="android" data-campaign="web_piers_waterman-pier_nav" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dtop_nav%26utm_campaign%3Dweb_piers_waterman-pier_nav" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
   </header>
@@ -604,7 +630,7 @@ footer {
                 <h1>Waterman Pier</h1>
                 <p class="lede">Night tide height, dock orientation (Bluff Shelter), and wind exposure for squid jigging at Waterman Pier in Port Orchard (WDFW Area 10).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 29, 5:19 AM PT<br/>Tue 12/29</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 29, 5:37 AM PT<br/>Tue 12/29</div>
             </section>
             
             <section class="inst-grid" aria-label="Current conditions">
@@ -712,8 +738,8 @@ footer {
         <p>When wind shifts across Puget Sound, one shore blows out while the opposite bluff stays glass calm. Open CoastHook on iOS or Android to rank sheltered piers for tonight.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">App Store (iOS)</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Google Play</a>
+        <a class="btn btn-primary" data-store-cta="ios" data-campaign="web_piers_waterman-pier" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_piers_waterman-pier&amp;mt=8" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a class="btn btn-ghost" data-store-cta="android" data-campaign="web_piers_waterman-pier" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dspot_cta%26utm_campaign%3Dweb_piers_waterman-pier" target="_blank" rel="noopener">Google Play</a>
       </div>
     </section>
     
@@ -728,7 +754,7 @@ footer {
                 <h2>Closest Puget Sound Squid Piers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/piers/illahee-pier/"><div class="near-top"><span class="near-name">Illahee Pier</span><span class="near-dist">2.0 mi</span></div><div class="near-sub">8:15–10:30a · 78 GOOD</div></a><a class="near-card" href="/piers/harper-pier/"><div class="near-top"><span class="near-name">Harper Pier</span><span class="near-dist">4.7 mi</span></div><div class="near-sub">6:45–9:30p · 81 GOOD</div></a><a class="near-card" href="/piers/seacrest-pier/"><div class="near-top"><span class="near-name">Seacrest Pier</span><span class="near-dist">9.5 mi</span></div><div class="near-sub">6:45–9:45p · 84 GOOD</div></a><a class="near-card" href="/piers/shilshole-pier/"><div class="near-top"><span class="near-name">Shilshole Pier</span><span class="near-dist">10.7 mi</span></div><div class="near-sub">6:15–7:15a · 86 PRIME</div></a><a class="near-card" href="/piers/seattle-pier-62/"><div class="near-top"><span class="near-name">Pier 62</span><span class="near-dist">11.3 mi</span></div><div class="near-sub">6:45–9:45p · 83 GOOD</div></a><a class="near-card" href="/piers/kingston-pier/"><div class="near-top"><span class="near-name">Kingston Pier</span><span class="near-dist">15.8 mi</span></div><div class="near-sub">3:45–6:45a · 71 GOOD</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/piers/illahee-pier/"><div class="near-top"><span class="near-name">Illahee Pier</span><span class="near-dist">2.0 mi</span></div><div class="near-sub">8:15–10:30a · 78 GOOD</div></a><a class="near-card" href="/piers/harper-pier/"><div class="near-top"><span class="near-name">Harper Pier</span><span class="near-dist">4.7 mi</span></div><div class="near-sub">6:45–9:30p · 81 GOOD</div></a><a class="near-card" href="/piers/seacrest-pier/"><div class="near-top"><span class="near-name">Seacrest Pier</span><span class="near-dist">9.5 mi</span></div><div class="near-sub">6:45–9:45p · 84 GOOD</div></a><a class="near-card" href="/piers/shilshole-pier/"><div class="near-top"><span class="near-name">Shilshole Pier</span><span class="near-dist">10.7 mi</span></div><div class="near-sub">6:15–7:15a · 86 PRIME</div></a><a class="near-card" href="/piers/seattle-pier-62/"><div class="near-top"><span class="near-name">Pier 62</span><span class="near-dist">11.3 mi</span></div><div class="near-sub">6:45–9:45p · 83 GOOD</div></a><a class="near-card" href="/piers/kingston-pier/"><div class="near-top"><span class="near-name">Kingston Pier</span><span class="near-dist">15.8 mi</span></div><div class="near-sub">7:45–10:45a · 68 FAIR</div></a></div>
             </section>
             
     <script>
@@ -755,15 +781,18 @@ footer {
   </main>
   <footer>
     <div class="wrap foot-row">
-      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, NOAA, and USGS.</div>
+      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, ODFW, CDFW, NOAA, and USGS.</div>
       <div class="foot-links">
         <a href="/ramps/">Boat Ramps</a>
         <a href="/rivers/">WA Rivers</a>
         <a href="/piers/">Squid Piers</a>
+        <a href="/or/">Oregon</a>
+        <a href="/ca/">California</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </div>
     </div>
   </footer>
+  <script defer src="/assets/analytics.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/rivers/satsop-satsop/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
   <title>Satsop River Flow (CFS), Hydrograph &amp; Steelhead Level (Satsop) | CoastHook</title>
   <meta name="description" content="Live 15-min USGS river flow (2,740 CFS), 48h hydrograph, NOAA rain-flow forecast, and WDFW public access points on the Satsop River near Satsop, WA." />
@@ -18,6 +19,29 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CoastHook",
+          "item": "https://coasthook.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Washington Steelhead & Salmon Rivers",
+          "item": "https://coasthook.com/rivers/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Satsop River",
+          "item": "https://coasthook.com/rivers/satsop-satsop/"
+        }
+      ]
+    },
     {
       "@type": "Place",
       "name": "Satsop River",
@@ -51,7 +75,7 @@
           "name": "Is the Satsop River dropping or rising today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latest 15-minute USGS reading is 2,740 CFS at 30.79 ft (-18% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 800\u20133k CFS."
+            "text": "Latest 15-minute USGS reading is 2,740 CFS at 30.79 ft (-17% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 800\u20133k CFS."
           }
         },
         {
@@ -587,8 +611,10 @@ footer {
         <a href="/ramps/" class="">Boat Ramps</a>
         <a href="/rivers/" class="active">WA Rivers</a>
         <a href="/piers/" class="">Squid Piers</a>
-        <a class="nav-store" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">iOS App</a>
-        <a class="nav-store" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Android</a>
+        <a href="/or/" class="">OR</a>
+        <a href="/ca/" class="">CA</a>
+        <a class="nav-store" data-store-cta="ios" data-campaign="web_rivers_satsop-satsop_nav" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_rivers_satsop-satsop_nav&amp;mt=8" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" data-store-cta="android" data-campaign="web_rivers_satsop-satsop_nav" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dtop_nav%26utm_campaign%3Dweb_rivers_satsop-satsop_nav" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
   </header>
@@ -604,18 +630,18 @@ footer {
                 <h1>Satsop River</h1>
                 <p class="lede">Live USGS discharge and river stage near Satsop (USGS 12035000), benchmarked against the 800–3k CFS steelhead and salmon flow band.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 29, 5:19 AM PT<br/>Tue 12/29</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 29, 5:37 AM PT<br/>Tue 12/29</div>
             </section>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Live USGS Discharge</div>
                 <div class="inst-v " id="live-window">2,740 CFS</div>
-                <div class="inst-s">Stage 30.79 ft (-18% in 24h)</div>
+                <div class="inst-s">Stage 30.79 ft (-17% in 24h)</div>
               </div>
               <div class="inst">
                 <div class="inst-k">24-Hour River Trend</div>
-                <div class="inst-v " id="live-wind">-18% Drop</div>
+                <div class="inst-v " id="live-wind">-17% Drop</div>
                 <div class="inst-s">DROPPING · PRIME</div>
               </div>
               <div class="inst">
@@ -639,12 +665,12 @@ footer {
                   
     <div class="chart-box">
       <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="USGS 48-hour observed and NOAA 7-day forecast river flow hydrograph">
-        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">240</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">2.4k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">4.6k</text>
-        <rect x="52" y="69.4" width="610" height="68.19999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="69.4" x2="662" y2="69.4" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
-        <line x1="52" y1="22.9" x2="662" y2="22.9" stroke="#F87171" stroke-opacity="0.55" stroke-dasharray="4,3" stroke-width="1"/>
-        <polyline points="52.0,41.2 66.2,41.5 80.4,46.2 94.6,47.1 108.7,50.2 122.9,53.9 137.1,55.2 151.3,57.0 165.5,59.8 179.7,62.0 193.9,64.5 208.0,67.3 222.2,69.7 236.4,72.2 250.6,74.7 264.8,75.9 279.0,77.5" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="279.0,77.5 293.2,76.9 307.3,75.3 321.5,70.4 335.7,67.3 349.9,65.4 364.1,62.3 378.3,60.7 392.5,59.5 406.7,58.6 420.8,58.3 435.0,59.8 449.2,62.3 463.4,65.4 477.6,68.2 491.8,71.9 506.0,75.3 520.1,78.4 534.3,81.8 548.5,85.2 562.7,84.9 576.9,82.1 591.1,79.7 605.3,78.1 619.4,77.5 633.6,76.9 647.8,76.3 662.0,75.0" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="279.0" y1="20" x2="279.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="279.0" cy="77.5" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="279.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">237</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">2.4k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">4.6k</text>
+        <rect x="52" y="69.9" width="610" height="67.69999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="69.9" x2="662" y2="69.9" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
+        <line x1="52" y1="23.7" x2="662" y2="23.7" stroke="#F87171" stroke-opacity="0.55" stroke-dasharray="4,3" stroke-width="1"/>
+        <polyline points="52.0,41.2 66.2,42.8 80.4,46.8 94.6,49.5 108.7,51.7 122.9,54.5 137.1,55.7 151.3,57.9 165.5,60.3 179.7,62.8 193.9,65.9 208.0,68.3 222.2,71.1 236.4,73.6 250.6,75.4 264.8,76.3 279.0,77.9" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="279.0,77.9 293.2,77.3 307.3,75.7 321.5,70.8 335.7,67.7 349.9,65.9 364.1,62.8 378.3,61.2 392.5,60.0 406.7,59.1 420.8,58.8 435.0,60.3 449.2,62.8 463.4,65.9 477.6,68.6 491.8,72.3 506.0,75.7 520.1,78.8 534.3,82.2 548.5,85.6 562.7,85.3 576.9,82.5 591.1,80.0 605.3,78.5 619.4,77.9 633.6,77.3 647.8,76.6 662.0,75.4" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="279.0" y1="20" x2="279.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="279.0" cy="77.9" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="279.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
         <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/27</text><text x="279.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/29</text><text x="364.1" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/05</text>
       </svg>
     </div>
@@ -712,15 +738,15 @@ footer {
         <p>Instead of refreshing USGS tables all week, use CoastHook on iOS or Android to compare all 10 Washington steelhead rivers side by side and catch the green drop after a storm.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778" target="_blank" rel="noopener">App Store (iOS)</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app" target="_blank" rel="noopener">Google Play</a>
+        <a class="btn btn-primary" data-store-cta="ios" data-campaign="web_rivers_satsop-satsop" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_rivers_satsop-satsop&amp;mt=8" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a class="btn btn-ghost" data-store-cta="android" data-campaign="web_rivers_satsop-satsop" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dspot_cta%26utm_campaign%3Dweb_rivers_satsop-satsop" target="_blank" rel="noopener">Google Play</a>
       </div>
     </section>
     
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Satsop River</h2></div>
-              <div class="qa-item"><h3>What CFS flow fishes best on the Satsop River?</h3><p>On the Satsop River at Satsop (USGS 12035000), bank and drift-boat anglers typically look for flows inside 800–3k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 4,500 CFS.</p></div><div class="qa-item"><h3>Is the Satsop River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 2,740 CFS at 30.79 ft (-18% Drop, DROPPING · PRIME). Dropping on green recession inside 800–3k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Satsop River?</h3><p>Public launches and walk-ins include W Fork Satsop, Double Bridges, Wharton, Fuller Bridge. Check WDFW E-Rules · Selective gear / no bait in season</p></div>
+              <div class="qa-item"><h3>What CFS flow fishes best on the Satsop River?</h3><p>On the Satsop River at Satsop (USGS 12035000), bank and drift-boat anglers typically look for flows inside 800–3k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 4,500 CFS.</p></div><div class="qa-item"><h3>Is the Satsop River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 2,740 CFS at 30.79 ft (-17% Drop, DROPPING · PRIME). Dropping on green recession inside 800–3k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Satsop River?</h3><p>Public launches and walk-ins include W Fork Satsop, Double Bridges, Wharton, Fuller Bridge. Check WDFW E-Rules · Selective gear / no bait in season</p></div>
             </section>
 
             <section class="panel">
@@ -755,15 +781,18 @@ footer {
   </main>
   <footer>
     <div class="wrap foot-row">
-      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, NOAA, and USGS.</div>
+      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, ODFW, CDFW, NOAA, and USGS.</div>
       <div class="foot-links">
         <a href="/ramps/">Boat Ramps</a>
         <a href="/rivers/">WA Rivers</a>
         <a href="/piers/">Squid Piers</a>
+        <a href="/or/">Oregon</a>
+        <a href="/ca/">California</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </div>
     </div>
   </footer>
+  <script defer src="/assets/analytics.js"></script>
 </body>
 </html>

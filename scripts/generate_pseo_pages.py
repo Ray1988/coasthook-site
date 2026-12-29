@@ -16,15 +16,49 @@ import math
 import os
 import re
 import subprocess
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 BASE_URL = "https://coasthook.com"
 API_BASE = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app"
-IOS_URL = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778"
-ANDROID_URL = "https://play.google.com/store/apps/details?id=com.onwatermarine.app"
+IOS_APP_ID = "6785412778"
+IOS_BASE_URL = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778"
+ANDROID_BASE_URL = "https://play.google.com/store/apps/details?id=com.onwatermarine.app"
+APPLE_PROVIDER_TOKEN = os.environ.get("COASTHOOK_APPLE_PT", "").strip()
+LEGAL_LASTMOD = "2026-12-13"
+DOWNLOAD_LASTMOD = "2026-12-29"
+WC_EXPANSION_LASTMOD = "2026-12-29"
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DOCS_DIR = _REPO_ROOT if os.path.exists(os.path.join(_REPO_ROOT, "CNAME")) else os.path.join(_REPO_ROOT, "docs")
 LIVE_SITE_DIR = "/Users/rayli/project/salmonFishingAssistant/coasthook-site"
+
+
+def ios_store_url(campaign="web_cta"):
+    ct = re.sub(r"[^a-zA-Z0-9_-]", "", str(campaign or "web_cta"))[:40] or "web_cta"
+    params = []
+    if APPLE_PROVIDER_TOKEN:
+        params.append(f"pt={urllib.parse.quote(APPLE_PROVIDER_TOKEN)}")
+    params.append(f"ct={urllib.parse.quote(ct)}")
+    params.append("mt=8")
+    return f"{IOS_BASE_URL}?{'&'.join(params)}"
+
+
+def android_store_url(campaign="web_cta", medium="pseo_cta"):
+    ct = re.sub(r"[^a-zA-Z0-9_-]", "", str(campaign or "web_cta"))[:40] or "web_cta"
+    med = re.sub(r"[^a-zA-Z0-9_-]", "", str(medium or "pseo_cta"))[:32] or "pseo_cta"
+    ref = f"utm_source=coasthook_web&utm_medium={med}&utm_campaign={ct}"
+    return f"{ANDROID_BASE_URL}&referrer={urllib.parse.quote(ref, safe='')}"
+
+
+def make_breadcrumb_ld(items):
+    """Build schema.org BreadcrumbList from [(name, absolute_url), ...]."""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": idx, "name": label, "item": url}
+            for idx, (label, url) in enumerate(items, start=1)
+        ],
+    }
 
 FAVICON_DATA_URI = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -787,15 +821,18 @@ def render_river_svg(hist, fcst, min_cfs, max_cfs, blown_cfs):
     """
 
 
-def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None):
+def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, nav_campaign="web_nav"):
     ld_tag = ""
     if json_ld:
         ld_tag = f'<script type="application/ld+json">\n{json.dumps(json_ld, indent=2)}\n</script>'
+    nav_ios = ios_store_url(f"{nav_campaign}_nav")
+    nav_and = android_store_url(f"{nav_campaign}_nav", medium="top_nav")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id={IOS_APP_ID}, app-argument={esc(canonical)}" />
   <link rel="icon" href="{FAVICON_DATA_URI}" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
@@ -818,8 +855,10 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None):
         <a href="/ramps/" class="{'active' if active_nav=='ramps' else ''}">Boat Ramps</a>
         <a href="/rivers/" class="{'active' if active_nav=='rivers' else ''}">WA Rivers</a>
         <a href="/piers/" class="{'active' if active_nav=='piers' else ''}">Squid Piers</a>
-        <a class="nav-store" href="{IOS_URL}" target="_blank" rel="noopener">iOS App</a>
-        <a class="nav-store" href="{ANDROID_URL}" target="_blank" rel="noopener">Android</a>
+        <a href="/or/" class="{'active' if active_nav=='or' else ''}">OR</a>
+        <a href="/ca/" class="{'active' if active_nav=='ca' else ''}">CA</a>
+        <a class="nav-store" data-store-cta="ios" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_ios)}" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" data-store-cta="android" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_and)}" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
   </header>
@@ -828,22 +867,27 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None):
   </main>
   <footer>
     <div class="wrap foot-row">
-      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, NOAA, and USGS.</div>
+      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, ODFW, CDFW, NOAA, and USGS.</div>
       <div class="foot-links">
         <a href="/ramps/">Boat Ramps</a>
         <a href="/rivers/">WA Rivers</a>
         <a href="/piers/">Squid Piers</a>
+        <a href="/or/">Oregon</a>
+        <a href="/ca/">California</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </div>
     </div>
   </footer>
+  <script defer src="/assets/analytics.js"></script>
 </body>
 </html>
 """
 
 
-def app_callout_block(heading, copy):
+def app_callout_block(heading, copy, campaign="web_cta", medium="pseo_cta"):
+    i_url = ios_store_url(campaign)
+    a_url = android_store_url(campaign, medium=medium)
     return f"""
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -851,8 +895,8 @@ def app_callout_block(heading, copy):
         <p>{esc(copy)}</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="{IOS_URL}" target="_blank" rel="noopener">App Store (iOS)</a>
-        <a class="btn btn-ghost" href="{ANDROID_URL}" target="_blank" rel="noopener">Google Play</a>
+        <a class="btn btn-primary" data-store-cta="ios" data-campaign="{esc(campaign)}" href="{esc(i_url)}" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a class="btn btn-ghost" data-store-cta="android" data-campaign="{esc(campaign)}" href="{esc(a_url)}" target="_blank" rel="noopener">Google Play</a>
       </div>
     </section>
     """
@@ -927,17 +971,502 @@ def build_7day_rows(days, spot_id, fishery):
     return "".join(rows)
 
 
+def build_west_coast_directories(lastmod_iso):
+    """Build state-scoped /or/ and /ca/ SEO directories with BreadcrumbList + FAQPage JSON-LD."""
+    generated_urls = []
+
+    states = [
+        {
+            "code": "or",
+            "name": "Oregon",
+            "agency": "ODFW",
+            "title": "Oregon Coast Boat Launches, Rivers, Crabbing & Piers | CoastHook",
+            "desc": "Oregon Coast fishing and launch directory: bar-crossing NOAA tide stations, coastal steelhead USGS river gages, bay crabbing slack windows, and public piers.",
+            "lede": "Bar-crossing tide stations, coastal river USGS gages, bay crabbing slack windows, and public fishing docks from Astoria and Tillamook down to Coos Bay and Brookings.",
+            "live_note": "Live in CoastHook today: US West Coast NOAA harmonic tide and current stations, Troll HUD 30-second GPS drift check, and Catch Logbook. Dedicated Oregon 7-day river hydrographs and ODFW bar-crossing cards arrive in the February 2027 regional release.",
+            "faqs": [
+                (
+                    "Does CoastHook already cover Oregon Coast tides and currents?",
+                    "Yes. CoastHook's mobile app pulls live NOAA harmonic tide and current stations along the entire Oregon Coast today, along with the GPS Troll HUD drift check and Catch Logbook. Automated 7-day Oregon coastal river hydrographs and bay-by-bay condition scoring are scheduled for February 2027.",
+                ),
+                (
+                    "Why does ebb tide matter so much on Oregon Coast bars?",
+                    "When a strong outgoing ebb current meets an incoming west or northwest Pacific swell at entrances like the Columbia River Bar, Tillamook, Yaquina, Umpqua, or Coos Bay, waves steepen sharply and can break across the channel. Small boats plan bar crossings around high slack and always verify USCG bar status before leaving the basin.",
+                ),
+                (
+                    "Where should Oregon crabbers verify biotoxin closures before soaking pots?",
+                    "Always check the Oregon Department of Agriculture (ODA) and ODFW recreational shellfish safety hotline before keeping Dungeness or red rock crab, as marine biotoxins like domoic acid can close individual bays or ocean stretches on short notice.",
+                ),
+            ],
+            "sections": [
+                {
+                    "slug": "ramps",
+                    "nav_label": "Boat Launches",
+                    "h1": "Oregon Coast Boat Launches & Bar-Crossing Tides",
+                    "title": "Oregon Coast Boat Launches: Bar-Crossing Tides & NOAA Stations | CoastHook",
+                    "desc": "Key Oregon Coast saltwater launches from Hammond (Buoy 10) and Garibaldi to Newport, Winchester Bay, and Charleston with NOAA tide stations and bar-crossing notes.",
+                    "lede": "Primary Oregon Coast trailer launches paired with their reference NOAA tide stations, bar-crossing timing notes, and bay shelter context.",
+                    "badge": "6 Coastal Ports",
+                    "rows": [
+                        ("Hammond Boat Basin (Buoy 10)", "Clatsop County · Columbia River Bar", "NOAA 9439040 (Astoria)", "Heavy August Chinook/Coho traffic; monitor strong river ebb against west swell and USCG bar alerts."),
+                        ("Garibaldi Marina Boat Launch", "Tillamook Bay · North Coast", "NOAA 9437540 (Garibaldi)", "Inside-bay salmon and crabbing shelter; Tillamook Bar stacks quickly on outgoing tides with long-period swell."),
+                        ("South Beach Marina Launch", "Yaquina Bay · Newport", "NOAA 9435380 (South Beach)", "Multi-lane concrete launch close to the Yaquina jetties for halibut, rockfish, salmon, and bay crabbing."),
+                        ("Depoe Bay Boat Launch", "Lincoln County · Central Coast", "NOAA 9435827 (Depoe Bay)", "Tightest harbor entrance on the Oregon Coast; check swell period and tide stage carefully before timing the channel."),
+                        ("Salmon Harbor Launch (Winchester Bay)", "Umpqua River · Douglas County", "NOAA 9434098 (Winchester Bay)", "Protected basin with quick run to Umpqua estuary salmon, crabbing, and nearshore bottomfish when the bar allows."),
+                        ("Charleston Marina Launch", "Coos Bay · South Coast", "NOAA 9432780 (Charleston)", "All-tide harbor access for Coos Bay fall Chinook, bay Dungeness crab, and nearshore lingcod/rockfish."),
+                    ],
+                    "faqs": [
+                        (
+                            "Which NOAA tide stations anchor Oregon Coast boat launches?",
+                            "Key primary harmonic stations include Astoria/Tongue Point (9439040) for Buoy 10, Garibaldi (9437540) for Tillamook Bay, South Beach (9435380) for Yaquina Bay, and Charleston (9432780) for Coos Bay. All are available inside CoastHook's mobile tide view today.",
+                        ),
+                        (
+                            "When is the safest tide window to cross an Oregon coastal bar?",
+                            "Small-boat skippers generally favor the end of the incoming flood into high slack when opposing current is weakest, and avoid peak ebb tides paired with west swell. Always confirm live USCG bar restrictions before clearing the jetties.",
+                        ),
+                    ],
+                },
+                {
+                    "slug": "rivers",
+                    "nav_label": "Coastal Rivers",
+                    "h1": "Oregon Coastal Steelhead & Salmon Rivers (USGS Gages)",
+                    "title": "Oregon Coastal Steelhead Rivers: USGS CFS Gages & Drop Timing | CoastHook",
+                    "desc": "Reference USGS river flow gages for Oregon winter steelhead and fall salmon rivers including Wilson, Trask, Nestucca, Siletz, Alsea, North Umpqua, Rogue, and Chetco.",
+                    "lede": "North, central, and south coast Oregon steelhead and salmon watersheds mapped to their primary USGS discharge gages.",
+                    "badge": "8 Coastal Rivers",
+                    "rows": [
+                        ("Wilson River", "Tillamook Basin · North Coast", "USGS 14301500 (near Tillamook)", "Flashy coastal rain watershed; spikes hard on atmospheric rivers and clears quickly on a steady 24 to 48 hour drop."),
+                        ("Trask River", "Tillamook Basin · North Coast", "USGS 14302480 (near Tillamook)", "Popular winter steelhead and fall Chinook system; watch tidewater backwater effects below Highway 101."),
+                        ("Nestucca River", "Tillamook County · North Coast", "USGS 14303600 (near Beaver)", "Classic drift-boat and bank steelhead river; holds good green color longer than smaller north-coast creeks."),
+                        ("Siletz River", "Lincoln County · Central Coast", "USGS 14305500 (at Siletz)", "Year-round summer and winter steelhead system; gage drops smoothly after rain events into prime drift shape."),
+                        ("Alsea River", "Lincoln County · Central Coast", "USGS 14306500 (near Tidewater)", "High-return winter hatchery steelhead river; clears faster than nearby glacial systems after coastal squalls."),
+                        ("North Umpqua River", "Douglas County · Umpqua Basin", "USGS 14319500 (at Winchester)", "Iconic summer and winter steelhead watershed with slower snow/rain recession than short coast streams."),
+                        ("Rogue River", "Curry & Josephine Counties", "USGS 14372300 (near Agness)", "Major south-coast salmon and half-pounder/winter steelhead river; monitor lower canyon tributary mud inputs."),
+                        ("Chetco River", "Curry County · Brookings", "USGS 14400000 (near Brookings)", "Famous emerald-green clarity; blows out fast in heavy rain and drops back into clear drift water rapidly."),
+                    ],
+                    "faqs": [
+                        (
+                            "Why do Oregon coastal rivers fish best on the drop?",
+                            "Coastal rain-fed rivers like the Wilson, Nestucca, Siletz, Alsea, and Chetco turn muddy quickly during heavy storms. As rain stops and the USGS hydrograph recedes into a green tint, fresh winter steelhead move upstream and hold in softer edges.",
+                        ),
+                        (
+                            "When will live 7-day Oregon river hydrographs appear on CoastHook?",
+                            "CoastHook currently runs live 15-minute USGS hydrographs and 7-day rain-flow projections for 10 Washington rivers, with Oregon coastal rivers scheduled for the February 2027 West Coast expansion.",
+                        ),
+                    ],
+                },
+                {
+                    "slug": "crabbing",
+                    "nav_label": "Bay Crabbing",
+                    "h1": "Oregon Bay Crabbing: High-Slack Windows & Salinity Timing",
+                    "title": "Oregon Bay Crabbing Tides: Tillamook, Yaquina & Coos Bay | CoastHook",
+                    "desc": "Oregon Dungeness crabbing tide timing across Tillamook, Netarts, Yaquina, Alsea, Siuslaw, and Coos Bay plus freshwater runoff and ODFW biotoxin reminders.",
+                    "lede": "High-slack soak windows, rain-runoff salinity checks, and public bay crabbing access across Oregon's six top Dungeness estuaries.",
+                    "badge": "6 Crabbing Bays",
+                    "rows": [
+                        ("Tillamook Bay", "Garibaldi & Bayocean", "NOAA 9437540", "Heavy river inflow from five tributaries; best fall/winter crabbing follows several dry days on an incoming high slack."),
+                        ("Netarts Bay", "Tillamook County · South of Tillamook", "NOAA 9437540 (ref)", "Minimal freshwater inflow keeps salinity high even after coastal storms, making Netarts a top wet-weather backup."),
+                        ("Yaquina Bay", "Newport · South Beach & Pier", "NOAA 9435380", "Strong channel currents near the bridge; time ring and pot soaks within 90 minutes of high or low slack."),
+                        ("Alsea Bay", "Waldport · Highway 101 Bridge", "NOAA 9434939 (Waldport)", "Shallow estuary that fishes well from small skiffs and the public dock during late summer and fall dry spells."),
+                        ("Siuslaw River Bay", "Florence · Old Town & North Jetty", "NOAA 9434098 (ref)", "Watch river discharge after fall rainstorms; focus closer to the lower estuary mouth on clean incoming saltwater."),
+                        ("Coos Bay", "Charleston & Empire Docks", "NOAA 9432780", "Large protected shipping estuary with dependable Dungeness and red rock crab action near Charleston basin."),
+                    ],
+                    "faqs": [
+                        (
+                            "What is the best tide for Oregon bay crabbing?",
+                            "Incoming flood water brings salty ocean water into the bay, and crab walk most actively as current slows near high slack. Plan to soak rings or pots from roughly 2 hours before high tide through 1 hour after high slack.",
+                        ),
+                        (
+                            "How does heavy coastal rain affect Oregon bay crabbing?",
+                            "Freshwater runoff from coastal rivers pushes Dungeness crab back toward the ocean mouth. After big rainstorms, low-inflow bays like Netarts Bay or outer-mouth docks near Charleston and Newport hold higher salinity than upper estuaries.",
+                        ),
+                    ],
+                },
+                {
+                    "slug": "piers",
+                    "nav_label": "Public Piers",
+                    "h1": "Oregon Coast Public Fishing & Crabbing Piers",
+                    "title": "Oregon Coast Fishing & Crabbing Piers: Tides & Shelter | CoastHook",
+                    "desc": "Public Oregon Coast docks and piers for crabbing, perch, rockfish, and jetty fishing in Newport, Garibaldi, Waldport, Charleston, and Bandon.",
+                    "lede": "Shoreline and bay public piers across Oregon with tide-current timing, wind shelter notes, and family-friendly rail access.",
+                    "badge": "5 Public Docks",
+                    "rows": [
+                        ("Newport Public Fishing Pier", "Yaquina Bay · Under Hwy 101 Bridge", "NOAA 9435380", "Protected bay pier popular for crab rings, surfperch, and herring; strongest current sweeps through on mid-tide."),
+                        ("Garibaldi Public Pier", "Tillamook Bay · Garibaldi Harbor", "NOAA 9437540", "Easy drive-up dock inside the harbor basin for bay crabbing and bottomfish; sheltered from open ocean swell."),
+                        ("Waldport Public Dock", "Alsea Bay · Port of Alsea", "NOAA 9434939", "Classic family crabbing dock along the lower Alsea estuary; best action around clean incoming high slack."),
+                        ("Charleston Fishing Dock", "Coos Bay · Charleston Basin", "NOAA 9432780", "Accessible public rail near the boat basin for Dungeness crabbing, perch, and smelt when bait enters the bay."),
+                        ("Bandon Weber Pier", "Coquille River · Old Town Bandon", "NOAA 9432373 (Bandon)", "Scenic river-mouth dock for bay crabbing and seasonal perch; watch afternoon north wind and ebb current."),
+                    ],
+                    "faqs": [
+                        (
+                            "When is the easiest tide to fish or crab from Oregon bay piers?",
+                            "Mid-tide exchanges can sweep light sinkers and crab rings sideways under the pilings. Arriving 90 minutes before high slack gives cleaner saltwater, slower current, and easier vertical drops.",
+                        ),
+                        (
+                            "Do I need a license to fish or crab from Oregon public piers?",
+                            "Yes. Unlike California's license-free public ocean piers, Oregon requires an ODFW shellfish license for crabbing and an angling license for finfish for anglers age 12 and older. Check ODFW rules before heading out.",
+                        ),
+                    ],
+                },
+            ],
+        },
+        {
+            "code": "ca",
+            "name": "California",
+            "agency": "CDFW",
+            "title": "California Boat Launches, Rivers, Crabbing & Ocean Piers | CoastHook",
+            "desc": "California coastal fishing directory: harbor boat launches, CDFW low-flow steelhead river gages, Dungeness crabbing snare tides, and public ocean piers.",
+            "lede": "Harbor launch NOAA stations, CDFW low-flow steelhead river thresholds, Dungeness crabbing tide windows, and public ocean piers from Crescent City to Southern California.",
+            "live_note": "Live in CoastHook today: US West Coast NOAA harmonic tide and current stations, Troll HUD 30-second GPS drift check, and Catch Logbook. Automated California 7-day USGS low-flow status cards and swell-period pier rankings arrive in the February 2027 regional release.",
+            "faqs": [
+                (
+                    "Does CoastHook cover California tides and currents today?",
+                    "Yes. CoastHook's mobile app provides live NOAA tide and current station lookups across California harbors and piers today, plus the Troll HUD drift check and Catch Logbook. Regional California river low-flow cards and swell-period launch scores roll out in February 2027.",
+                ),
+                (
+                    "What are CDFW coastal river low-flow closures?",
+                    "Between September 1 and April 30, CDFW temporarily closes selected coastal steelhead and salmon rivers whenever USGS streamflows drop below legal minimum CFS thresholds so migrating fish are not trapped in shallow pools. Anglers must always verify the official CDFW low-flow hotline before fishing.",
+                ),
+                (
+                    "Do you need a fishing license on California public ocean piers?",
+                    "Under CDFW regulations, sport fishing from a qualifying public ocean pier does not require a California sport fishing license, though all bag limits, size limits, gear limits (such as two rods/appliances), and seasonal closures still apply.",
+                ),
+            ],
+            "sections": [
+                {
+                    "slug": "ramps",
+                    "nav_label": "Boat Launches",
+                    "h1": "California Coastal Boat Launches & Harbor Tides",
+                    "title": "California Coastal Boat Launches: Harbor Tides & Swell | CoastHook",
+                    "desc": "Key California saltwater launches from Crescent City, Humboldt Bay, Bodega Bay, and Half Moon Bay to Santa Cruz, Monterey, Ventura, and Dana Point.",
+                    "lede": "Major Northern, Central, and Southern California public saltwater ramps mapped to their nearest NOAA tide stations and afternoon wind patterns.",
+                    "badge": "8 Harbor Launches",
+                    "rows": [
+                        ("Crescent City Harbor Launch", "Del Norte County · North Coast", "NOAA 9419750 (Crescent City)", "Protected inner basin with quick access to nearshore rockfish, lingcod, and seasonal salmon; watch NW wind buildup."),
+                        ("Woodley Island / Fields Landing", "Humboldt Bay · Eureka", "NOAA 9418767 (North Spit)", "Humboldt Bay entrance demands close attention to ebb-vs-swell conditions before clearing the North and South jetties."),
+                        ("Westside Park Launch (Bodega Bay)", "Sonoma County · Bodega Harbor", "NOAA 9415625 (Bodega Harbor)", "Workhorse launch for rockfish, crab, halibut, and salmon; morning glass routinely turns to 20+ kt NW afternoon chop."),
+                        ("Pillar Point Harbor Launch", "Half Moon Bay · San Mateo County", "NOAA 9414131 (Pillar Point)", "Multi-lane protected breakwater ramp; popular pre-dawn departure for Dungeness crab, rockfish, and coastal salmon."),
+                        ("Santa Cruz Harbor Launch", "Monterey Bay North · Santa Cruz", "NOAA 9413745 (Santa Cruz)", "Monitor harbor entrance sandbar shoaling on low minus tides and south/west groundswell before launching."),
+                        ("Monterey Coast Guard / Breakwater Launch", "Monterey Bay South · Monterey", "NOAA 9413450 (Monterey)", "Sheltered lee from afternoon NW wind inside southern Monterey Bay; fast run to deep canyon drop-offs."),
+                        ("Ventura Harbor Public Launch", "Ventura County · Channel Islands", "NOAA 9411140 (Santa Barbara ref)", "Primary Channel Islands crossing departure; plan early departures ahead of midday Santa Barbara Channel west winds."),
+                        ("Dana Point Harbor Launch", "Orange County · South Coast", "NOAA 9410660 (Los Angeles ref)", "Protected Southern California ramp for kelp-bed calico bass, halibut, and offshore pelagic runs."),
+                    ],
+                    "faqs": [
+                        (
+                            "Why do California coastal boaters launch before dawn?",
+                            "Along Northern and Central California from Bodega Bay to Santa Cruz, thermal pressure gradients routinely build strong northwest winds (15 to 25+ knots) by late morning. Launching near dawn gives calmer crossings and safer harbor returns.",
+                        ),
+                        (
+                            "Which harbors are most sensitive to low minus tides and swell?",
+                            "Harbor mouths with active sandbars like Santa Cruz, Humboldt Bay, and Morro Bay can shoal sharply during winter groundswell combined with minus tides. Always check NOAA tide height and harbor patrol advisories before clearing the jetties.",
+                        ),
+                    ],
+                },
+                {
+                    "slug": "rivers",
+                    "nav_label": "Coastal Rivers",
+                    "h1": "California Coastal Steelhead Rivers & CDFW Low-Flow Gages",
+                    "title": "California Steelhead Rivers: USGS Gages & CDFW Low-Flow CFS | CoastHook",
+                    "desc": "Primary USGS stream gages and CDFW September to April low-flow closure CFS benchmarks for the Smith, Eel, Mad, Russian, San Lorenzo, and Soquel rivers.",
+                    "lede": "Key California coastal steelhead rivers paired with their official USGS stream gages and CDFW Sept 1 to Apr 30 low-flow closure CFS thresholds.",
+                    "badge": "6 Steelhead Gages",
+                    "rows": [
+                        ("Smith River", "Del Norte County · North Coast", "USGS 11532500 (Jed Smith) · 600 CFS min", "Clears faster than almost any river on the West Coast; verify CDFW low-flow status when approaching 600 CFS."),
+                        ("Eel River (Mainstem)", "Humboldt County · North Coast", "USGS 11477000 (at Scotia) · 350 CFS min", "Huge watershed that takes longer to drop and clear after storms; check CDFW 350 CFS closure threshold."),
+                        ("Mad River", "Humboldt County · Arcata", "USGS 11481000 (near Arcata) · 200 CFS min", "Accessible hatchery winter steelhead river; closes under CDFW low-flow rules below 200 CFS at the Arcata gage."),
+                        ("Russian River", "Sonoma County · North Bay", "USGS 11467000 (Hacienda Bridge) · 300 CFS min", "Mainstem winter steelhead run; monitor both storm turbidity and the 300 CFS CDFW low-flow threshold."),
+                        ("San Lorenzo River", "Santa Cruz County · Central Coast", "USGS 11160500 (at Big Trees) · 40 CFS min", "Opens only after winter rain lifts flows above the 40 CFS CDFW low-flow minimum; confirm seasonal open days."),
+                        ("Soquel Creek", "Santa Cruz County · Central Coast", "USGS 11160000 (at Soquel) · 20 CFS min", "Small rain-dependent Central Coast creek regulated under the 20 CFS CDFW low-flow threshold."),
+                    ],
+                    "faqs": [
+                        (
+                            "How do I verify if a California coastal river is legally open today?",
+                            "CDFW publishes official low-flow closure status updates on Monday, Wednesday, and Friday (effective the following morning) from September 1 through April 30. Use USGS gages to track trends, and always confirm the official CDFW Low-Flow Fishing Information hotline before fishing.",
+                        ),
+                        (
+                            "Why do California rivers need both CFS minimums and storm recession tracking?",
+                            "Before winter rain, rivers can be closed for low flow; immediately after atmospheric rivers, they blow out with mud. Tracking the USGS hydrograph shows both when a river crosses above its legal minimum and when it clears into green steelhead water.",
+                        ),
+                    ],
+                },
+                {
+                    "slug": "crabbing",
+                    "nav_label": "Crabbing Zones",
+                    "h1": "California Dungeness & Rock Crabbing: Tides & Rules Check",
+                    "title": "California Crabbing Tides: Pacifica, Half Moon Bay & Bodega | CoastHook",
+                    "desc": "California recreational crabbing locations and tide windows for Pacifica Pier, Half Moon Bay, Bodega Bay, Ocean Beach, and Monterey Bay plus CDFW trap/snare notes.",
+                    "lede": "Incoming tide windows, swell safety, and CDFW trap-vs-snare regulation checkpoints across Northern and Central California's top crabbing zones.",
+                    "badge": "5 Crabbing Zones",
+                    "rows": [
+                        ("Pacifica Municipal Pier", "San Mateo County · Ocean Pier", "NOAA 9414290 (San Francisco ref)", "Top Bay Area public pier for crab snares and hoop nets; fish the incoming flood and watch long-period swell surge."),
+                        ("Half Moon Bay / Pillar Point", "San Mateo County · Harbor & Jetty", "NOAA 9414131 (Pillar Point)", "Sheltered inside harbor rock crabbing plus outer breakwater and boat hoop-net zones when swell drops."),
+                        ("Bodega Bay (Doran & Spud Point)", "Sonoma County · Jetty & Bay", "NOAA 9415625 (Bodega Harbor)", "Strong channel exchange near the Doran Beach jetties; soak hoop nets around high slack and check CDFW trap status."),
+                        ("San Francisco / Ocean & Baker Beach", "San Francisco County · Surf Snare", "NOAA 9414290 (Golden Gate)", "Surf-casting crab snares demands low swell period and safe beach conditions; never turn your back on sneaker waves."),
+                        ("Monterey Bay & Santa Cruz", "Central Coast · Wharf & Boat", "NOAA 9413450 / 9413745", "Rock crab available year-round from wharves and nearshore reefs; verify CDFW Dungeness management zone rules."),
+                    ],
+                    "faqs": [
+                        (
+                            "Why can crab snares and hoop nets be open when crab traps are restricted?",
+                            "To protect migrating whales from vertical buoy lines, CDFW periodically delays or restricts recreational Dungeness crab traps in specific fishing zones while still allowing hoop nets and crab snares. Always verify current CDFW zone notices before deploying gear.",
+                        ),
+                        (
+                            "What tide is best for pier and surf crabbing in California?",
+                            "Incoming flood tides pushing into high slack move bait scent shoreward and keep snare lines manageable compared to a ripping outgoing ebb combined with heavy surf.",
+                        ),
+                    ],
+                },
+                {
+                    "slug": "piers",
+                    "nav_label": "Ocean Piers",
+                    "h1": "California Public Ocean Piers & Swell Conditions",
+                    "title": "California Public Fishing Piers: Tides, Wind & Swell | CoastHook",
+                    "desc": "Public California ocean piers including Pacifica, Half Moon Bay, Santa Cruz Wharf, Capitola, Monterey Wharf #2, Ventura, and Santa Monica with tide and swell notes.",
+                    "lede": "Iconic California public fishing piers paired with their nearest NOAA tide stations, wind exposure, and Pacific swell safety notes.",
+                    "badge": "7 Public Piers",
+                    "rows": [
+                        ("Pacifica Municipal Pier", "San Mateo County · Open Pacific", "NOAA 9414290 (ref)", "Exposed open-coast concrete pier famous for Dungeness crab, surfperch, and striped bass; check west swell before going."),
+                        ("Half Moon Bay / Johnson Pier", "Pillar Point Harbor · Protected", "NOAA 9414131", "Inside-breakwater harbor dock sheltered from heavy open-ocean surf; steady rock crab, jacksmelt, and perch."),
+                        ("Santa Cruz Municipal Wharf", "Santa Cruz County · Monterey Bay", "NOAA 9413745", "Long wooden wharf with easy drive-on access for perch, mackerel, rock crab, and summer halibut."),
+                        ("Capitola Wharf", "Santa Cruz County · Soquel Cove", "NOAA 9413745 (ref)", "Protected northern Monterey Bay cove pier; check municipal wharf access updates after winter storm swells."),
+                        ("Monterey Municipal Wharf #2", "Monterey County · South Bay", "NOAA 9413450", "Deep-water concrete/wood commercial-public pier sheltered from afternoon NW wind; holds sanddabs, mackerel, and perch."),
+                        ("Ventura Pier", "Ventura County · South Coast", "NOAA 9411140 (ref)", "Long sandy-bottom ocean pier producing barred surfperch, croaker, and summer halibut; breezy in the afternoon."),
+                        ("Santa Monica Pier", "Los Angeles County · Santa Monica Bay", "NOAA 9410840 (Santa Monica)", "Year-round urban ocean pier for mackerel, perch, halibut, and sharks; calmest morning wind windows before noon."),
+                    ],
+                    "faqs": [
+                        (
+                            "How does Pacific swell period affect California pier fishing?",
+                            "Short-period wind waves create surface chop, while long-period groundswell (14 to 20 seconds) generates heavy surge under pier pilings and sneaker waves along beaches and jetties. Check both tide height and NDBC swell before fishing exposed piers like Pacifica.",
+                        ),
+                        (
+                            "Are California public ocean piers really license-free?",
+                            "Yes, anglers fishing from qualifying public ocean piers in California do not need a sport fishing license under CDFW rules, though all species size limits, bag limits, two-rod limits, and closed seasons are strictly enforced.",
+                        ),
+                    ],
+                },
+            ],
+        },
+    ]
+
+    for st in states:
+        code = st["code"]
+        st_name = st["name"]
+        st_url = f"{BASE_URL}/{code}/"
+        generated_urls.append(st_url)
+
+        # Build state hub directory cards
+        sec_cards = []
+        for sec in st["sections"]:
+            sec_url = f"/{code}/{sec['slug']}/"
+            sec_cards.append(f"""
+            <a class="hub-card" href="{sec_url}">
+              <div>
+                <div class="hub-card-top">
+                  <h3>{esc(st_name)} {esc(sec['nav_label'])}</h3>
+                  <span class="pill pill-teal">{esc(sec['badge'])}</span>
+                </div>
+                <div class="hub-region">{esc(sec['lede'])}</div>
+              </div>
+              <div class="hub-metrics">
+                <span><strong>View {esc(sec['nav_label'])} &rarr;</strong></span>
+                <span>NOAA + USGS</span>
+              </div>
+            </a>
+            """)
+
+        st_faqs_html = "".join(
+            f'<div class="qa-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>'
+            for q, a in st["faqs"]
+        )
+        st_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                make_breadcrumb_ld([
+                    ("CoastHook", f"{BASE_URL}/"),
+                    (f"{st_name} Fishing Directory", st_url),
+                ]),
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in st["faqs"]
+                    ],
+                },
+            ],
+        }
+        st_body = f"""
+        <div class="crumb"><a href="/">CoastHook</a> / {esc(st_name)}</div>
+        <section class="spot-head">
+          <div class="spot-head-main">
+            <div class="eyebrow-row">
+              <span class="pill pill-teal">{esc(st_name)} Coast Directory</span>
+              <span class="meta-loc">NOAA Tides &amp; Currents Live Today &middot; Regional Cards Feb 2027</span>
+            </div>
+            <h1>{esc(st_name)} Coast Boat Launches, Rivers, Crabbing &amp; Piers</h1>
+            <p class="lede">{esc(st['lede'])}</p>
+          </div>
+          <div class="stamp">West Coast Expansion<br/>Updated {esc(lastmod_iso)}</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>What Works in {esc(st_name)} Today</h2>
+            <span class="panel-note">Honest Coverage Status</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted);">{esc(st['live_note'])}</p>
+        </section>
+
+        <section class="hub-grid">
+          {''.join(sec_cards)}
+        </section>
+
+        {app_callout_block(
+            f"Check live {st_name} NOAA tides and currents on your phone",
+            f"Open CoastHook on iOS or Android for US West Coast NOAA tide and current stations, the 30-second GPS Troll HUD drift check, and Catch Logbook today, with full {st_name} river hydrographs landing in February 2027.",
+            campaign=f"web_{code}_hub",
+            medium="state_hub_cta",
+        )}
+
+        <section class="panel">
+          <div class="panel-head"><h2>Common {esc(st_name)} Fishing Questions</h2></div>
+          {st_faqs_html}
+        </section>
+        """
+        write_page(
+            f"{code}/index.html",
+            render_layout(st["title"], st["desc"], st_url, code, st_body, json_ld=st_ld, nav_campaign=f"web_{code}_hub"),
+        )
+
+        # Build each category sub-directory page (/or/ramps/, /or/rivers/, etc.)
+        for sec in st["sections"]:
+            sec_url = f"{BASE_URL}/{code}/{sec['slug']}/"
+            generated_urls.append(sec_url)
+
+            rows_html = []
+            for r_name, r_area, r_station, r_note in sec["rows"]:
+                rows_html.append(
+                    f"<tr>"
+                    f'<td class="td-day">{esc(r_name)}</td>'
+                    f"<td>{esc(r_area)}</td>"
+                    f'<td class="td-mono">{esc(r_station)}</td>'
+                    f"<td>{esc(r_note)}</td>"
+                    f"</tr>"
+                )
+
+            sibling_links = "".join(
+                f'<a class="near-card" href="/{code}/{s2["slug"]}/">'
+                f'<div class="near-top"><span class="near-name">{esc(st_name)} {esc(s2["nav_label"])}</span>'
+                f'<span class="near-dist">{esc(s2["badge"])}</span></div>'
+                f'<div class="near-sub">{esc(s2["h1"])}</div></a>'
+                for s2 in st["sections"]
+                if s2["slug"] != sec["slug"]
+            )
+
+            sec_faqs_html = "".join(
+                f'<div class="qa-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>'
+                for q, a in sec["faqs"]
+            )
+            sec_ld = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    make_breadcrumb_ld([
+                        ("CoastHook", f"{BASE_URL}/"),
+                        (st_name, st_url),
+                        (sec["nav_label"], sec_url),
+                    ]),
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                            for q, a in sec["faqs"]
+                        ],
+                    },
+                ],
+            }
+
+            sec_body = f"""
+            <div class="crumb"><a href="/">CoastHook</a> / <a href="/{code}/">{esc(st_name)}</a> / {esc(sec['nav_label'])}</div>
+            <section class="spot-head">
+              <div class="spot-head-main">
+                <div class="eyebrow-row">
+                  <span class="pill pill-teal">{esc(sec['badge'])}</span>
+                  <span class="meta-loc">{esc(st_name)} &middot; {esc(st['agency'])} + NOAA/USGS Reference</span>
+                </div>
+                <h1>{esc(sec['h1'])}</h1>
+                <p class="lede">{esc(sec['lede'])}</p>
+              </div>
+              <div class="stamp">West Coast Directory<br/>Updated {esc(lastmod_iso)}</div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Reference Locations &amp; Official Stations</h2>
+                <span class="panel-note">NOAA / USGS Station Guide</span>
+              </div>
+              <div class="table-wrap">
+                <table class="outlook">
+                  <thead>
+                    <tr>
+                      <th>Location</th>
+                      <th>Region</th>
+                      <th>NOAA / USGS Reference</th>
+                      <th>Local Water &amp; Timing Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {''.join(rows_html)}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Live App Status for {esc(st_name)}</h2>
+                <span class="panel-note">Coastwide NOAA Today &middot; Regional Scoring Feb 2027</span>
+              </div>
+              <p style="font-size:13.8px;color:var(--muted);">{esc(st['live_note'])}</p>
+            </section>
+
+            {app_callout_block(
+                f"Get {st_name} NOAA tides and Troll HUD on iOS or Android",
+                f"Browse US West Coast NOAA tide and current stations free without an account today, and stay ready for automated {st_name} regional condition cards in February 2027.",
+                campaign=f"web_{code}_{sec['slug']}",
+                medium="state_dir_cta",
+            )}
+
+            <section class="panel">
+              <div class="panel-head"><h2>Common Questions</h2></div>
+              {sec_faqs_html}
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>More {esc(st_name)} Directories</h2>
+                <span class="panel-note">Explore {esc(st_name)} Coast</span>
+              </div>
+              <div class="nearby-grid">{sibling_links}</div>
+            </section>
+            """
+            write_page(
+                f"{code}/{sec['slug']}/index.html",
+                render_layout(sec["title"], sec["desc"], sec_url, code, sec_body, json_ld=sec_ld, nav_campaign=f"web_{code}_{sec['slug']}"),
+            )
+
+    return generated_urls
+
+
 def build_all():
     now_utc = datetime.now(timezone.utc)
     now_pt = now_utc - timedelta(hours=8)
     lastmod_iso = now_utc.strftime("%Y-%m-%d")
     pt_stamp = now_pt.strftime("%b %d, %I:%M %p PT").replace(" 0", " ")
 
-    urls = [
-        f"{BASE_URL}/",
-        f"{BASE_URL}/download/",
-        f"{BASE_URL}/privacy.html",
-        f"{BASE_URL}/terms.html",
+    # sitemap entries: list of (url, lastmod, changefreq)
+    sitemap_items = [
+        (f"{BASE_URL}/", lastmod_iso, "daily"),
+        (f"{BASE_URL}/download/", DOWNLOAD_LASTMOD, "monthly"),
+        (f"{BASE_URL}/privacy.html", LEGAL_LASTMOD, "yearly"),
+        (f"{BASE_URL}/terms.html", LEGAL_LASTMOD, "yearly"),
     ]
 
     configs = [
@@ -945,18 +1474,21 @@ def build_all():
             "salmon",
             "ramps",
             "Puget Sound & Strait Boat Ramps",
+            "Puget Sound & Strait Boat Ramps: Live Launch Wind, Chop & Slack Tides | CoastHook",
             "Morning launch wind (kt), wind-against-current chop checks, launch-to-haul ramp tide heights, and slack-water salmon windows across 32 Washington launches from Neah Bay to Olympia.",
         ),
         (
             "rivers",
             "rivers",
             "Washington Steelhead & Salmon Rivers",
+            "Washington Steelhead & Salmon Rivers: Live USGS CFS Flows & Hydrographs | CoastHook",
             "15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA rain-flow projections, and WDFW access points on 10 Washington rivers.",
         ),
         (
             "squid",
             "piers",
             "Puget Sound Squid Piers",
+            "Puget Sound Squid Piers: Live Night Tides, Bluff Wind Shelter & Windows | CoastHook",
             "Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks.",
         ),
     ]
@@ -965,7 +1497,7 @@ def build_all():
     top_pulse = {}
     all_spots = {}
 
-    for fishery, folder, hub_title, hub_desc in configs:
+    for fishery, folder, hub_title, hub_page_title, hub_desc in configs:
         data = fetch_fishery(fishery)
         days = data.get("days") or []
         day0 = days[0]
@@ -977,7 +1509,7 @@ def build_all():
             top_pulse[folder] = spots[0]
 
         hub_url = f"{BASE_URL}/{folder}/"
-        urls.append(hub_url)
+        sitemap_items.append((hub_url, lastmod_iso, "daily"))
 
         # Build Hub Index Page
         cards_html = []
@@ -1046,12 +1578,20 @@ def build_all():
 
         {app_callout_block(
             "Take these forecasts onto the water",
-            "Check hourly wind-vs-current chop, run a 30-second GPS drift check for trolling speed, or set river CFS drop alerts on iOS and Android. Free to browse without an account."
+            "Check hourly wind-vs-current chop, run a 30-second GPS drift check for trolling speed, or set river CFS drop alerts on iOS and Android. Free to browse without an account.",
+            campaign=f"web_hub_{folder}",
+            medium="hub_cta",
         )}
         """
+        hub_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                make_breadcrumb_ld([("CoastHook", f"{BASE_URL}/"), (hub_title, hub_url)]),
+            ],
+        }
         write_page(
             f"{folder}/index.html",
-            render_layout(f"{hub_title}: Live Tides, Wind & Flows | CoastHook", hub_desc, hub_url, folder, hub_body),
+            render_layout(hub_page_title, hub_desc, hub_url, folder, hub_body, json_ld=hub_ld, nav_campaign=f"web_hub_{folder}"),
         )
 
         # Build Individual Spot Pages
@@ -1062,7 +1602,7 @@ def build_all():
             sub = clean_text(s.get("subRegion") or "Washington")
             lat, lon = s.get("latitude"), s.get("longitude")
             spot_url = f"{BASE_URL}/{folder}/{sid}/"
-            urls.append(spot_url)
+            sitemap_items.append((spot_url, lastmod_iso, "daily"))
 
             # True geographic distance sorting for Nearby spots
             peers = []
@@ -1153,7 +1693,10 @@ def build_all():
                 app_p = "When wind shifts across Puget Sound, one shore blows out while the opposite bluff stays glass calm. Open CoastHook on iOS or Android to rank sheltered piers for tonight."
 
             elif fishery == "salmon":
-                page_title = f"{name} Launch Wind, Tide & Slack Forecast ({region}) | CoastHook"
+                if "launch" in name.lower():
+                    page_title = f"{name}: Wind, Tide & Slack Forecast ({region}) | CoastHook"
+                else:
+                    page_title = f"{name}: Launch Wind, Tide & Slack Forecast ({region}) | CoastHook"
                 page_desc = (
                     f"Marine wind ({clean_text(s.get('windKtDisplay'))}), ramp chop rating ({clean_text(s.get('ratingBadge'))}), "
                     f"and NOAA slack-water salmon window ({clean_text(s.get('bestWindow'))}) for {name} in {sub}, WA."
@@ -1224,7 +1767,7 @@ def build_all():
                     f"Live USGS discharge and river stage near {sub} ({clean_text(s.get('accessSubLabel'))}), "
                     f"benchmarked against the {clean_text(s.get('fishableBandLabel'))} steelhead and salmon flow band."
                 )
-                stat1 = ("Live USGS Discharge", cfs_val, f"Stage {s.get('gageHeightFt','—')} ft{chg_str}", False)
+                stat1 = ("Live USGS Discharge", cfs_val, f"Stage {s.get('gageHeightFt','N/A')} ft{chg_str}", False)
                 stat2 = ("24-Hour River Trend", clean_text(s.get("trendLabel") or "Steady"), clean_text(s.get("windowSubLabel")), False)
                 stat3 = ("Prime Fishable Band", clean_text(s.get("fishableBandLabel") or "Check Gage"), f"Blowout above {int(s.get('blownOutCfs') or 0):,} CFS" if s.get("blownOutCfs") else clean_text(s.get("windowDetailLabel")), False)
                 stat4 = ("Target Run & WDFW Code", clean_text(s.get("targetSpecies") or "Winter Steelhead"), f"WDFW Code {s.get('wdfwAreaOrRiverCode','')} · Check E-Rules".strip(" ·"), True)
@@ -1273,10 +1816,10 @@ def build_all():
                   <div class="panel-head"><h2>Gage &amp; Watershed Benchmarks</h2></div>
                   <ul class="kv-list">
                     <li><span class="kv-k">USGS Gage Reference</span><span class="kv-v mono">{esc(clean_text(s.get('accessSubLabel') or sub))}</span></li>
-                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">{esc(str(s.get('gageHeightFt') or '—'))} ft ({esc(cfs_val)})</span></li>
+                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">{esc(str(s.get('gageHeightFt') or 'N/A'))} ft ({esc(cfs_val)})</span></li>
                     <li><span class="kv-k">Green Water Band</span><span class="kv-v mono">{esc(clean_text(s.get('fishableBandLabel')))}</span></li>
                     <li><span class="kv-k">High / Muddy Threshold</span><span class="kv-v mono">{esc(f"{int(s.get('blownOutCfs') or 0):,} CFS") if s.get('blownOutCfs') else 'Varies by tributary'}</span></li>
-                    <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">{esc(str(s.get('wdfwAreaOrRiverCode') or '—'))}</span></li>
+                    <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">{esc(str(s.get('wdfwAreaOrRiverCode') or 'N/A'))}</span></li>
                     <li><span class="kv-k">Gage Coordinates</span><span class="kv-v mono"><a href="{esc(maps_url)}" target="_blank" rel="noopener">{esc(coord_str)} &nearr;</a></span></li>
                   </ul>
                   <p style="font-size:12.8px;color:var(--dim);margin-top:10px;">{esc(clean_text(s.get('wdfwNote') or 'Verify current WDFW emergency closures and wild steelhead release rules before fishing.'))}</p>
@@ -1290,7 +1833,7 @@ def build_all():
                     ),
                     (
                         f"Is the {name} dropping or rising today?",
-                        f"Latest 15-minute USGS reading is {cfs_val} at {s.get('gageHeightFt','—')} ft ({clean_text(s.get('trendLabel'))}, {clean_text(s.get('windowSubLabel'))}). {clean_text(s.get('windowDetailLabel'))}.",
+                        f"Latest 15-minute USGS reading is {cfs_val} at {s.get('gageHeightFt','N/A')} ft ({clean_text(s.get('trendLabel'))}, {clean_text(s.get('windowSubLabel'))}). {clean_text(s.get('windowDetailLabel'))}.",
                     ),
                     (
                         f"Where are the public WDFW access points on the {name}?",
@@ -1305,10 +1848,15 @@ def build_all():
                 app_h = f"Get notified when the {name} drops into prime shape"
                 app_p = "Instead of refreshing USGS tables all week, use CoastHook on iOS or Android to compare all 10 Washington steelhead rivers side by side and catch the green drop after a storm."
 
-            # Structured Data: Place + FAQPage
+            # Structured Data: BreadcrumbList + Place + FAQPage
             json_ld = {
                 "@context": "https://schema.org",
                 "@graph": [
+                    make_breadcrumb_ld([
+                        ("CoastHook", f"{BASE_URL}/"),
+                        (hub_title, hub_url),
+                        (name, spot_url),
+                    ]),
                     {
                         "@type": "Place",
                         "name": name,
@@ -1434,7 +1982,7 @@ def build_all():
               {field_notes_html}
             </section>
 
-            {app_callout_block(app_h, app_p)}
+            {app_callout_block(app_h, app_p, campaign=f"web_{folder}_{sid}", medium="spot_cta")}
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for {esc(name)}</h2></div>
@@ -1453,8 +2001,13 @@ def build_all():
 
             write_page(
                 f"{folder}/{sid}/index.html",
-                render_layout(page_title, page_desc, spot_url, folder, spot_body, json_ld=json_ld),
+                render_layout(page_title, page_desc, spot_url, folder, spot_body, json_ld=json_ld, nav_campaign=f"web_{folder}_{sid}"),
             )
+
+    # Build State-Scoped West Coast Expansion Directories (/or/ and /ca/)
+    wc_pages = build_west_coast_directories(WC_EXPANSION_LASTMOD)
+    for wc_url in wc_pages:
+        sitemap_items.append((wc_url, WC_EXPANSION_LASTMOD, "weekly"))
 
     # Update live pulse block inside docs/index.html if markers exist
     home_path = os.path.join(DOCS_DIR, "index.html")
@@ -1520,10 +2073,10 @@ def build_all():
                 with open(os.path.join(LIVE_SITE_DIR, "index.html"), "w", encoding="utf-8") as f:
                     f.write(home_txt)
 
-    # Write sitemap.xml
+    # Write sitemap.xml (daily lastmod for dynamic forecast pages; static lastmod for legal docs)
     sm_entries = "\n".join(
-        f"  <url><loc>{esc(u)}</loc><lastmod>{lastmod_iso}</lastmod><changefreq>daily</changefreq></url>"
-        for u in urls
+        f"  <url><loc>{esc(u)}</loc><lastmod>{esc(lm)}</lastmod><changefreq>{esc(cf)}</changefreq></url>"
+        for u, lm, cf in sitemap_items
     )
     write_page(
         "sitemap.xml",
@@ -1533,7 +2086,8 @@ def build_all():
 
     print(
         f"GENERATED_PSEO_OK: piers={counts['piers']}, ramps={counts['ramps']}, "
-        f"rivers={counts['rivers']}, total_pages={sum(counts.values()) + 3}, sitemap_urls={len(urls)}"
+        f"rivers={counts['rivers']}, wc_expansion={len(wc_pages)}, "
+        f"total_pages={sum(counts.values()) + 3 + len(wc_pages)}, sitemap_urls={len(sitemap_items)}"
     )
 
 

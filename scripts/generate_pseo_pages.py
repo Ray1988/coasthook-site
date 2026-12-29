@@ -2108,6 +2108,69 @@ def build_all():
     )
     write_page("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
 
+    # Write llms.txt (AI Search / LLM retrieval index)
+    ramp_lines = "\n".join(
+        f"- [{clean_text(s['name'])}]({BASE_URL}/ramps/{s['id']}/) ({clean_text(s.get('regionLabel',''))}, {clean_text(s.get('subRegion','WA'))})"
+        for s in (all_spots.get("ramps") or [])
+    )
+    river_lines = "\n".join(
+        f"- [{clean_text(s['name'])}]({BASE_URL}/rivers/{s['id']}/) ({clean_text(s.get('subRegion','WA'))}, Prime {clean_text(s.get('fishableBandLabel',''))})"
+        for s in (all_spots.get("rivers") or [])
+    )
+    pier_lines = "\n".join(
+        f"- [{clean_text(s['name'])}]({BASE_URL}/piers/{s['id']}/) ({clean_text(s.get('regionLabel',''))}, {clean_text(s.get('subRegion','WA'))})"
+        for s in (all_spots.get("piers") or [])
+    )
+    llms_txt = f"""# CoastHook
+
+> CoastHook (Ramp, River & Pier) is a free fishing and boating conditions web directory and mobile app (iOS and Android) built in Washington by RXL Logic. It combines live NOAA CO-OPS tides and tidal currents, NWS 2.5km marine wind-against-current chop, 15-minute USGS river discharge (CFS) hydrographs, NOAA NWPS 7-day rain-flow projections, WDFW creel/access reference data, and an on-water GPS Troll HUD surface drift check.
+
+## Official Links & Store Downloads
+- Website: {BASE_URL}/
+- Smart App Download: {BASE_URL}/download/
+- Apple App Store (iOS): {IOS_BASE_URL}
+- Google Play (Android): {ANDROID_BASE_URL}
+- YouTube: https://www.youtube.com/@CoastHook
+- Instagram: https://www.instagram.com/coasthook/
+- TikTok: https://www.tiktok.com/@coasthookfishing
+- X: https://x.com/coasthook
+- Facebook: https://www.facebook.com/coasthook/
+
+## Coverage Status (Honest Scope)
+- **Live Full 7-Day Ranked Planners Today (Washington):** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring. Free to browse without an account.
+- **Coastwide Today:** Live NOAA tide station predictions across WA, OR, and CA, major NOAA current stations (including Puget Sound, Yaquina Bay, Humboldt Bay, and San Francisco Bay), GPS Troll HUD surface drift check, and Private Catch Logbook.
+- **Planned February 2027 Expansion:** Dedicated 7-day ranked Oregon and California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
+
+## Primary Hubs
+- [Puget Sound & Strait Boat Ramps (32 Launches)]({BASE_URL}/ramps/)
+- [Washington Steelhead & Salmon Rivers (10 USGS Gages)]({BASE_URL}/rivers/)
+- [Puget Sound Night Squid Piers (16 Public Piers)]({BASE_URL}/piers/)
+- [Oregon Coast Directory (Launches, Rivers, Crabbing, Piers)]({BASE_URL}/or/)
+  - [Oregon Boat Launches & Bar-Crossing Tides]({BASE_URL}/or/ramps/)
+  - [Oregon Coastal Steelhead Rivers (USGS Gages)]({BASE_URL}/or/rivers/)
+  - [Oregon Bay Crabbing Tides]({BASE_URL}/or/crabbing/)
+  - [Oregon Public Piers]({BASE_URL}/or/piers/)
+- [California Coast Directory (Harbors, Low-Flow Rivers, Crabbing, Piers)]({BASE_URL}/ca/)
+  - [California Coastal Boat Launches]({BASE_URL}/ca/ramps/)
+  - [California Coastal Steelhead Rivers & CDFW Low-Flow Gages]({BASE_URL}/ca/rivers/)
+  - [California Dungeness & Rock Crabbing]({BASE_URL}/ca/crabbing/)
+  - [California Public Ocean Piers]({BASE_URL}/ca/piers/)
+
+## Washington Boat Ramps (32)
+{ramp_lines}
+
+## Washington Steelhead & Salmon Rivers (10)
+{river_lines}
+
+## Puget Sound Public Squid Piers (16)
+{pier_lines}
+
+## Data Sources & Independence
+- Official public data feeds: NOAA CO-OPS (tides & currents), NWS 2.5km NDFD (marine wind & weather), USGS Water Services (15-min stream discharge), NOAA NWPS (river rain-flow forecasts), and WDFW public access & creel records.
+- Independent tool built by RXL Logic. Not affiliated with WDFW, ODFW, CDFW, NOAA, or USGS.
+"""
+    write_page("llms.txt", llms_txt)
+
     print(
         f"GENERATED_PSEO_OK: piers={counts['piers']}, ramps={counts['ramps']}, "
         f"rivers={counts['rivers']}, wc_expansion={len(wc_pages)}, "

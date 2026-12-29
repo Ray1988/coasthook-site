@@ -1,0 +1,102 @@
+# CoastHook
+
+> CoastHook (Ramp, River & Pier) is a free fishing and boating conditions web directory and mobile app (iOS and Android) built in Washington by RXL Logic. It combines live NOAA CO-OPS tides and tidal currents, NWS 2.5km marine wind-against-current chop, 15-minute USGS river discharge (CFS) hydrographs, NOAA NWPS 7-day rain-flow projections, WDFW creel/access reference data, and an on-water GPS Troll HUD surface drift check.
+
+## Official Links & Store Downloads
+- Website: https://coasthook.com/
+- Smart App Download: https://coasthook.com/download/
+- Apple App Store (iOS): https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778
+- Google Play (Android): https://play.google.com/store/apps/details?id=com.onwatermarine.app
+- YouTube: https://www.youtube.com/@CoastHook
+- Instagram: https://www.instagram.com/coasthook/
+- TikTok: https://www.tiktok.com/@coasthookfishing
+- X: https://x.com/coasthook
+- Facebook: https://www.facebook.com/coasthook/
+
+## Coverage Status (Honest Scope)
+- **Live Full 7-Day Ranked Planners Today (Washington):** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring. Free to browse without an account.
+- **Coastwide Today:** Live NOAA tide station predictions across WA, OR, and CA, major NOAA current stations (including Puget Sound, Yaquina Bay, Humboldt Bay, and San Francisco Bay), GPS Troll HUD surface drift check, and Private Catch Logbook.
+- **Planned February 2027 Expansion:** Dedicated 7-day ranked Oregon and California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
+
+## Primary Hubs
+- [Puget Sound & Strait Boat Ramps (32 Launches)](https://coasthook.com/ramps/)
+- [Washington Steelhead & Salmon Rivers (10 USGS Gages)](https://coasthook.com/rivers/)
+- [Puget Sound Night Squid Piers (16 Public Piers)](https://coasthook.com/piers/)
+- [Oregon Coast Directory (Launches, Rivers, Crabbing, Piers)](https://coasthook.com/or/)
+  - [Oregon Boat Launches & Bar-Crossing Tides](https://coasthook.com/or/ramps/)
+  - [Oregon Coastal Steelhead Rivers (USGS Gages)](https://coasthook.com/or/rivers/)
+  - [Oregon Bay Crabbing Tides](https://coasthook.com/or/crabbing/)
+  - [Oregon Public Piers](https://coasthook.com/or/piers/)
+- [California Coast Directory (Harbors, Low-Flow Rivers, Crabbing, Piers)](https://coasthook.com/ca/)
+  - [California Coastal Boat Launches](https://coasthook.com/ca/ramps/)
+  - [California Coastal Steelhead Rivers & CDFW Low-Flow Gages](https://coasthook.com/ca/rivers/)
+  - [California Dungeness & Rock Crabbing](https://coasthook.com/ca/crabbing/)
+  - [California Public Ocean Piers](https://coasthook.com/ca/piers/)
+
+## Washington Boat Ramps (32)
+- [Brownsville Marina Boat Launch](https://coasthook.com/ramps/brownsville-marina/) (Area 10, Brownsville)
+- [Don Armeni Boat Ramp](https://coasthook.com/ramps/don-armeni-ramp/) (Area 10, West Seattle)
+- [Manchester Boat Ramp (Pomeroy Park)](https://coasthook.com/ramps/manchester-ramp/) (Area 10, Manchester)
+- [Redondo Beach Boat Launch](https://coasthook.com/ramps/redondo-ramp/) (Area 11, Redondo)
+- [Point Defiance Boat Launch](https://coasthook.com/ramps/point-defiance-ramp/) (Area 11, Tacoma)
+- [Narrows Marina Boat Launch](https://coasthook.com/ramps/narrows-marina-ramp/) (Area 13, Tacoma)
+- [Zittel's Marina Boat Launch](https://coasthook.com/ramps/zittels-marina-ramp/) (Area 13, Olympia)
+- [Boston Harbor Boat Launch (Olympia)](https://coasthook.com/ramps/boston-harbor-olympia/) (Area 13, Olympia)
+- [Solo Point Boat Launch (JBLM)](https://coasthook.com/ramps/solo-point-ramp/) (Area 13, Steilacoom)
+- [Edmonds Marina Public Sling](https://coasthook.com/ramps/edmonds-sling/) (Area 9, Edmonds)
+- [Misery Point Boat Launch (Seabeck)](https://coasthook.com/ramps/misery-point-seabeck/) (Area 12, Seabeck)
+- [Potlatch / Hoodsport Boat Launch](https://coasthook.com/ramps/hoodsport-potlatch-ramp/) (Area 12, Potlatch)
+- [Salisbury Point Boat Launch](https://coasthook.com/ramps/salisbury-point-ramp/) (Area 12, Port Gamble)
+- [Squalicum Harbor Boat Launch](https://coasthook.com/ramps/bellingham-squalicum/) (Area 7, Bellingham)
+- [Everett 10th Street Boat Launch](https://coasthook.com/ramps/everett-10th-ramp/) (Area 8-2, Everett)
+- [Mukilteo Lighthouse Park Boat Launch](https://coasthook.com/ramps/mukilteo-lighthouse/) (Area 8-2, Mukilteo)
+- [Shilshole Bay Boat Launch](https://coasthook.com/ramps/shilshole-ramp/) (Area 10, Ballard)
+- [Des Moines Marina (Guest Dock / Lift)](https://coasthook.com/ramps/des-moines-marina/) (Area 11, Des Moines)
+- [Camano Island State Park Boat Launch](https://coasthook.com/ramps/camano-state-park/) (Area 8-1, Camano Island)
+- [Oak Harbor Marina Boat Launch](https://coasthook.com/ramps/oak-harbor-marina/) (Area 8-1, Oak Harbor)
+- [Washington Park Boat Launch](https://coasthook.com/ramps/anacortes-wash-park/) (Area 7, Anacortes)
+- [Cap Sante Marina Boat Hoist](https://coasthook.com/ramps/cap-sante-anacortes/) (Area 7, Anacortes)
+- [Port Townsend Boat Haven Ramp](https://coasthook.com/ramps/port-townsend-haven/) (Area 9, Port Townsend)
+- [Cornet Bay Boat Launch](https://coasthook.com/ramps/cornet-bay-ramp/) (Area 8-1, Deception Pass)
+- [John Wayne Marina Public Launch](https://coasthook.com/ramps/john-wayne-sequim/) (Area 6, Sequim)
+- [Fort Casey / Keystone Boat Launch](https://coasthook.com/ramps/fort-casey-keystone/) (Area 9, Keystone)
+- [Port of Friday Harbor / Jackson Beach Ramp](https://coasthook.com/ramps/friday-harbor-ramp/) (Area 7, San Juan Island)
+- [Kingston Marina Boat Launch](https://coasthook.com/ramps/kingston-marina/) (Area 10, Kingston)
+- [West Port Angeles Boat Haven](https://coasthook.com/ramps/port-angeles-boat-haven/) (Area 6, Port Angeles)
+- [Ediz Hook Public Boat Launch](https://coasthook.com/ramps/ediz-hook-ramp/) (Area 6, Port Angeles)
+- [Neah Bay · Big Salmon / Makah Marina](https://coasthook.com/ramps/neah-bay-marina/) (Area 4, Neah Bay)
+- [Sekiu · Mason's Olson Resort](https://coasthook.com/ramps/sekiu-masons/) (Area 5, Sekiu)
+
+## Washington Steelhead & Salmon Rivers (10)
+- [Green River](https://coasthook.com/rivers/green-auburn/) (Auburn, Prime 600–2.5k CFS)
+- [Cowlitz River](https://coasthook.com/rivers/cowlitz-castlerock/) (Castle Rock, Prime 4k–10k CFS)
+- [Satsop River](https://coasthook.com/rivers/satsop-satsop/) (Satsop, Prime 800–3k CFS)
+- [Snohomish River](https://coasthook.com/rivers/snohomish-monroe/) (Monroe, Prime 3k–12k CFS)
+- [Humptulips River](https://coasthook.com/rivers/humptulips-hwy101/) (Hwy 101, Prime 600–2.5k CFS)
+- [Skykomish River](https://coasthook.com/rivers/skykomish-goldbar/) (Gold Bar, Prime 1.5k–5.5k CFS)
+- [Skagit River](https://coasthook.com/rivers/skagit-mtvernon/) (Mount Vernon, Prime 8k–22k CFS)
+- [Hoh River](https://coasthook.com/rivers/hoh-hwy101/) (Hwy 101, Prime 1.2k–4k CFS)
+- [Bogachiel River](https://coasthook.com/rivers/bogachiel-forks/) (Forks, Prime 800–3.2k CFS)
+- [Calawah River](https://coasthook.com/rivers/calawah-forks/) (Forks, Prime 500–2.2k CFS)
+
+## Puget Sound Public Squid Piers (16)
+- [Redondo Beach Pier](https://coasthook.com/piers/redondo-pier/) (Area 11, Des Moines)
+- [Les Davis Pier](https://coasthook.com/piers/les-davis-pier/) (Area 11, Tacoma)
+- [Waterman Pier](https://coasthook.com/piers/waterman-pier/) (Area 10, Port Orchard)
+- [Des Moines Marina Pier](https://coasthook.com/piers/des-moines-pier/) (Area 11, Des Moines)
+- [Seacrest Park Pier](https://coasthook.com/piers/seacrest-pier/) (Area 10, West Seattle)
+- [Seattle Pier 62 (Waterfront)](https://coasthook.com/piers/seattle-pier-62/) (Area 10, Downtown)
+- [Boston Harbor Marina Pier](https://coasthook.com/piers/boston-harbor-pier/) (Area 13, Olympia)
+- [Harper Pier](https://coasthook.com/piers/harper-pier/) (Area 10, Southworth)
+- [Steilacoom Pier (Clyde Davidson)](https://coasthook.com/piers/steilacoom-pier/) (Area 13, Steilacoom)
+- [Mukilteo Lighthouse Pier](https://coasthook.com/piers/mukilteo-pier/) (Area 8-2, Mukilteo)
+- [Shilshole Marina Pier (A-Dock)](https://coasthook.com/piers/shilshole-pier/) (Area 10, Ballard)
+- [Edmonds Fishing Pier](https://coasthook.com/piers/edmonds-pier/) (Area 9, Edmonds)
+- [Kingston Fishing Pier](https://coasthook.com/piers/kingston-pier/) (Area 10, Kingston)
+- [Illahee State Park Pier](https://coasthook.com/piers/illahee-pier/) (Area 10, Bremerton)
+- [Point Defiance Boathouse Pier](https://coasthook.com/piers/point-defiance-pier/) (Area 11, Tacoma)
+- [Fox Island Fishing Pier](https://coasthook.com/piers/fox-island-pier/) (Area 13, Fox Island)
+
+## Data Sources & Independence
+- Official public data feeds: NOAA CO-OPS (tides & currents), NWS 2.5km NDFD (marine wind & weather), USGS Water Services (15-min stream discharge), NOAA NWPS (river rain-flow forecasts), and WDFW public access & creel records.
+- Independent tool built by RXL Logic. Not affiliated with WDFW, ODFW, CDFW, NOAA, or USGS.

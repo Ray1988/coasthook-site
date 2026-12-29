@@ -22,7 +22,8 @@ BASE_URL = "https://coasthook.com"
 API_BASE = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app"
 IOS_URL = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778"
 ANDROID_URL = "https://play.google.com/store/apps/details?id=com.onwatermarine.app"
-DOCS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "docs"))
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DOCS_DIR = _REPO_ROOT if os.path.exists(os.path.join(_REPO_ROOT, "CNAME")) else os.path.join(_REPO_ROOT, "docs")
 LIVE_SITE_DIR = "/Users/rayli/project/salmonFishingAssistant/coasthook-site"
 
 FAVICON_DATA_URI = (

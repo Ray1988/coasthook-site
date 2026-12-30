@@ -1163,6 +1163,7 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
         <a href="/piers/">Squid Piers</a>
         <a href="/or/">Oregon</a>
         <a href="/ca/">California</a>
+        <a href="https://www.reddit.com/r/CoastHook/" target="_blank" rel="noopener">r/CoastHook</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </div>
@@ -2871,6 +2872,7 @@ def build_all():
 - TikTok: https://www.tiktok.com/@coasthookfishing
 - X: https://x.com/coasthook
 - Facebook: https://www.facebook.com/coasthook/
+- Reddit Community: https://www.reddit.com/r/CoastHook/
 
 ## Coverage Status (Honest Scope)
 - **Live Full 7-Day Ranked Planners Today (Washington):** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring. Free to browse without an account.

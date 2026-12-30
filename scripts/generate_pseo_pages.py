@@ -18,6 +18,7 @@ import re
 import subprocess
 import urllib.parse
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 BASE_URL = "https://coasthook.com"
 API_BASE = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app"
@@ -904,6 +905,27 @@ def app_callout_block(heading, copy, campaign="web_cta", medium="pseo_cta"):
 
 
 def live_hydration_script(fishery, spot_id):
+    if fishery in ("rivers", "steelhead"):
+        return f"""
+    <script>
+    (function() {{
+      var api = "{API_BASE}/planner/7day?fishery={fishery}";
+      fetch(api, {{ mode: "cors" }}).then(function(r) {{
+        return r.ok ? r.json() : null;
+      }}).then(function(data) {{
+        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
+        var s = data.days[0].spots.find(function(x) {{ return x.id === "{spot_id}"; }});
+        if (!s) return;
+        var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
+        if (s.currentObservedCfs) set("live-window", Math.round(s.currentObservedCfs).toLocaleString() + " CFS");
+        set("live-wind", s.trendLabel || s.windowSubLabel);
+        set("live-status", s.ratingBadge || s.windowSubLabel);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
+        set("live-updated", "Live USGS/NWPS sync · " + dLbl);
+      }}).catch(function() {{}});
+    }})();
+    </script>
+    """
     return f"""
     <script>
     (function() {{
@@ -917,7 +939,7 @@ def live_hydration_script(fishery, spot_id):
         var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : (s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : ""));
+        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "");
         set("live-status", s.ratingBadge || s.windowSubLabel);
         var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
@@ -1458,9 +1480,9 @@ def build_west_coast_directories(lastmod_iso):
 
 def build_all():
     now_utc = datetime.now(timezone.utc)
-    now_pt = now_utc - timedelta(hours=8)
-    lastmod_iso = now_utc.strftime("%Y-%m-%d")
-    pt_stamp = now_pt.strftime("%b %d, %I:%M %p PT").replace(" 0", " ")
+    now_pt = now_utc.astimezone(ZoneInfo("America/Los_Angeles"))
+    lastmod_iso = now_pt.strftime("%Y-%m-%d")
+    pt_stamp = now_pt.strftime("%b %d, %I:%M %p %Z").replace(" 0", " ")
 
     # sitemap entries: list of (url, lastmod, changefreq)
     sitemap_items = [

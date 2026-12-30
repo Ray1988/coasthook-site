@@ -562,7 +562,7 @@ table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
   font-family: var(--sans);
   font-size: 13px;
   padding: 7px 14px;
-  min-width: 210px;
+  min-width: 245px;
   outline: none;
 }
 .hub-search:focus { border-color: var(--sky); }
@@ -1906,7 +1906,7 @@ def build_all():
         filter_bar_html = f"""
         <div class="filter-bar" aria-label="Filter locations">
           <div class="chip-row">{''.join(filter_chips_html)}</div>
-          <input class="hub-search" id="hub-search" type="search" placeholder="Filter {esc(folder)} by name or area..." aria-label="Filter locations" />
+          <input class="hub-search" id="hub-search" type="search" placeholder="Search {esc(folder)} or area..." aria-label="Filter locations" />
         </div>
         """
         filter_script = """

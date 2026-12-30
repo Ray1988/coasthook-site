@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/piers/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Puget Sound Squid Piers: Live Night Tides, Bluff Wind Shelter &amp; Windows | CoastHook</title>
   <meta name="description" content="Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks." />
   <link rel="canonical" href="https://coasthook.com/piers/" />
@@ -35,105 +36,231 @@
           "item": "https://coasthook.com/piers/"
         }
       ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Puget Sound Squid Piers",
+      "numberOfItems": 16,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Des Moines Marina Pier",
+          "url": "https://coasthook.com/piers/des-moines-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Redondo Beach Pier",
+          "url": "https://coasthook.com/piers/redondo-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Les Davis Pier",
+          "url": "https://coasthook.com/piers/les-davis-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Waterman Pier",
+          "url": "https://coasthook.com/piers/waterman-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Seacrest Park Pier",
+          "url": "https://coasthook.com/piers/seacrest-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Boston Harbor Marina Pier",
+          "url": "https://coasthook.com/piers/boston-harbor-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Steilacoom Pier (Clyde Davidson)",
+          "url": "https://coasthook.com/piers/steilacoom-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Harper Pier",
+          "url": "https://coasthook.com/piers/harper-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Mukilteo Lighthouse Pier",
+          "url": "https://coasthook.com/piers/mukilteo-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Edmonds Fishing Pier",
+          "url": "https://coasthook.com/piers/edmonds-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Kingston Fishing Pier",
+          "url": "https://coasthook.com/piers/kingston-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Shilshole Marina Pier (A-Dock)",
+          "url": "https://coasthook.com/piers/shilshole-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Seattle Pier 62 (Waterfront)",
+          "url": "https://coasthook.com/piers/seattle-pier-62/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Illahee State Park Pier",
+          "url": "https://coasthook.com/piers/illahee-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Point Defiance Boathouse Pier",
+          "url": "https://coasthook.com/piers/point-defiance-pier/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Fox Island Fishing Pier",
+          "url": "https://coasthook.com/piers/fox-island-pier/"
+        }
+      ]
     }
   ]
 }
 </script>
   <style>
 :root {
-  --bg: #081119;
-  --bg-elev: #0D1924;
-  --panel: #101F2D;
-  --panel-alt: #0B1620;
-  --line: #1D3144;
-  --line-soft: #152535;
-  --text: #EAF0F6;
-  --muted: #8A9EB2;
-  --dim: #5E7388;
-  --teal: #2DD4BF;
-  --teal-soft: rgba(45, 212, 191, 0.11);
+  --bg: #0A1220;
+  --bg-elev: #131E30;
+  --panel: #131E30;
+  --panel-alt: #0C1626;
+  --recessed: #0F233A;
+  --recessed-line: rgba(56, 189, 248, 0.36);
+  --line: #22334D;
+  --line-soft: #18263B;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --dim: #64748B;
+  --sky: #38BDF8;
+  --blue: #0EA5E9;
+  --blue-deep: #0284C7;
+  --teal: #38BDF8;
+  --teal-soft: rgba(14, 165, 233, 0.14);
   --green: #34D399;
-  --green-soft: rgba(52, 211, 153, 0.12);
+  --green-soft: rgba(16, 185, 129, 0.14);
   --amber: #FBBF24;
-  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-soft: rgba(245, 158, 11, 0.14);
   --red: #F87171;
-  --red-soft: rgba(248, 113, 113, 0.12);
-  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --red-soft: rgba(239, 68, 68, 0.14);
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-font-smoothing: antialiased; }
 body {
   font-family: var(--sans);
-  background: radial-gradient(900px 420px at 18% -6%, rgba(24, 68, 90, 0.34) 0%, transparent 70%), var(--bg);
+  background:
+    radial-gradient(960px 460px at 14% -8%, rgba(14, 165, 233, 0.17) 0%, transparent 66%),
+    radial-gradient(760px 380px at 88% 4%, rgba(16, 185, 129, 0.08) 0%, transparent 62%),
+    var(--bg);
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
 }
-a { color: var(--teal); text-decoration: none; }
+a { color: var(--sky); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
 
 header {
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(8, 17, 25, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 18, 32, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 40;
 }
 .topbar {
-  min-height: 60px;
+  min-height: 66px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   padding: 10px 0;
   flex-wrap: wrap;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-weight: 750;
-  font-size: 17px;
-  letter-spacing: -0.25px;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.35px;
   color: var(--text);
 }
 .brand:hover { text-decoration: none; }
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--teal-soft);
-  border: 1px solid rgba(45, 212, 191, 0.32);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--teal);
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
 }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   font-size: 13.5px;
   flex-wrap: wrap;
 }
-.nav-links a { color: var(--muted); font-weight: 550; }
-.nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+.nav-links a {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.nav-links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
 .nav-links a.active {
-  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--sky);
 }
 .nav-store {
-  padding: 5px 11px;
-  border-radius: 6px;
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
   border: 1px solid var(--line);
-  background: var(--bg-elev);
+  background: var(--card, #131E30);
   color: var(--text) !important;
   font-size: 12.5px;
+  font-weight: 700 !important;
 }
-.nav-store:hover { border-color: var(--teal); }
+.nav-store.nav-ios {
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  border-color: transparent;
+  color: #FFFFFF !important;
+}
+.nav-store:hover { border-color: var(--sky); }
 
 .crumb {
   padding: 20px 0 8px;
@@ -151,7 +278,7 @@ header {
   gap: 18px;
   flex-wrap: wrap;
 }
-.spot-head-main { max-width: 700px; }
+.spot-head-main { max-width: 720px; }
 .eyebrow-row {
   display: flex;
   align-items: center;
@@ -163,31 +290,30 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
   font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 5px;
-  border: 1px solid rgba(52, 211, 153, 0.32);
+  font-weight: 750;
+  letter-spacing: 0.25px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.52);
   color: var(--green);
   background: var(--green-soft);
+  white-space: nowrap;
 }
 .pill-amber {
   color: var(--amber);
   background: var(--amber-soft);
-  border-color: rgba(251, 191, 36, 0.32);
+  border-color: rgba(251, 191, 36, 0.52);
 }
 .pill-red {
   color: var(--red);
   background: var(--red-soft);
-  border-color: rgba(248, 113, 113, 0.32);
+  border-color: rgba(248, 113, 113, 0.52);
 }
 .pill-teal {
-  color: var(--teal);
+  color: var(--sky);
   background: var(--teal-soft);
-  border-color: rgba(45, 212, 191, 0.32);
+  border-color: rgba(56, 189, 248, 0.48);
 }
 .meta-loc {
   font-family: var(--mono);
@@ -195,17 +321,17 @@ header {
   color: var(--muted);
 }
 h1 {
-  font-size: clamp(25px, 4vw, 35px);
-  font-weight: 780;
-  letter-spacing: -0.65px;
-  line-height: 1.15;
+  font-size: clamp(26px, 4vw, 37px);
+  font-weight: 820;
+  letter-spacing: -0.75px;
+  line-height: 1.12;
   margin-bottom: 8px;
   color: var(--text);
 }
 .lede {
   color: var(--muted);
   font-size: 15px;
-  max-width: 680px;
+  max-width: 690px;
 }
 .stamp {
   font-family: var(--mono);
@@ -214,11 +340,23 @@ h1 {
   text-align: right;
 }
 
+.why-banner {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #D1FAE5;
+  font-size: 13.8px;
+  line-height: 1.5;
+}
+.why-banner strong { color: var(--green); }
+
 .inst-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin: 20px 0 16px;
+  margin: 18px 0 16px;
 }
 @media (max-width: 860px) {
   .inst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -230,30 +368,28 @@ h1 {
 .inst {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 15px 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 .inst-k {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.55px;
   color: var(--muted);
   margin-bottom: 6px;
 }
 .inst-v {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
   font-size: 19px;
-  font-weight: 720;
+  font-weight: 800;
+  letter-spacing: -0.3px;
   color: var(--text);
   line-height: 1.25;
 }
 .inst-v.text-val {
-  font-family: var(--sans);
   font-size: 16px;
-  font-weight: 680;
+  font-weight: 720;
 }
 .inst-s {
   font-size: 12.5px;
@@ -265,7 +401,7 @@ h1 {
 .panel {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 18px;
   padding: 20px 22px;
   margin: 16px 0;
 }
@@ -278,9 +414,9 @@ h1 {
   margin-bottom: 14px;
 }
 .panel-head h2 {
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
+  font-size: 17px;
+  font-weight: 760;
+  letter-spacing: -0.25px;
 }
 .panel-note {
   font-family: var(--mono);
@@ -293,7 +429,7 @@ h1 {
   overflow-x: auto;
   background: var(--panel-alt);
   border: 1px solid var(--line-soft);
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 12px 10px 6px;
 }
 .chart-svg {
@@ -319,10 +455,7 @@ h1 {
   vertical-align: middle;
 }
 
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
+.table-wrap { width: 100%; overflow-x: auto; }
 table.outlook {
   width: 100%;
   border-collapse: collapse;
@@ -332,7 +465,7 @@ table.outlook {
 table.outlook th {
   text-align: left;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.55px;
   color: var(--muted);
@@ -340,13 +473,13 @@ table.outlook th {
   border-bottom: 1px solid var(--line);
 }
 table.outlook td {
-  padding: 11px 10px;
+  padding: 12px 10px;
   border-bottom: 1px solid var(--line-soft);
   vertical-align: middle;
 }
 table.outlook tr:last-child td { border-bottom: none; }
-table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
-.td-day { font-weight: 650; color: var(--text); white-space: nowrap; }
+table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+.td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
 .two-col {
@@ -355,9 +488,7 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   gap: 16px;
   margin: 16px 0;
 }
-@media (max-width: 780px) {
-  .two-col { grid-template-columns: 1fr; }
-}
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
 
 .kv-list { list-style: none; }
 .kv-list li {
@@ -370,23 +501,23 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
 }
 .kv-list li:last-child { border-bottom: none; }
 .kv-k { color: var(--muted); flex-shrink: 0; }
-.kv-v { color: var(--text); text-align: right; font-weight: 550; }
+.kv-v { color: var(--text); text-align: right; font-weight: 600; }
 
 .access-item {
   padding: 10px 0;
   border-bottom: 1px solid var(--line-soft);
 }
 .access-item:last-child { border-bottom: none; }
-.access-name { font-weight: 650; font-size: 14px; color: var(--text); }
-.access-meta { font-family: var(--mono); font-size: 11.5px; color: var(--teal); margin: 2px 0 4px; }
+.access-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.access-meta { font-family: var(--mono); font-size: 11.5px; color: var(--sky); margin: 2px 0 4px; }
 .access-dir { font-size: 13px; color: var(--muted); }
 
 .app-strip {
-  background: linear-gradient(180deg, #102131 0%, #0C1824 100%);
-  border: 1px solid #233E56;
-  border-radius: 11px;
-  padding: 20px 22px;
-  margin: 20px 0;
+  background: linear-gradient(180deg, rgba(16, 36, 60, 0.96) 0%, rgba(19, 30, 48, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 22px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -394,38 +525,39 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   flex-wrap: wrap;
 }
 .app-strip-copy { max-width: 590px; }
-.app-strip h2 { font-size: 17px; font-weight: 720; margin-bottom: 5px; }
-.app-strip p { font-size: 13.5px; color: var(--muted); }
+.app-strip h2 { font-size: 18px; font-weight: 780; margin-bottom: 5px; }
+.app-strip p { font-size: 13.8px; color: var(--muted); }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 13.5px;
-  font-weight: 680;
-  transition: border-color 0.15s, background 0.15s;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 720;
+  transition: transform 0.14s, filter 0.14s, border-color 0.14s;
 }
-.btn:hover { text-decoration: none; }
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn-primary {
-  background: var(--teal);
-  color: #062229;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
 }
-.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:hover { filter: brightness(1.08); }
 .btn-ghost {
-  background: var(--bg-elev);
+  background: #0F1A2C;
   color: var(--text);
   border: 1px solid var(--line);
 }
-.btn-ghost:hover { border-color: var(--teal); }
+.btn-ghost:hover { border-color: var(--sky); }
 
 .qa-item {
   padding: 13px 0;
   border-top: 1px solid var(--line-soft);
 }
 .qa-item:first-of-type { border-top: none; padding-top: 2px; }
-.qa-item h3 { font-size: 15px; font-weight: 660; margin-bottom: 5px; color: var(--text); }
+.qa-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
 .qa-item p { font-size: 13.8px; color: var(--muted); line-height: 1.55; }
 
 .nearby-grid {
@@ -434,22 +566,18 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   gap: 10px;
   margin-top: 12px;
 }
-@media (max-width: 780px) {
-  .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 480px) {
-  .nearby-grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 780px) { .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .nearby-grid { grid-template-columns: 1fr; } }
 .near-card {
   display: block;
-  background: var(--panel);
-  border: 1px solid var(--line-soft);
-  border-radius: 8px;
-  padding: 12px 14px;
+  background: #0F1A2C;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
   color: var(--text);
-  transition: border-color 0.14s;
+  transition: border-color 0.14s, transform 0.14s;
 }
-.near-card:hover { border-color: var(--teal); text-decoration: none; }
+.near-card:hover { border-color: var(--sky); text-decoration: none; transform: translateY(-1px); }
 .near-top {
   display: flex;
   justify-content: space-between;
@@ -457,15 +585,62 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   gap: 8px;
   margin-bottom: 4px;
 }
-.near-name { font-size: 14px; font-weight: 660; color: var(--text); }
-.near-dist { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; }
-.near-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.near-name { font-size: 14px; font-weight: 720; color: var(--text); }
+.near-dist { font-family: var(--mono); font-size: 11.5px; color: var(--sky); white-space: nowrap; }
+.near-sub { font-size: 12.2px; color: var(--muted); }
+
+/* App-Style Hub Filter Bar & Interactive Cards */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 4px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.filter-chip:hover { color: var(--text); border-color: var(--sky); }
+.filter-chip.active {
+  background: var(--teal-soft);
+  border-color: var(--sky);
+  color: var(--sky);
+}
+.hub-search {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 7px 14px;
+  min-width: 210px;
+  outline: none;
+}
+.hub-search:focus { border-color: var(--sky); }
+.hub-search::placeholder { color: var(--dim); }
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-  gap: 12px;
-  margin: 18px 0 34px;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+  margin: 16px 0 34px;
 }
 .hub-card {
   display: flex;
@@ -473,38 +648,114 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   justify-content: space-between;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 18px;
   padding: 16px 18px;
   color: var(--text);
-  transition: border-color 0.15s, transform 0.12s;
+  transition: border-color 0.15s, transform 0.14s, background 0.15s;
 }
-.hub-card:hover { border-color: var(--teal); text-decoration: none; transform: translateY(-1px); }
+.hub-card:hover {
+  border-color: var(--sky);
+  background: #17253B;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.hub-card.is-hidden { display: none; }
 .hub-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
-.hub-card h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
-.hub-region { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.hub-card h3 { font-size: 16.5px; font-weight: 760; line-height: 1.25; letter-spacing: -0.2px; }
+.hub-region { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.ma-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.window-box {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 13px;
+  padding: 11px 13px;
+  margin-bottom: 11px;
+}
+.window-box-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.window-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.window-main {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.window-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.river-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+.river-cfs {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+.river-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.spark-svg { width: 92px; height: 34px; flex-shrink: 0; }
 .hub-metrics {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
   padding-top: 10px;
-  margin-top: 10px;
   border-top: 1px solid var(--line-soft);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.2px;
   color: var(--muted);
 }
-.hub-metrics strong { color: var(--text); font-weight: 650; }
+.hub-metrics strong { color: var(--text); font-weight: 680; }
+.details-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--sky);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
 footer {
   border-top: 1px solid var(--line-soft);
   margin-top: 48px;
-  padding: 26px 0 42px;
+  padding: 26px 0 84px;
   font-size: 12.5px;
   color: var(--dim);
 }
@@ -517,16 +768,17 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+
 .field-photo {
   position: relative;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--line);
   margin: 18px 0 6px;
-  height: 248px;
-  background: #070F17;
+  height: 256px;
+  background: #070E1A;
 }
-@media (max-width: 600px) { .field-photo { height: 190px; } }
+@media (max-width: 600px) { .field-photo { height: 195px; } }
 .field-photo img {
   width: 100%;
   height: 100%;
@@ -539,29 +791,64 @@ footer {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 22px 14px 10px;
-  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  padding: 24px 14px 10px;
+  background: linear-gradient(180deg, rgba(10, 18, 32, 0) 0%, rgba(10, 18, 32, 0.88) 100%);
   font-family: var(--mono);
   font-size: 11.5px;
-  color: #D6E2EE;
+  color: #E2E8F0;
   display: flex;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.mobile-app-bar { display: none; }
+@media (max-width: 720px) {
+  .mobile-app-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(19, 30, 48, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+  }
+  .mab-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mab-left img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+  .mab-title { font-size: 13.5px; font-weight: 760; color: var(--text); line-height: 1.2; }
+  .mab-sub { font-size: 11.5px; color: var(--muted); }
+  .mab-btn {
+    background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 750;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .mab-btn:hover { text-decoration: none; }
 }
 </style>
 </head>
 <body>
   <header>
     <div class="wrap topbar">
-      <a class="brand" href="/"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v10a4 4 0 0 1-8 0v-1"/><polyline points="5 15 8 12 11 15"/><circle cx="16" cy="4" r="1.5"/></svg></span>CoastHook</a>
+      <a class="brand" href="/"><img class="brand-icon" src="/assets/coasthook-icon.png" alt="CoastHook app icon" width="32" height="32" />CoastHook</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/ramps/" class="">Boat Ramps</a>
         <a href="/rivers/" class="">WA Rivers</a>
         <a href="/piers/" class="active">Squid Piers</a>
         <a href="/or/" class="">OR</a>
         <a href="/ca/" class="">CA</a>
-        <a class="nav-store" data-store-cta="ios" data-campaign="web_hub_piers_nav" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_hub_piers_nav&amp;mt=8" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store nav-ios" data-store-cta="ios" data-campaign="web_hub_piers_nav" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_hub_piers_nav&amp;mt=8" target="_blank" rel="noopener">iOS App</a>
         <a class="nav-store" data-store-cta="android" data-campaign="web_hub_piers_nav" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dtop_nav%26utm_campaign%3Dweb_hub_piers_nav" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
@@ -578,232 +865,382 @@ footer {
             <h1>Puget Sound Squid Piers</h1>
             <p class="lede">Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks.</p>
           </div>
-          <div class="stamp">Updated Dec 30, 5:19 AM PST<br/>NOAA + NWS 2.5km + USGS</div>
+          <div class="stamp">Updated Dec 30, 8:27 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
+        
+        
+        <div class="filter-bar" aria-label="Filter locations">
+          <div class="chip-row"><button class="filter-chip active" type="button" data-filter="all">All (16)</button><button class="filter-chip" type="button" data-filter="south">South Sound (MA 11-13) (7)</button><button class="filter-chip" type="button" data-filter="central">Seattle / MA 10 (7)</button><button class="filter-chip" type="button" data-filter="north">North Sound (MA 8-9) (2)</button></div>
+          <input class="hub-search" id="hub-search" type="search" placeholder="Filter piers by name or area..." aria-label="Filter locations" />
+        </div>
         
         <section class="hub-grid">
           
-            <a class="hub-card" href="/piers/harper-pier/">
+            <a class="hub-card" href="/piers/des-moines-pier/" data-group="south" data-search="des moines marina pier area 11 des moines 96 prime">
               <div>
                 <div class="hub-card-top">
-                  <h3>Harper Pier</h3>
-                  <span class="pill">96 PRIME</span>
+                  <div>
+                    <h3>Des Moines Marina Pier<span class="ma-chip">Area 11</span></h3>
+                    <div class="hub-region">Des Moines</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · Southworth</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">96 PRIME</span>
+                  </div>
+                  <div class="window-main mono">9:15–11:45p</div>
+                  <div class="window-sub">6 mph S · Calm Wind · High +8.3 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>5:00–7:15a</strong></span>
-                <span>2 mph SE · Calm Wind</span>
+                <span>Pier 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/des-moines-pier/">
+            <a class="hub-card" href="/piers/redondo-pier/" data-group="south" data-search="redondo beach pier area 11 des moines 94 prime">
               <div>
                 <div class="hub-card-top">
-                  <h3>Des Moines Marina Pier</h3>
-                  <span class="pill">96 PRIME</span>
+                  <div>
+                    <h3>Redondo Beach Pier<span class="ma-chip">Area 11</span></h3>
+                    <div class="hub-region">Des Moines</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 11 · Des Moines</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">94 PRIME</span>
+                  </div>
+                  <div class="window-main mono">9:15–11:45p</div>
+                  <div class="window-sub">8–16 mph S · Bluff Sheltered · High +8.3 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9:15–11:45p</strong></span>
-                <span>6–16 mph S · Exposed Wind</span>
+                <span>Lights On</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/redondo-pier/">
+            <a class="hub-card" href="/piers/les-davis-pier/" data-group="south" data-search="les davis pier area 11 tacoma 94 prime">
               <div>
                 <div class="hub-card-top">
-                  <h3>Redondo Beach Pier</h3>
-                  <span class="pill">94 PRIME</span>
+                  <div>
+                    <h3>Les Davis Pier<span class="ma-chip">Area 11</span></h3>
+                    <div class="hub-region">Tacoma</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 11 · Des Moines</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">94 PRIME</span>
+                  </div>
+                  <div class="window-main mono">9:15–11:45p</div>
+                  <div class="window-sub">7–16 mph S · Bluff Sheltered · High +8.3 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9:15–11:45p</strong></span>
-                <span>8–16 mph S · Bluff Sheltered</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/les-davis-pier/">
+            <a class="hub-card" href="/piers/waterman-pier/" data-group="central" data-search="waterman pier area 10 port orchard 89 prime">
               <div>
                 <div class="hub-card-top">
-                  <h3>Les Davis Pier</h3>
-                  <span class="pill">94 PRIME</span>
+                  <div>
+                    <h3>Waterman Pier<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">Port Orchard</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 11 · Tacoma</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">89 PRIME</span>
+                  </div>
+                  <div class="window-main mono">9:15–11:45p</div>
+                  <div class="window-sub">8–20 mph S · Bluff Sheltered · High +8.2 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9:15–11:45p</strong></span>
-                <span>7–16 mph S · Bluff Sheltered</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/waterman-pier/">
+            <a class="hub-card" href="/piers/seacrest-pier/" data-group="central" data-search="seacrest park pier area 10 west seattle 88 prime">
               <div>
                 <div class="hub-card-top">
-                  <h3>Waterman Pier</h3>
-                  <span class="pill">89 PRIME</span>
+                  <div>
+                    <h3>Seacrest Park Pier<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">West Seattle</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · Port Orchard</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">88 PRIME</span>
+                  </div>
+                  <div class="window-main mono">7:15–10:15p</div>
+                  <div class="window-sub">8–22 mph S · Bluff Sheltered · High +7.8 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9:15–11:45p</strong></span>
-                <span>8–20 mph S · Bluff Sheltered</span>
+                <span>Lights On</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/seacrest-pier/">
+            <a class="hub-card" href="/piers/boston-harbor-pier/" data-group="south" data-search="boston harbor marina pier area 13 olympia 84 good">
               <div>
                 <div class="hub-card-top">
-                  <h3>Seacrest Park Pier</h3>
-                  <span class="pill">88 PRIME</span>
+                  <div>
+                    <h3>Boston Harbor Marina Pier<span class="ma-chip">Area 13</span></h3>
+                    <div class="hub-region">Olympia</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · West Seattle</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">84 GOOD</span>
+                  </div>
+                  <div class="window-main mono">10:00p–1:00a</div>
+                  <div class="window-sub">8–17 mph S · Exposed Wind · High +10.0 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>7:15–10:15p</strong></span>
-                <span>8–22 mph S · Bluff Sheltered</span>
+                <span>Launch 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/edmonds-pier/">
+            <a class="hub-card" href="/piers/steilacoom-pier/" data-group="south" data-search="steilacoom pier (clyde davidson) area 13 steilacoom 77 good">
               <div>
                 <div class="hub-card-top">
-                  <h3>Edmonds Fishing Pier</h3>
-                  <span class="pill">84 GOOD</span>
+                  <div>
+                    <h3>Steilacoom Pier (Clyde Davidson)<span class="ma-chip">Area 13</span></h3>
+                    <div class="hub-region">Steilacoom</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 9 · Edmonds</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">77 GOOD</span>
+                  </div>
+                  <div class="window-main mono">8:15–11:15p</div>
+                  <div class="window-sub">10–17 mph S · Exposed Wind · High +9.4 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>3:45–6:45a</strong></span>
-                <span>6 mph SSE · Calm Wind</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/boston-harbor-pier/">
+            <a class="hub-card" href="/piers/harper-pier/" data-group="central" data-search="harper pier area 10 southworth 73 good">
               <div>
                 <div class="hub-card-top">
-                  <h3>Boston Harbor Marina Pier</h3>
-                  <span class="pill">84 GOOD</span>
+                  <div>
+                    <h3>Harper Pier<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">Southworth</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 13 · Olympia</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">73 GOOD</span>
+                  </div>
+                  <div class="window-main mono">8:30–11:30p</div>
+                  <div class="window-sub">9–20 mph S · Exposed Wind · High +8.0 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>10:00p–1:00a</strong></span>
-                <span>8–17 mph S · Exposed Wind</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/kingston-pier/">
+            <a class="hub-card" href="/piers/mukilteo-pier/" data-group="north" data-search="mukilteo lighthouse pier area 8-2 mukilteo 68 fair">
               <div>
                 <div class="hub-card-top">
-                  <h3>Kingston Fishing Pier</h3>
-                  <span class="pill">83 GOOD</span>
+                  <div>
+                    <h3>Mukilteo Lighthouse Pier<span class="ma-chip">Area 8-2</span></h3>
+                    <div class="hub-region">Mukilteo</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · Kingston</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill pill-amber">68 FAIR</span>
+                  </div>
+                  <div class="window-main mono">8:45–11:45a</div>
+                  <div class="window-sub">5–12 mph E · Calm Wind · High +11.9 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>3:30–6:30a</strong></span>
-                <span>5–9 mph S · Calm Wind</span>
+                <span>Closes 10p</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/steilacoom-pier/">
+            <a class="hub-card" href="/piers/edmonds-pier/" data-group="north" data-search="edmonds fishing pier area 9 edmonds 68 fair">
               <div>
                 <div class="hub-card-top">
-                  <h3>Steilacoom Pier (Clyde Davidson)</h3>
-                  <span class="pill">77 GOOD</span>
+                  <div>
+                    <h3>Edmonds Fishing Pier<span class="ma-chip">Area 9</span></h3>
+                    <div class="hub-region">Edmonds</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 13 · Steilacoom</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill pill-amber">68 FAIR</span>
+                  </div>
+                  <div class="window-main mono">8:00–11:00a</div>
+                  <div class="window-sub">5 mph ENE · Calm Wind · High +12.0 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>8:15–11:15p</strong></span>
-                <span>10–17 mph S · Exposed Wind</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/mukilteo-pier/">
+            <a class="hub-card" href="/piers/kingston-pier/" data-group="central" data-search="kingston fishing pier area 10 kingston 68 fair">
               <div>
                 <div class="hub-card-top">
-                  <h3>Mukilteo Lighthouse Pier</h3>
-                  <span class="pill pill-amber">68 FAIR</span>
+                  <div>
+                    <h3>Kingston Fishing Pier<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">Kingston</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 8-2 · Mukilteo</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill pill-amber">68 FAIR</span>
+                  </div>
+                  <div class="window-main mono">8:00–11:00a</div>
+                  <div class="window-sub">2–6 mph ENE · Calm Wind · High +12.1 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>8:45–11:45a</strong></span>
-                <span>5–12 mph E · Calm Wind</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/shilshole-pier/">
+            <a class="hub-card" href="/piers/shilshole-pier/" data-group="central" data-search="shilshole marina pier (a-dock) area 10 ballard 68 fair">
               <div>
                 <div class="hub-card-top">
-                  <h3>Shilshole Marina Pier (A-Dock)</h3>
-                  <span class="pill pill-amber">68 FAIR</span>
+                  <div>
+                    <h3>Shilshole Marina Pier (A-Dock)<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">Ballard</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · Ballard</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill pill-amber">68 FAIR</span>
+                  </div>
+                  <div class="window-main mono">8:15–11:00a</div>
+                  <div class="window-sub">5–10 mph ENE · Calm Wind · High +12.2 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>8:15–11:00a</strong></span>
-                <span>5–10 mph ENE · Calm Wind</span>
+                <span>Open 24h</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/seattle-pier-62/">
+            <a class="hub-card" href="/piers/seattle-pier-62/" data-group="central" data-search="seattle pier 62 (waterfront) area 10 downtown 68 fair">
               <div>
                 <div class="hub-card-top">
-                  <h3>Seattle Pier 62 (Waterfront)</h3>
-                  <span class="pill pill-amber">68 FAIR</span>
+                  <div>
+                    <h3>Seattle Pier 62 (Waterfront)<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">Downtown</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · Downtown</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill pill-amber">68 FAIR</span>
+                  </div>
+                  <div class="window-main mono">6:45–9:45p</div>
+                  <div class="window-sub">7–22 mph S · Exposed Wind · High +7.5 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>6:45–9:45p</strong></span>
-                <span>7–22 mph S · Exposed Wind</span>
+                <span>Closes 10p</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/illahee-pier/">
+            <a class="hub-card" href="/piers/illahee-pier/" data-group="central" data-search="illahee state park pier area 10 bremerton 78 good">
               <div>
                 <div class="hub-card-top">
-                  <h3>Illahee State Park Pier</h3>
-                  <span class="pill">78 GOOD</span>
+                  <div>
+                    <h3>Illahee State Park Pier<span class="ma-chip">Area 10</span></h3>
+                    <div class="hub-region">Bremerton</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 10 · Bremerton</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">78 GOOD</span>
+                  </div>
+                  <div class="window-main mono">8:45–11:00a</div>
+                  <div class="window-sub">2–9 mph N · Calm Wind · High +12.8 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>8:45–11:00a</strong></span>
-                <span>2–9 mph N · Calm Wind</span>
+                <span>8a–Dusk</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/point-defiance-pier/">
+            <a class="hub-card" href="/piers/point-defiance-pier/" data-group="south" data-search="point defiance boathouse pier area 11 tacoma 78 good">
               <div>
                 <div class="hub-card-top">
-                  <h3>Point Defiance Boathouse Pier</h3>
-                  <span class="pill">78 GOOD</span>
+                  <div>
+                    <h3>Point Defiance Boathouse Pier<span class="ma-chip">Area 11</span></h3>
+                    <div class="hub-region">Tacoma</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 11 · Tacoma</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">78 GOOD</span>
+                  </div>
+                  <div class="window-main mono">9:15–11:30a</div>
+                  <div class="window-sub">5–10 mph NE · Calm Wind · High +13.9 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9:15–11:30a</strong></span>
-                <span>5–10 mph NE · Calm Wind</span>
+                <span>Daytime</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/fox-island-pier/">
+            <a class="hub-card" href="/piers/fox-island-pier/" data-group="south" data-search="fox island fishing pier area 13 fox island 78 good">
               <div>
                 <div class="hub-card-top">
-                  <h3>Fox Island Fishing Pier</h3>
-                  <span class="pill">78 GOOD</span>
+                  <div>
+                    <h3>Fox Island Fishing Pier<span class="ma-chip">Area 13</span></h3>
+                    <div class="hub-region">Fox Island</div>
+                  </div>
                 </div>
-                <div class="hub-region">Area 13 · Fox Island</div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="pill">78 GOOD</span>
+                  </div>
+                  <div class="window-main mono">9:15–11:15a</div>
+                  <div class="window-sub">6–10 mph NNE · Calm Wind · High +13.9 ft</div>
+                </div>
               </div>
               <div class="hub-metrics">
-                <span><strong>9:15–11:15a</strong></span>
-                <span>6–10 mph NNE · Calm Wind</span>
+                <span>7a–Dusk</span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             
@@ -822,6 +1259,32 @@ footer {
     </section>
     
         
+        <script>
+          (function () {
+            var chips = document.querySelectorAll(".filter-chip[data-filter]");
+            var search = document.getElementById("hub-search");
+            var cards = document.querySelectorAll(".hub-card[data-group]");
+            var activeGroup = "all";
+            function apply() {
+              var q = (search && search.value ? search.value.trim().toLowerCase() : "");
+              cards.forEach(function (c) {
+                var grpOk = activeGroup === "all" || c.getAttribute("data-group") === activeGroup;
+                var txtOk = !q || (c.getAttribute("data-search") || "").indexOf(q) !== -1;
+                c.classList.toggle("is-hidden", !(grpOk && txtOk));
+              });
+            }
+            chips.forEach(function (ch) {
+              ch.addEventListener("click", function () {
+                activeGroup = ch.getAttribute("data-filter") || "all";
+                chips.forEach(function (x) { x.classList.toggle("active", x === ch); });
+                apply();
+              });
+            });
+            if (search) search.addEventListener("input", apply);
+          })();
+        </script>
+        
+        
   </main>
   <footer>
     <div class="wrap foot-row">
@@ -837,6 +1300,16 @@ footer {
       </div>
     </div>
   </footer>
+  <div class="mobile-app-bar" aria-label="Get CoastHook app">
+    <div class="mab-left">
+      <img src="/assets/coasthook-icon.png" alt="CoastHook" width="36" height="36" />
+      <div>
+        <div class="mab-title">CoastHook App</div>
+        <div class="mab-sub">Free 7-Day Ramps, Rivers &amp; Piers</div>
+      </div>
+    </div>
+    <a class="mab-btn" href="/download/?ct=web_hub_piers_sticky">Get Free</a>
+  </div>
   <script defer src="/assets/analytics.js"></script>
 </body>
 </html>

@@ -18,7 +18,6 @@ import re
 import subprocess
 import urllib.parse
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
 
 BASE_URL = "https://coasthook.com"
 API_BASE = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app"
@@ -78,99 +77,122 @@ BRAND_SVG = (
 
 CSS = """
 :root {
-  --bg: #081119;
-  --bg-elev: #0D1924;
-  --panel: #101F2D;
-  --panel-alt: #0B1620;
-  --line: #1D3144;
-  --line-soft: #152535;
-  --text: #EAF0F6;
-  --muted: #8A9EB2;
-  --dim: #5E7388;
-  --teal: #2DD4BF;
-  --teal-soft: rgba(45, 212, 191, 0.11);
+  --bg: #0A1220;
+  --bg-elev: #131E30;
+  --panel: #131E30;
+  --panel-alt: #0C1626;
+  --recessed: #0F233A;
+  --recessed-line: rgba(56, 189, 248, 0.36);
+  --line: #22334D;
+  --line-soft: #18263B;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --dim: #64748B;
+  --sky: #38BDF8;
+  --blue: #0EA5E9;
+  --blue-deep: #0284C7;
+  --teal: #38BDF8;
+  --teal-soft: rgba(14, 165, 233, 0.14);
   --green: #34D399;
-  --green-soft: rgba(52, 211, 153, 0.12);
+  --green-soft: rgba(16, 185, 129, 0.14);
   --amber: #FBBF24;
-  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-soft: rgba(245, 158, 11, 0.14);
   --red: #F87171;
-  --red-soft: rgba(248, 113, 113, 0.12);
-  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --red-soft: rgba(239, 68, 68, 0.14);
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-font-smoothing: antialiased; }
 body {
   font-family: var(--sans);
-  background: radial-gradient(900px 420px at 18% -6%, rgba(24, 68, 90, 0.34) 0%, transparent 70%), var(--bg);
+  background:
+    radial-gradient(960px 460px at 14% -8%, rgba(14, 165, 233, 0.17) 0%, transparent 66%),
+    radial-gradient(760px 380px at 88% 4%, rgba(16, 185, 129, 0.08) 0%, transparent 62%),
+    var(--bg);
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
 }
-a { color: var(--teal); text-decoration: none; }
+a { color: var(--sky); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
 
 header {
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(8, 17, 25, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 18, 32, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 40;
 }
 .topbar {
-  min-height: 60px;
+  min-height: 66px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   padding: 10px 0;
   flex-wrap: wrap;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-weight: 750;
-  font-size: 17px;
-  letter-spacing: -0.25px;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.35px;
   color: var(--text);
 }
 .brand:hover { text-decoration: none; }
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--teal-soft);
-  border: 1px solid rgba(45, 212, 191, 0.32);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--teal);
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
 }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   font-size: 13.5px;
   flex-wrap: wrap;
 }
-.nav-links a { color: var(--muted); font-weight: 550; }
-.nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+.nav-links a {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.nav-links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
 .nav-links a.active {
-  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--sky);
 }
 .nav-store {
-  padding: 5px 11px;
-  border-radius: 6px;
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
   border: 1px solid var(--line);
-  background: var(--bg-elev);
+  background: var(--card, #131E30);
   color: var(--text) !important;
   font-size: 12.5px;
+  font-weight: 700 !important;
 }
-.nav-store:hover { border-color: var(--teal); }
+.nav-store.nav-ios {
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  border-color: transparent;
+  color: #FFFFFF !important;
+}
+.nav-store:hover { border-color: var(--sky); }
 
 .crumb {
   padding: 20px 0 8px;
@@ -188,7 +210,7 @@ header {
   gap: 18px;
   flex-wrap: wrap;
 }
-.spot-head-main { max-width: 700px; }
+.spot-head-main { max-width: 720px; }
 .eyebrow-row {
   display: flex;
   align-items: center;
@@ -200,31 +222,30 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
   font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 5px;
-  border: 1px solid rgba(52, 211, 153, 0.32);
+  font-weight: 750;
+  letter-spacing: 0.25px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.52);
   color: var(--green);
   background: var(--green-soft);
+  white-space: nowrap;
 }
 .pill-amber {
   color: var(--amber);
   background: var(--amber-soft);
-  border-color: rgba(251, 191, 36, 0.32);
+  border-color: rgba(251, 191, 36, 0.52);
 }
 .pill-red {
   color: var(--red);
   background: var(--red-soft);
-  border-color: rgba(248, 113, 113, 0.32);
+  border-color: rgba(248, 113, 113, 0.52);
 }
 .pill-teal {
-  color: var(--teal);
+  color: var(--sky);
   background: var(--teal-soft);
-  border-color: rgba(45, 212, 191, 0.32);
+  border-color: rgba(56, 189, 248, 0.48);
 }
 .meta-loc {
   font-family: var(--mono);
@@ -232,17 +253,17 @@ header {
   color: var(--muted);
 }
 h1 {
-  font-size: clamp(25px, 4vw, 35px);
-  font-weight: 780;
-  letter-spacing: -0.65px;
-  line-height: 1.15;
+  font-size: clamp(26px, 4vw, 37px);
+  font-weight: 820;
+  letter-spacing: -0.75px;
+  line-height: 1.12;
   margin-bottom: 8px;
   color: var(--text);
 }
 .lede {
   color: var(--muted);
   font-size: 15px;
-  max-width: 680px;
+  max-width: 690px;
 }
 .stamp {
   font-family: var(--mono);
@@ -251,11 +272,23 @@ h1 {
   text-align: right;
 }
 
+.why-banner {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #D1FAE5;
+  font-size: 13.8px;
+  line-height: 1.5;
+}
+.why-banner strong { color: var(--green); }
+
 .inst-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin: 20px 0 16px;
+  margin: 18px 0 16px;
 }
 @media (max-width: 860px) {
   .inst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -267,30 +300,28 @@ h1 {
 .inst {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 16px;
   padding: 15px 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 .inst-k {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.55px;
   color: var(--muted);
   margin-bottom: 6px;
 }
 .inst-v {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
   font-size: 19px;
-  font-weight: 720;
+  font-weight: 800;
+  letter-spacing: -0.3px;
   color: var(--text);
   line-height: 1.25;
 }
 .inst-v.text-val {
-  font-family: var(--sans);
   font-size: 16px;
-  font-weight: 680;
+  font-weight: 720;
 }
 .inst-s {
   font-size: 12.5px;
@@ -302,7 +333,7 @@ h1 {
 .panel {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 18px;
   padding: 20px 22px;
   margin: 16px 0;
 }
@@ -315,9 +346,9 @@ h1 {
   margin-bottom: 14px;
 }
 .panel-head h2 {
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
+  font-size: 17px;
+  font-weight: 760;
+  letter-spacing: -0.25px;
 }
 .panel-note {
   font-family: var(--mono);
@@ -330,7 +361,7 @@ h1 {
   overflow-x: auto;
   background: var(--panel-alt);
   border: 1px solid var(--line-soft);
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 12px 10px 6px;
 }
 .chart-svg {
@@ -356,10 +387,7 @@ h1 {
   vertical-align: middle;
 }
 
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
+.table-wrap { width: 100%; overflow-x: auto; }
 table.outlook {
   width: 100%;
   border-collapse: collapse;
@@ -369,7 +397,7 @@ table.outlook {
 table.outlook th {
   text-align: left;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.55px;
   color: var(--muted);
@@ -377,13 +405,13 @@ table.outlook th {
   border-bottom: 1px solid var(--line);
 }
 table.outlook td {
-  padding: 11px 10px;
+  padding: 12px 10px;
   border-bottom: 1px solid var(--line-soft);
   vertical-align: middle;
 }
 table.outlook tr:last-child td { border-bottom: none; }
-table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
-.td-day { font-weight: 650; color: var(--text); white-space: nowrap; }
+table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+.td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
 .two-col {
@@ -392,9 +420,7 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   gap: 16px;
   margin: 16px 0;
 }
-@media (max-width: 780px) {
-  .two-col { grid-template-columns: 1fr; }
-}
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
 
 .kv-list { list-style: none; }
 .kv-list li {
@@ -407,23 +433,23 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
 }
 .kv-list li:last-child { border-bottom: none; }
 .kv-k { color: var(--muted); flex-shrink: 0; }
-.kv-v { color: var(--text); text-align: right; font-weight: 550; }
+.kv-v { color: var(--text); text-align: right; font-weight: 600; }
 
 .access-item {
   padding: 10px 0;
   border-bottom: 1px solid var(--line-soft);
 }
 .access-item:last-child { border-bottom: none; }
-.access-name { font-weight: 650; font-size: 14px; color: var(--text); }
-.access-meta { font-family: var(--mono); font-size: 11.5px; color: var(--teal); margin: 2px 0 4px; }
+.access-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.access-meta { font-family: var(--mono); font-size: 11.5px; color: var(--sky); margin: 2px 0 4px; }
 .access-dir { font-size: 13px; color: var(--muted); }
 
 .app-strip {
-  background: linear-gradient(180deg, #102131 0%, #0C1824 100%);
-  border: 1px solid #233E56;
-  border-radius: 11px;
-  padding: 20px 22px;
-  margin: 20px 0;
+  background: linear-gradient(180deg, rgba(16, 36, 60, 0.96) 0%, rgba(19, 30, 48, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 22px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -431,38 +457,39 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   flex-wrap: wrap;
 }
 .app-strip-copy { max-width: 590px; }
-.app-strip h2 { font-size: 17px; font-weight: 720; margin-bottom: 5px; }
-.app-strip p { font-size: 13.5px; color: var(--muted); }
+.app-strip h2 { font-size: 18px; font-weight: 780; margin-bottom: 5px; }
+.app-strip p { font-size: 13.8px; color: var(--muted); }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 13.5px;
-  font-weight: 680;
-  transition: border-color 0.15s, background 0.15s;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 720;
+  transition: transform 0.14s, filter 0.14s, border-color 0.14s;
 }
-.btn:hover { text-decoration: none; }
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn-primary {
-  background: var(--teal);
-  color: #062229;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
 }
-.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:hover { filter: brightness(1.08); }
 .btn-ghost {
-  background: var(--bg-elev);
+  background: #0F1A2C;
   color: var(--text);
   border: 1px solid var(--line);
 }
-.btn-ghost:hover { border-color: var(--teal); }
+.btn-ghost:hover { border-color: var(--sky); }
 
 .qa-item {
   padding: 13px 0;
   border-top: 1px solid var(--line-soft);
 }
 .qa-item:first-of-type { border-top: none; padding-top: 2px; }
-.qa-item h3 { font-size: 15px; font-weight: 660; margin-bottom: 5px; color: var(--text); }
+.qa-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
 .qa-item p { font-size: 13.8px; color: var(--muted); line-height: 1.55; }
 
 .nearby-grid {
@@ -471,22 +498,18 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   gap: 10px;
   margin-top: 12px;
 }
-@media (max-width: 780px) {
-  .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 480px) {
-  .nearby-grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 780px) { .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .nearby-grid { grid-template-columns: 1fr; } }
 .near-card {
   display: block;
-  background: var(--panel);
-  border: 1px solid var(--line-soft);
-  border-radius: 8px;
-  padding: 12px 14px;
+  background: #0F1A2C;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
   color: var(--text);
-  transition: border-color 0.14s;
+  transition: border-color 0.14s, transform 0.14s;
 }
-.near-card:hover { border-color: var(--teal); text-decoration: none; }
+.near-card:hover { border-color: var(--sky); text-decoration: none; transform: translateY(-1px); }
 .near-top {
   display: flex;
   justify-content: space-between;
@@ -494,15 +517,62 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   gap: 8px;
   margin-bottom: 4px;
 }
-.near-name { font-size: 14px; font-weight: 660; color: var(--text); }
-.near-dist { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; }
-.near-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.near-name { font-size: 14px; font-weight: 720; color: var(--text); }
+.near-dist { font-family: var(--mono); font-size: 11.5px; color: var(--sky); white-space: nowrap; }
+.near-sub { font-size: 12.2px; color: var(--muted); }
+
+/* App-Style Hub Filter Bar & Interactive Cards */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 4px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.filter-chip:hover { color: var(--text); border-color: var(--sky); }
+.filter-chip.active {
+  background: var(--teal-soft);
+  border-color: var(--sky);
+  color: var(--sky);
+}
+.hub-search {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 7px 14px;
+  min-width: 210px;
+  outline: none;
+}
+.hub-search:focus { border-color: var(--sky); }
+.hub-search::placeholder { color: var(--dim); }
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-  gap: 12px;
-  margin: 18px 0 34px;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+  margin: 16px 0 34px;
 }
 .hub-card {
   display: flex;
@@ -510,38 +580,114 @@ table.outlook tr:hover td { background: rgba(255, 255, 255, 0.015); }
   justify-content: space-between;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 18px;
   padding: 16px 18px;
   color: var(--text);
-  transition: border-color 0.15s, transform 0.12s;
+  transition: border-color 0.15s, transform 0.14s, background 0.15s;
 }
-.hub-card:hover { border-color: var(--teal); text-decoration: none; transform: translateY(-1px); }
+.hub-card:hover {
+  border-color: var(--sky);
+  background: #17253B;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.hub-card.is-hidden { display: none; }
 .hub-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
-.hub-card h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
-.hub-region { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.hub-card h3 { font-size: 16.5px; font-weight: 760; line-height: 1.25; letter-spacing: -0.2px; }
+.hub-region { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.ma-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.window-box {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 13px;
+  padding: 11px 13px;
+  margin-bottom: 11px;
+}
+.window-box-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.window-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.window-main {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.window-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.river-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+.river-cfs {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+.river-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.spark-svg { width: 92px; height: 34px; flex-shrink: 0; }
 .hub-metrics {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
   padding-top: 10px;
-  margin-top: 10px;
   border-top: 1px solid var(--line-soft);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.2px;
   color: var(--muted);
 }
-.hub-metrics strong { color: var(--text); font-weight: 650; }
+.hub-metrics strong { color: var(--text); font-weight: 680; }
+.details-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--sky);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
 footer {
   border-top: 1px solid var(--line-soft);
   margin-top: 48px;
-  padding: 26px 0 42px;
+  padding: 26px 0 84px;
   font-size: 12.5px;
   color: var(--dim);
 }
@@ -554,16 +700,17 @@ footer {
 }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
+
 .field-photo {
   position: relative;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--line);
   margin: 18px 0 6px;
-  height: 248px;
-  background: #070F17;
+  height: 256px;
+  background: #070E1A;
 }
-@media (max-width: 600px) { .field-photo { height: 190px; } }
+@media (max-width: 600px) { .field-photo { height: 195px; } }
 .field-photo img {
   width: 100%;
   height: 100%;
@@ -576,15 +723,50 @@ footer {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 22px 14px 10px;
-  background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
+  padding: 24px 14px 10px;
+  background: linear-gradient(180deg, rgba(10, 18, 32, 0) 0%, rgba(10, 18, 32, 0.88) 100%);
   font-family: var(--mono);
   font-size: 11.5px;
-  color: #D6E2EE;
+  color: #E2E8F0;
   display: flex;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.mobile-app-bar { display: none; }
+@media (max-width: 720px) {
+  .mobile-app-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(19, 30, 48, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+  }
+  .mab-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mab-left img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+  .mab-title { font-size: 13.5px; font-weight: 760; color: var(--text); line-height: 1.2; }
+  .mab-sub { font-size: 11.5px; color: var(--muted); }
+  .mab-btn {
+    background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 750;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .mab-btn:hover { text-decoration: none; }
 }
 """
 
@@ -686,12 +868,12 @@ def render_tide_svg(curve, mode="squid"):
     hi_idx = heights.index(hi)
     lo_idx = heights.index(lo)
     markers = []
-    for idx_m, tag_color in ((hi_idx, "#2DD4BF"), (lo_idx, "#8A9EB2")):
+    for idx_m, tag_color in ((hi_idx, "#38BDF8"), (lo_idx, "#94A3B8")):
         mx, my = pts[idx_m]
         mv = heights[idx_m]
         dy = -9 if idx_m == hi_idx else 15
         markers.append(
-            f'<circle cx="{mx}" cy="{my}" r="3.5" fill="{tag_color}" stroke="#081119" stroke-width="1.5"/>'
+            f'<circle cx="{mx}" cy="{my}" r="3.8" fill="{tag_color}" stroke="#0A1220" stroke-width="1.5"/>'
             f'<text x="{mx}" y="{max(13, min(pad_t + ph - 3, my + dy))}" text-anchor="middle" fill="{tag_color}" '
             f'font-family="monospace" font-size="10.5" font-weight="600">{mv:+.1f}ft</text>'
         )
@@ -702,18 +884,50 @@ def render_tide_svg(curve, mode="squid"):
       <svg class="chart-svg" viewBox="0 0 {w} {h}" role="img" aria-label="Hourly NOAA tide height curve">
         <defs>
           <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.02"/>
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
           </linearGradient>
         </defs>
         {''.join(grids)}
         <polygon points="{area}" fill="url(#{grad_id})"/>
-        <polyline points="{poly}" fill="none" stroke="#2DD4BF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="{poly}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         {''.join(markers)}
         {''.join(xlabels)}
       </svg>
     </div>
     """
+
+
+def render_river_sparkline(hist, fcst, stroke="#34D399"):
+    """Compact inline 48h+forecast SVG sparkline matching CoastHook's mobile river cards."""
+    obs = [float(p["cfs"]) for p in (hist or []) if p.get("cfs") is not None]
+    fc = [float(p["cfs"]) for p in (fcst or []) if p.get("cfs") is not None]
+    all_v = obs + fc
+    if len(all_v) < 3:
+        return ""
+    w, h = 92, 34
+    pad = 4
+    lo, hi = min(all_v), max(all_v)
+    span = max(hi - lo, 50.0)
+    def xy(i, v):
+        x = pad + (i / (len(all_v) - 1)) * (w - pad * 2)
+        y = pad + (1.0 - (v - lo) / span) * (h - pad * 2)
+        return round(x, 1), round(y, 1)
+    pts = [xy(i, v) for i, v in enumerate(all_v)]
+    oc = len(obs)
+    obs_pts = " ".join(f"{x},{y}" for x, y in pts[:oc]) if oc >= 2 else ""
+    fc_pts = " ".join(f"{x},{y}" for x, y in pts[max(0, oc - 1):]) if len(fc) >= 1 else ""
+    dot = ""
+    if 0 < oc <= len(pts):
+        nx, ny = pts[oc - 1]
+        dot = f'<circle cx="{nx}" cy="{ny}" r="2.6" fill="{stroke}"/>'
+    return (
+        f'<svg class="spark-svg" viewBox="0 0 {w} {h}" aria-hidden="true">'
+        + (f'<polyline points="{obs_pts}" fill="none" stroke="{stroke}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' if obs_pts else "")
+        + (f'<polyline points="{fc_pts}" fill="none" stroke="{stroke}" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/>' if fc_pts else "")
+        + dot
+        + "</svg>"
+    )
 
 
 def render_river_svg(hist, fcst, min_cfs, max_cfs, blown_cfs):
@@ -809,15 +1023,15 @@ def render_river_svg(hist, fcst, min_cfs, max_cfs, blown_cfs):
         {''.join(grids)}
         {band_svg}
         {blow_svg}
-        {f'<polyline points="{obs_poly}" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' if obs_poly else ''}
-        {f'<polyline points="{fcst_poly}" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>' if fcst_poly else ''}
+        {f'<polyline points="{obs_poly}" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' if obs_poly else ''}
+        {f'<polyline points="{fcst_poly}" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>' if fcst_poly else ''}
         {now_marker}
         {''.join(xlabels)}
       </svg>
     </div>
     <div class="chart-legend">
-      <span><i class="legend-dot" style="background:#2DD4BF;"></i>48h USGS Observed (CFS)</span>
-      {('<span><i class="legend-dot" style="background:#FBBF24;"></i>NOAA NWPS Forecast</span>') if fcst_poly else ''}
+      <span><i class="legend-dot" style="background:#34D399;"></i>48h USGS Observed (CFS)</span>
+      {('<span><i class="legend-dot" style="background:#38BDF8;"></i>NOAA NWPS Forecast</span>') if fcst_poly else ''}
       {('<span><i class="legend-dot" style="background:#34D399;"></i>Prime Fishable Band (' + esc(f"{int(min_cfs):,}–{int(max_cfs):,} CFS") + ')</span>') if (min_cfs and max_cfs) else ''}
     </div>
     """
@@ -835,7 +1049,8 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id={IOS_APP_ID}, app-argument={esc(canonical)}" />
-  <link rel="icon" href="{FAVICON_DATA_URI}" />
+  <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{esc(canonical)}" />
@@ -852,14 +1067,14 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
 <body>
   <header>
     <div class="wrap topbar">
-      <a class="brand" href="/"><span class="brand-mark">{BRAND_SVG}</span>CoastHook</a>
+      <a class="brand" href="/"><img class="brand-icon" src="/assets/coasthook-icon.png" alt="CoastHook app icon" width="32" height="32" />CoastHook</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/ramps/" class="{'active' if active_nav=='ramps' else ''}">Boat Ramps</a>
         <a href="/rivers/" class="{'active' if active_nav=='rivers' else ''}">WA Rivers</a>
         <a href="/piers/" class="{'active' if active_nav=='piers' else ''}">Squid Piers</a>
         <a href="/or/" class="{'active' if active_nav=='or' else ''}">OR</a>
         <a href="/ca/" class="{'active' if active_nav=='ca' else ''}">CA</a>
-        <a class="nav-store" data-store-cta="ios" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_ios)}" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store nav-ios" data-store-cta="ios" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_ios)}" target="_blank" rel="noopener">iOS App</a>
         <a class="nav-store" data-store-cta="android" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_and)}" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
@@ -881,6 +1096,16 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
       </div>
     </div>
   </footer>
+  <div class="mobile-app-bar" aria-label="Get CoastHook app">
+    <div class="mab-left">
+      <img src="/assets/coasthook-icon.png" alt="CoastHook" width="36" height="36" />
+      <div>
+        <div class="mab-title">CoastHook App</div>
+        <div class="mab-sub">Free 7-Day Ramps, Rivers &amp; Piers</div>
+      </div>
+    </div>
+    <a class="mab-btn" href="/download/?ct={esc(nav_campaign)}_sticky">Get Free</a>
+  </div>
   <script defer src="/assets/analytics.js"></script>
 </body>
 </html>
@@ -905,27 +1130,6 @@ def app_callout_block(heading, copy, campaign="web_cta", medium="pseo_cta"):
 
 
 def live_hydration_script(fishery, spot_id):
-    if fishery in ("rivers", "steelhead"):
-        return f"""
-    <script>
-    (function() {{
-      var api = "{API_BASE}/planner/7day?fishery={fishery}";
-      fetch(api, {{ mode: "cors" }}).then(function(r) {{
-        return r.ok ? r.json() : null;
-      }}).then(function(data) {{
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) {{ return x.id === "{spot_id}"; }});
-        if (!s) return;
-        var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
-        if (s.currentObservedCfs) set("live-window", Math.round(s.currentObservedCfs).toLocaleString() + " CFS");
-        set("live-wind", s.trendLabel || s.windowSubLabel);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
-        set("live-updated", "Live USGS/NWPS sync · " + dLbl);
-      }}).catch(function() {{}});
-    }})();
-    </script>
-    """
     return f"""
     <script>
     (function() {{
@@ -939,7 +1143,7 @@ def live_hydration_script(fishery, spot_id):
         var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "");
+        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : (s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : ""));
         set("live-status", s.ratingBadge || s.windowSubLabel);
         var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
@@ -1480,9 +1684,9 @@ def build_west_coast_directories(lastmod_iso):
 
 def build_all():
     now_utc = datetime.now(timezone.utc)
-    now_pt = now_utc.astimezone(ZoneInfo("America/Los_Angeles"))
-    lastmod_iso = now_pt.strftime("%Y-%m-%d")
-    pt_stamp = now_pt.strftime("%b %d, %I:%M %p %Z").replace(" 0", " ")
+    now_pt = now_utc - timedelta(hours=8)
+    lastmod_iso = now_utc.strftime("%Y-%m-%d")
+    pt_stamp = now_pt.strftime("%b %d, %I:%M %p PT").replace(" 0", " ")
 
     # sitemap entries: list of (url, lastmod, changefreq)
     sitemap_items = [
@@ -1519,55 +1723,218 @@ def build_all():
     counts = {}
     top_pulse = {}
     all_spots = {}
+    fetched_data = {}
 
-    for fishery, folder, hub_title, hub_page_title, hub_desc in configs:
+    # Pre-fetch all 3 fisheries so spot detail pages can cross-link nearby pillars
+    for fishery, folder, *_ in configs:
         data = fetch_fishery(fishery)
+        fetched_data[fishery] = data
         days = data.get("days") or []
-        day0 = days[0]
-        day_label = clean_text(day0.get("fullLabel") or "Today")
-        spots = day0["spots"]
+        spots = days[0]["spots"] if days else []
         counts[folder] = len(spots)
         all_spots[folder] = spots
         if spots:
             top_pulse[folder] = spots[0]
 
+    def hub_group_for(fishery, s):
+        if fishery == "salmon":
+            code = str(s.get("wdfwAreaOrRiverCode") or "").strip()
+            if code in {"4", "5", "6", "7"}:
+                return ("strait", "Strait & San Juans (MA 4-7)")
+            if code in {"8-1", "8-2", "9"}:
+                return ("north", "North Sound (MA 8-9)")
+            if code == "10":
+                return ("central", "Seattle / MA 10")
+            return ("south", "South Sound & Hood Canal (MA 11-13)")
+        if fishery == "rivers":
+            sub = str(s.get("subRegion") or "").lower()
+            if any(k in sub for k in ["olympic", "forks", "aberdeen", "satsop", "hoh", "humptulips", "wynoochee"]):
+                return ("olympic", "Olympic & Coastal")
+            if any(k in sub for k in ["castle rock", "cowlitz", "lewis", "kalama", "southwest"]):
+                return ("southwest", "SW Washington")
+            return ("puget", "Puget Sound Basins")
+        # piers (squid)
+        code = str(s.get("wdfwAreaOrRiverCode") or "").strip()
+        if code in {"8-1", "8-2", "9"}:
+            return ("north", "North Sound (MA 8-9)")
+        if code == "10":
+            return ("central", "Seattle / MA 10")
+        return ("south", "South Sound (MA 11-13)")
+
+    def river_spark_stroke(badge):
+        cls = pill_class(badge)
+        if "pill-red" in cls:
+            return "#F87171"
+        if "pill-amber" in cls:
+            return "#FBBF24"
+        return "#34D399"
+
+    for fishery, folder, hub_title, hub_page_title, hub_desc in configs:
+        data = fetched_data[fishery]
+        days = data.get("days") or []
+        day0 = days[0]
+        day_label = clean_text(day0.get("fullLabel") or "Today")
+        spots = day0["spots"]
+
         hub_url = f"{BASE_URL}/{folder}/"
         sitemap_items.append((hub_url, lastmod_iso, "daily"))
 
-        # Build Hub Index Page
+        # Build App-Matched Hub Index Cards with region groups & instant search metadata
         cards_html = []
+        group_order = []
+        group_counts = {}
         for s in spots:
             sid = s["id"]
             name = clean_text(s["name"])
-            region = f"{s.get('regionLabel', '')} · {s.get('subRegion', '')}".strip(" ·")
+            region = clean_text(s.get("regionLabel") or "")
+            sub = clean_text(s.get("subRegion") or "")
+            region_line = f"{region} · {sub}".strip(" ·")
             badge = clean_text(s.get("ratingBadge") or s.get("windowSubLabel") or "")
             pcls = pill_class(badge)
+            grp_key, grp_label = hub_group_for(fishery, s)
+            if grp_key not in group_counts:
+                group_order.append((grp_key, grp_label))
+                group_counts[grp_key] = 0
+            group_counts[grp_key] += 1
+            search_blob = f"{name} {region} {sub} {badge}".lower()
+
             if fishery == "rivers":
                 cfs = f"{int(round(s.get('currentObservedCfs') or 0)):,} CFS" if s.get("currentObservedCfs") else "USGS Live"
-                left_m = f"<strong>{esc(cfs)}</strong>"
-                right_m = esc(f"Prime {s.get('fishableBandLabel', '')}")
-            elif fishery == "salmon":
-                left_m = f"<strong>{esc(clean_text(s.get('bestWindow', '')))}</strong>"
-                right_m = esc(f"{clean_text(s.get('windKtDisplay') or s.get('windDisplay', ''))} · {clean_text(s.get('shelterBadge', ''))}".strip(" ·"))
-            else:
-                left_m = f"<strong>{esc(clean_text(s.get('bestWindow', '')))}</strong>"
-                right_m = esc(f"{clean_text(s.get('windDisplay', ''))} · {clean_text(s.get('shelterBadge', ''))}".strip(" ·"))
-
-            cards_html.append(f"""
-            <a class="hub-card" href="/{folder}/{esc(sid)}/">
+                chg = s.get("change24hPct")
+                chg_str = f"{chg:+.0f}% 24h" if isinstance(chg, (int, float)) else clean_text(s.get("trendLabel") or "Steady")
+                stage = f"Stage {s.get('gageHeightFt')} ft" if s.get("gageHeightFt") else ""
+                rmeta = " · ".join(x for x in [chg_str, stage] if x)
+                spark = render_river_sparkline(s.get("history48h"), s.get("forecast7d"), stroke=river_spark_stroke(badge))
+                prime_band = clean_text(s.get("fishableBandLabel") or "USGS Gage")
+                cards_html.append(f"""
+            <a class="hub-card" href="/{folder}/{esc(sid)}/" data-group="{esc(grp_key)}" data-search="{esc(search_blob)}">
               <div>
                 <div class="hub-card-top">
-                  <h3>{esc(name)}</h3>
+                  <div>
+                    <h3>{esc(name)}</h3>
+                    <div class="hub-region">{esc(sub)} &middot; {esc(clean_text(s.get('targetSpecies') or 'Steelhead & Salmon'))}</div>
+                  </div>
                   <span class="{pcls}">{esc(badge)}</span>
                 </div>
-                <div class="hub-region">{esc(region)}</div>
+                <div class="river-row">
+                  <div>
+                    <div class="river-cfs mono">{esc(cfs)}</div>
+                    <div class="river-meta">{esc(rmeta)}</div>
+                  </div>
+                  {spark}
+                </div>
               </div>
               <div class="hub-metrics">
-                <span>{left_m}</span>
-                <span>{right_m}</span>
+                <span>Prime <strong>{esc(prime_band)}</strong></span>
+                <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
             """)
+            elif fishery == "salmon":
+                ma_code = clean_text(s.get("regionLabel") or "")
+                ma_chip = f'<span class="ma-chip">{esc(ma_code.replace("Marine Area ", "MA "))}</span>' if ma_code else ""
+                win = clean_text(s.get("bestWindow") or "Check Window")
+                wind = clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "")
+                shelter = clean_text(s.get("shelterBadge") or "")
+                wsub = " · ".join(x for x in [wind, shelter] if x)
+                access = clean_text(s.get("accessTitle") or sub)
+                cards_html.append(f"""
+            <a class="hub-card" href="/{folder}/{esc(sid)}/" data-group="{esc(grp_key)}" data-search="{esc(search_blob)}">
+              <div>
+                <div class="hub-card-top">
+                  <div>
+                    <h3>{esc(name)}{ma_chip}</h3>
+                    <div class="hub-region">{esc(sub)}</div>
+                  </div>
+                </div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="{pcls}">{esc(badge)}</span>
+                  </div>
+                  <div class="window-main mono">{esc(win)}</div>
+                  <div class="window-sub">{esc(wsub)}</div>
+                </div>
+              </div>
+              <div class="hub-metrics">
+                <span>{esc(access)}</span>
+                <span class="details-pill">Details &rsaquo;</span>
+              </div>
+            </a>
+            """)
+            else:  # squid piers
+                ma_code = clean_text(s.get("regionLabel") or "")
+                ma_chip = f'<span class="ma-chip">{esc(ma_code.replace("Marine Area ", "MA "))}</span>' if ma_code else ""
+                win = clean_text(s.get("bestWindow") or "Evening High")
+                wind = clean_text(s.get("windDisplay") or "")
+                shelter = clean_text(s.get("shelterBadge") or "")
+                peak = clean_text(s.get("peakHighDisplay") or "")
+                wsub = " · ".join(x for x in [wind, shelter, f"High {peak}" if peak else ""] if x)
+                access = clean_text(s.get("accessTitle") or sub)
+                cards_html.append(f"""
+            <a class="hub-card" href="/{folder}/{esc(sid)}/" data-group="{esc(grp_key)}" data-search="{esc(search_blob)}">
+              <div>
+                <div class="hub-card-top">
+                  <div>
+                    <h3>{esc(name)}{ma_chip}</h3>
+                    <div class="hub-region">{esc(sub)}</div>
+                  </div>
+                </div>
+                <div class="window-box">
+                  <div class="window-box-top">
+                    <span class="window-kicker">BEST &middot; NIGHT</span>
+                    <span class="{pcls}">{esc(badge)}</span>
+                  </div>
+                  <div class="window-main mono">{esc(win)}</div>
+                  <div class="window-sub">{esc(wsub)}</div>
+                </div>
+              </div>
+              <div class="hub-metrics">
+                <span>{esc(access)}</span>
+                <span class="details-pill">Details &rsaquo;</span>
+              </div>
+            </a>
+            """)
+
+        filter_chips_html = [
+            f'<button class="filter-chip active" type="button" data-filter="all">All ({len(spots)})</button>'
+        ]
+        for gk, gl in group_order:
+            filter_chips_html.append(
+                f'<button class="filter-chip" type="button" data-filter="{esc(gk)}">{esc(gl)} ({group_counts[gk]})</button>'
+            )
+        filter_bar_html = f"""
+        <div class="filter-bar" aria-label="Filter locations">
+          <div class="chip-row">{''.join(filter_chips_html)}</div>
+          <input class="hub-search" id="hub-search" type="search" placeholder="Filter {esc(folder)} by name or area..." aria-label="Filter locations" />
+        </div>
+        """
+        filter_script = """
+        <script>
+          (function () {
+            var chips = document.querySelectorAll(".filter-chip[data-filter]");
+            var search = document.getElementById("hub-search");
+            var cards = document.querySelectorAll(".hub-card[data-group]");
+            var activeGroup = "all";
+            function apply() {
+              var q = (search && search.value ? search.value.trim().toLowerCase() : "");
+              cards.forEach(function (c) {
+                var grpOk = activeGroup === "all" || c.getAttribute("data-group") === activeGroup;
+                var txtOk = !q || (c.getAttribute("data-search") || "").indexOf(q) !== -1;
+                c.classList.toggle("is-hidden", !(grpOk && txtOk));
+              });
+            }
+            chips.forEach(function (ch) {
+              ch.addEventListener("click", function () {
+                activeGroup = ch.getAttribute("data-filter") || "all";
+                chips.forEach(function (x) { x.classList.toggle("active", x === ch); });
+                apply();
+              });
+            });
+            if (search) search.addEventListener("input", apply);
+          })();
+        </script>
+        """
 
         ramp_hub_photo = ""
         if folder == "ramps":
@@ -1595,6 +1962,7 @@ def build_all():
           <div class="stamp">Updated {esc(pt_stamp)}<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
         {ramp_hub_photo}
+        {filter_bar_html}
         <section class="hub-grid">
           {''.join(cards_html)}
         </section>
@@ -1605,11 +1973,26 @@ def build_all():
             campaign=f"web_hub_{folder}",
             medium="hub_cta",
         )}
+        {filter_script}
         """
         hub_ld = {
             "@context": "https://schema.org",
             "@graph": [
                 make_breadcrumb_ld([("CoastHook", f"{BASE_URL}/"), (hub_title, hub_url)]),
+                {
+                    "@type": "ItemList",
+                    "name": hub_title,
+                    "numberOfItems": len(spots),
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": idx + 1,
+                            "name": clean_text(sp["name"]),
+                            "url": f"{BASE_URL}/{folder}/{sp['id']}/",
+                        }
+                        for idx, sp in enumerate(spots)
+                    ],
+                },
             ],
         }
         write_page(
@@ -1627,7 +2010,7 @@ def build_all():
             spot_url = f"{BASE_URL}/{folder}/{sid}/"
             sitemap_items.append((spot_url, lastmod_iso, "daily"))
 
-            # True geographic distance sorting for Nearby spots
+            # True geographic distance sorting for Nearby spots (same pillar)
             peers = []
             for o in spots:
                 if o["id"] == sid:
@@ -1650,6 +2033,51 @@ def build_all():
                     f'<div class="near-sub">{esc(osub)}</div></a>'
                 )
             nearby_html = "".join(nearby_cards)
+
+            # Cross-pillar nearby links (strengthens internal SEO graph across ramps / rivers / piers)
+            cross_pool = []
+            pillar_meta = [
+                ("ramps", "Boat Ramp"),
+                ("rivers", "Steelhead River"),
+                ("piers", "Squid Pier"),
+            ]
+            for other_folder, other_tag in pillar_meta:
+                if other_folder == folder:
+                    continue
+                for o in all_spots.get(other_folder) or []:
+                    d = haversine_miles(lat, lon, o.get("latitude"), o.get("longitude"))
+                    cross_pool.append((d, other_folder, other_tag, o))
+            cross_pool.sort(key=lambda x: x[0])
+            cross_cards = []
+            for d, ofolder, otag, o in cross_pool[:3]:
+                dist_lbl = f"{d:.1f} mi" if d < 500 else ""
+                if ofolder == "rivers":
+                    ocfs = f"{int(round(o.get('currentObservedCfs') or 0)):,} CFS" if o.get("currentObservedCfs") else "USGS Live"
+                    osub = f"{otag} · {ocfs}"
+                else:
+                    osub = f"{otag} · {clean_text(o.get('ratingBadge') or o.get('bestWindow') or '')}".strip(" ·")
+                cross_cards.append(
+                    f'<a class="near-card" href="/{ofolder}/{esc(o["id"])}/">'
+                    f'<div class="near-top"><span class="near-name">{esc(o.get("shortName") or o["name"])}</span>'
+                    f'<span class="near-dist">{esc(dist_lbl)}</span></div>'
+                    f'<div class="near-sub">{esc(osub)}</div></a>'
+                )
+            cross_nearby_section = ""
+            if cross_cards:
+                cross_title = (
+                    "Nearby Piers & Steelhead Rivers"
+                    if folder == "ramps"
+                    else ("Nearby Boat Ramps & Squid Piers" if folder == "rivers" else "Nearby Boat Ramps & Rivers")
+                )
+                cross_nearby_section = f"""
+            <section class="panel">
+              <div class="panel-head">
+                <h2>{esc(cross_title)}</h2>
+                <span class="panel-note">Plan backup water nearby</span>
+              </div>
+              <div class="nearby-grid">{''.join(cross_cards)}</div>
+            </section>
+            """
 
             maps_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}" if (lat and lon) else ""
             coord_str = f"{abs(lat):.4f}°N, {abs(lon):.4f}°W" if (lat and lon) else "Washington"
@@ -1960,6 +2388,26 @@ def build_all():
             </figure>
             """
 
+            # App-matched "Why <Badge>" condition summary banner
+            if fishery == "salmon":
+                why_detail = clean_text(
+                    s.get("windVsCurrentSummary")
+                    or f"{clean_text(s.get('windKtDisplay') or s.get('windDisplay'))} ({clean_text(s.get('shelterBadge'))}), {clean_text(s.get('windowDetailLabel'))}"
+                )
+            elif fishery == "rivers":
+                why_detail = clean_text(
+                    f"USGS {cfs_val} ({clean_text(s.get('trendLabel'))}{chg_str}) against the {clean_text(s.get('fishableBandLabel'))} prime flow band. {clean_text(s.get('windowDetailLabel'))}"
+                )
+            else:
+                why_detail = clean_text(
+                    f"{clean_text(s.get('windDisplay'))} ({clean_text(s.get('shelterBadge'))}), evening high {clean_text(s.get('peakHighDisplay'))} at {clean_text(s.get('peakTimeDisplay'))}."
+                )
+            why_banner_html = (
+                f'<div class="why-banner"><strong>Why {esc(badge_txt)}:</strong> {esc(why_detail)}</div>'
+                if why_detail
+                else ""
+            )
+
             spot_body = f"""
             <div class="crumb"><a href="/">CoastHook</a> / <a href="/{folder}/">{esc(hub_title)}</a> / {esc(name)}</div>
             <section class="spot-head">
@@ -1973,6 +2421,7 @@ def build_all():
               </div>
               <div class="stamp" id="live-updated">Snapshot {esc(pt_stamp)}<br/>{esc(day_label)}</div>
             </section>
+            {why_banner_html}
             {spot_photo_html}
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
@@ -2019,6 +2468,7 @@ def build_all():
               </div>
               <div class="nearby-grid">{nearby_html}</div>
             </section>
+            {cross_nearby_section}
             {live_hydration_script(fishery, sid)}
             """
 
@@ -2032,58 +2482,144 @@ def build_all():
     for wc_url in wc_pages:
         sitemap_items.append((wc_url, WC_EXPANSION_LASTMOD, "weekly"))
 
-    # Update live pulse block inside docs/index.html if markers exist
+    # Update live 3-pillar app-styled planner widget inside docs/index.html if markers exist
     home_path = os.path.join(DOCS_DIR, "index.html")
     if os.path.exists(home_path) and len(top_pulse) == 3:
         home_txt = open(home_path, encoding="utf-8").read()
         if "<!-- LIVE_PULSE_START -->" in home_txt and "<!-- LIVE_PULSE_END -->" in home_txt:
             ramps_list = all_spots.get("ramps") or [top_pulse["ramps"]]
-            # Pick top Inner Puget Sound launch (MA 8-13) AND top Strait/San Juan launch (MA 4-7)
-            sound_areas = {"8-1", "8-2", "9", "10", "11", "12", "13"}
+            rivers_list = all_spots.get("rivers") or [top_pulse["rivers"]]
+            piers_list = all_spots.get("piers") or [top_pulse["piers"]]
+
+            # Pick 3 top diverse ramps: Seattle/MA 10, North/South Sound, and Strait/San Juans
+            sound_areas = {"10"}
+            north_south = {"8-1", "8-2", "9", "11", "12", "13"}
             strait_areas = {"4", "5", "6", "7"}
-            p_ramp_sound = next((r for r in ramps_list if str(r.get("wdfwAreaOrRiverCode")) in sound_areas), ramps_list[0])
-            p_ramp_strait = next((r for r in ramps_list if str(r.get("wdfwAreaOrRiverCode")) in strait_areas and r["id"] != p_ramp_sound["id"]), ramps_list[min(1, len(ramps_list)-1)])
-            p_riv = top_pulse["rivers"]
-            p_pier = top_pulse["piers"]
-            riv_cfs = f"{int(round(p_riv.get('currentObservedCfs') or 0)):,} CFS" if p_riv.get("currentObservedCfs") else "Live"
+            picked_ramps = []
+            for bucket in (sound_areas, north_south, strait_areas):
+                cand = next((r for r in ramps_list if str(r.get("wdfwAreaOrRiverCode")) in bucket and r not in picked_ramps), None)
+                if cand:
+                    picked_ramps.append(cand)
+            for r in ramps_list:
+                if len(picked_ramps) >= 3:
+                    break
+                if r not in picked_ramps:
+                    picked_ramps.append(r)
+
+            def render_home_ramp_card(r):
+                ma_short = clean_text(r.get("regionLabel") or "").replace("Marine Area ", "MA ")
+                badge = clean_text(r.get("ratingBadge") or "Live")
+                wline = " · ".join(
+                    x for x in [
+                        clean_text(r.get("windKtDisplay") or r.get("windDisplay")),
+                        clean_text(r.get("shelterBadge")),
+                    ] if x
+                )
+                return f"""          <a class="app-spot-card" href="/ramps/{esc(r['id'])}/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">{esc(clean_text(r['name']))}</span>
+                <span class="ma-chip">{esc(ma_short)}</span>
+              </div>
+            </div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST LAUNCH &middot; SLACK</span>
+                <span class="{pill_class(badge)}">{esc(badge)}</span>
+              </div>
+              <div class="app-window-time mono">{esc(clean_text(r.get('bestWindow')))}</div>
+              <div class="app-window-sub">{esc(wline)}</div>
+            </div>
+            <div class="app-card-foot">
+              <span>{esc(clean_text(r.get('accessTitle') or r.get('subRegion')))}</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>"""
+
+            def render_home_river_card(rv):
+                badge = clean_text(rv.get("windowSubLabel") or rv.get("ratingBadge") or "USGS Live")
+                cfs_s = f"{int(round(rv.get('currentObservedCfs') or 0)):,} CFS" if rv.get("currentObservedCfs") else "USGS Live"
+                chg = rv.get("change24hPct")
+                chg_s = f"{chg:+.0f}% 24h" if isinstance(chg, (int, float)) else clean_text(rv.get("trendLabel") or "Steady")
+                spark = render_river_sparkline(rv.get("history48h"), rv.get("forecast7d"), stroke=river_spark_stroke(badge))
+                return f"""          <a class="app-spot-card" href="/rivers/{esc(rv['id'])}/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">{esc(clean_text(rv['name']))}</span>
+                <span class="ma-chip">{esc(clean_text(rv.get('subRegion')))}</span>
+              </div>
+              <span class="{pill_class(badge)}">{esc(badge)}</span>
+            </div>
+            <div class="river-row">
+              <div>
+                <div class="river-cfs mono">{esc(cfs_s)}</div>
+                <div class="river-meta">{esc(chg_s)} &middot; Prime {esc(clean_text(rv.get('fishableBandLabel')))}</div>
+              </div>
+              {spark}
+            </div>
+            <div class="app-card-foot">
+              <span>{esc(clean_text(rv.get('targetSpecies') or 'Steelhead & Salmon'))}</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>"""
+
+            def render_home_pier_card(p):
+                ma_short = clean_text(p.get("regionLabel") or "").replace("Marine Area ", "MA ")
+                badge = clean_text(p.get("ratingBadge") or "Live")
+                wline = " · ".join(
+                    x for x in [
+                        clean_text(p.get("windDisplay")),
+                        clean_text(p.get("shelterBadge")),
+                    ] if x
+                )
+                return f"""          <a class="app-spot-card" href="/piers/{esc(p['id'])}/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">{esc(clean_text(p['name']))}</span>
+                <span class="ma-chip">{esc(ma_short)}</span>
+              </div>
+            </div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST &middot; NIGHT</span>
+                <span class="{pill_class(badge)}">{esc(badge)}</span>
+              </div>
+              <div class="app-window-time mono">{esc(clean_text(p.get('bestWindow')))}</div>
+              <div class="app-window-sub">{esc(wline)}</div>
+            </div>
+            <div class="app-card-foot">
+              <span>{esc(clean_text(p.get('accessTitle') or p.get('subRegion')))}</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>"""
+
+            ramps_cards = "\n".join(render_home_ramp_card(r) for r in picked_ramps[:3])
+            rivers_cards = "\n".join(render_home_river_card(rv) for rv in rivers_list[:3])
+            piers_cards = "\n".join(render_home_pier_card(p) for p in piers_list[:3])
+
             pulse_block = f"""<!-- LIVE_PULSE_START -->
-          <div class="pulse-head">
-            <span class="pulse-dot"></span>
-            <span class="mono">LIVE LAUNCH &amp; WATER SNAPSHOT &middot; {esc(pt_stamp.upper())}</span>
-          </div>
-          <a class="pulse-row" href="/ramps/{esc(p_ramp_sound['id'])}/">
-            <div>
-              <div class="pulse-cat">Puget Sound Boat Launch &middot; {esc(clean_text(p_ramp_sound.get('regionLabel')))}</div>
-              <div class="pulse-title">{esc(clean_text(p_ramp_sound['name']))}</div>
-              <div class="pulse-sub mono">{esc(clean_text(p_ramp_sound.get('bestWindow')))} &middot; {esc(clean_text(p_ramp_sound.get('windKtDisplay') or p_ramp_sound.get('windDisplay')))} &middot; {esc(clean_text(p_ramp_sound.get('shelterBadge')))}</div>
-            </div>
-            <span class="{pill_class(p_ramp_sound.get('ratingBadge'))}">{esc(clean_text(p_ramp_sound.get('ratingBadge')))}</span>
-          </a>
-          <a class="pulse-row" href="/ramps/{esc(p_ramp_strait['id'])}/">
-            <div>
-              <div class="pulse-cat">Strait &amp; San Juans Launch &middot; {esc(clean_text(p_ramp_strait.get('regionLabel')))}</div>
-              <div class="pulse-title">{esc(clean_text(p_ramp_strait['name']))}</div>
-              <div class="pulse-sub mono">{esc(clean_text(p_ramp_strait.get('bestWindow')))} &middot; {esc(clean_text(p_ramp_strait.get('windKtDisplay') or p_ramp_strait.get('windDisplay')))} &middot; {esc(clean_text(p_ramp_strait.get('shelterBadge')))}</div>
-            </div>
-            <span class="{pill_class(p_ramp_strait.get('ratingBadge'))}">{esc(clean_text(p_ramp_strait.get('ratingBadge')))}</span>
-          </a>
-          <a class="pulse-row" href="/rivers/{esc(p_riv['id'])}/">
-            <div>
-              <div class="pulse-cat">Steelhead &amp; Salmon River &middot; {esc(clean_text(p_riv.get('subRegion')))}</div>
-              <div class="pulse-title">{esc(clean_text(p_riv['name']))}</div>
-              <div class="pulse-sub mono">{esc(riv_cfs)} &middot; Prime {esc(clean_text(p_riv.get('fishableBandLabel')))}</div>
-            </div>
-            <span class="{pill_class(p_riv.get('windowSubLabel'))}">{esc(clean_text(p_riv.get('windowSubLabel') or p_riv.get('ratingBadge')))}</span>
-          </a>
-          <a class="pulse-row" href="/piers/{esc(p_pier['id'])}/">
-            <div>
-              <div class="pulse-cat">Tonight Shore &amp; Squid Pier &middot; {esc(clean_text(p_pier.get('regionLabel')))}</div>
-              <div class="pulse-title">{esc(clean_text(p_pier['name']))}</div>
-              <div class="pulse-sub mono">{esc(clean_text(p_pier.get('bestWindow')))} &middot; {esc(clean_text(p_pier.get('windDisplay')))}</div>
-            </div>
-            <span class="{pill_class(p_pier.get('ratingBadge'))}">{esc(clean_text(p_pier.get('ratingBadge')))}</span>
-          </a>
-          <!-- LIVE_PULSE_END -->"""
+        <div class="planner-topbar">
+          <div class="planner-title"><span class="live-dot"></span>Live 7-Day Planner</div>
+          <span class="planner-stamp">{esc(pt_stamp.upper())}</span>
+        </div>
+        <div class="seg-bar" role="tablist" aria-label="Fishery pillar">
+          <button class="seg-btn active" type="button" data-tab="ramps" aria-selected="true">Boat Ramps</button>
+          <button class="seg-btn" type="button" data-tab="rivers" aria-selected="false">WA Rivers</button>
+          <button class="seg-btn" type="button" data-tab="piers" aria-selected="false">Squid Piers</button>
+        </div>
+        <div class="app-card-stack" data-panel="ramps">
+{ramps_cards}
+          <a class="planner-more" href="/ramps/">Compare all {counts['ramps']} Washington Boat Ramps &rarr;</a>
+        </div>
+        <div class="app-card-stack" data-panel="rivers" hidden>
+{rivers_cards}
+          <a class="planner-more" href="/rivers/">Compare all {counts['rivers']} WA Steelhead Rivers &rarr;</a>
+        </div>
+        <div class="app-card-stack" data-panel="piers" hidden>
+{piers_cards}
+          <a class="planner-more" href="/piers/">Compare all {counts['piers']} Puget Sound Squid Piers &rarr;</a>
+        </div>
+        <!-- LIVE_PULSE_END -->"""
             home_txt = re.sub(
                 r"<!-- LIVE_PULSE_START -->.*?<!-- LIVE_PULSE_END -->",
                 pulse_block,

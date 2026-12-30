@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/" />
   <meta name="google-site-verification" content="4miwdxiDec0elknCaWqMh3SwsTcywo8q30qvG4OJ128" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1924'/%3E%3Cpath d='M20 6v12a5 5 0 0 1-10 0v-2' fill='none' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolyline points='7 18 10 14 13 18' fill='none' stroke='%232DD4BF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='6' r='2' fill='%232DD4BF'/%3E%3C/svg%3E" />
-  <title>CoastHook: Puget Sound Boat Ramps, Tides, Chop, Troll HUD &amp; Fishing Forecasts</title>
-  <meta name="description" content="Check launch chop, ramp tide depth, and slack-water salmon windows across 32 Puget Sound &amp; Strait boat launches, plus GPS Troll HUD, WDFW creel trends, USGS rivers, and squid piers." />
+  <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
+  <title>CoastHook: Ramp, River &amp; Pier | Puget Sound Tides, Currents &amp; Chop</title>
+  <meta name="description" content="Check Puget Sound boat ramp wind-vs-current chop across 32 launches, 15-minute USGS steelhead river CFS hydrographs, 16 bluff-sheltered squid piers, NOAA tides &amp; currents, and GPS Troll HUD." />
   <link rel="canonical" href="https://coasthook.com/" />
 
-  <meta property="og:title" content="CoastHook: Puget Sound Boat Ramps, Tides, Chop &amp; Troll HUD" />
-  <meta property="og:description" content="32 Puget Sound &amp; Strait boat ramp launch forecasts, wind-vs-current chop, 30-second GPS Troll Speed Drift Check, WDFW creel stats, river flows, and piers." />
+  <meta property="og:title" content="CoastHook: Ramp, River &amp; Pier | Puget Sound Tides &amp; Currents" />
+  <meta property="og:description" content="32 WA boat ramps, 10 USGS steelhead rivers, 16 Puget Sound squid piers, NOAA tides &amp; currents, and GPS Troll HUD. Free without an account." />
   <meta property="og:url" content="https://coasthook.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
@@ -26,7 +27,7 @@
         "@id": "https://coasthook.com/#organization",
         "name": "CoastHook",
         "url": "https://coasthook.com/",
-        "logo": "https://coasthook.com/assets/don-armeni-5am-launch.jpg",
+        "logo": "https://coasthook.com/assets/coasthook-icon.png",
         "parentOrganization": {
           "@type": "Organization",
           "name": "RXL Logic",
@@ -93,53 +94,60 @@
 
   <style>
     :root {
-      --bg: #081119;
-      --bg-elev: #0D1924;
-      --panel: #101F2D;
-      --panel-alt: #0B1620;
-      --line: #1D3144;
-      --line-soft: #152535;
-      --text: #EAF0F6;
-      --muted: #8A9EB2;
-      --dim: #5E7388;
-      --teal: #2DD4BF;
-      --teal-soft: rgba(45, 212, 191, 0.11);
+      --bg: #0A1220;
+      --bg-deep: #070E1A;
+      --card: #131E30;
+      --card-hover: #18263C;
+      --recessed: #0F233A;
+      --recessed-line: rgba(56, 189, 248, 0.36);
+      --line: #22334D;
+      --line-soft: #18263B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --sky: #38BDF8;
+      --blue: #0EA5E9;
+      --blue-deep: #0284C7;
+      --sky-soft: rgba(14, 165, 233, 0.14);
       --green: #34D399;
-      --green-soft: rgba(52, 211, 153, 0.12);
+      --green-solid: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
       --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.12);
+      --amber-soft: rgba(245, 158, 11, 0.14);
       --red: #F87171;
-      --red-soft: rgba(248, 113, 113, 0.12);
-      --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
       background:
-        radial-gradient(980px 460px at 14% -8%, rgba(25, 74, 96, 0.36) 0%, transparent 70%),
-        radial-gradient(720px 380px at 88% 8%, rgba(20, 92, 86, 0.16) 0%, transparent 65%),
+        radial-gradient(1040px 520px at 14% -8%, rgba(14, 165, 233, 0.18) 0%, transparent 66%),
+        radial-gradient(840px 440px at 88% 4%, rgba(16, 185, 129, 0.09) 0%, transparent 62%),
         var(--bg);
       color: var(--text);
-      line-height: 1.56;
+      line-height: 1.55;
       min-height: 100vh;
     }
-    a { color: var(--teal); text-decoration: none; }
+    a { color: var(--sky); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
+    /* App-Matched Sticky Navigation Bar */
     header {
       border-bottom: 1px solid var(--line-soft);
-      background: rgba(8, 17, 25, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(10, 18, 32, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
     .topbar {
-      min-height: 62px;
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,197 +158,451 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-weight: 760;
-      font-size: 17.5px;
-      letter-spacing: -0.25px;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.35px;
       color: var(--text);
     }
     .brand:hover { text-decoration: none; }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: var(--teal-soft);
-      border: 1px solid rgba(45, 212, 191, 0.32);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--teal);
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
       font-size: 13.5px;
       flex-wrap: wrap;
     }
-    .nav-links a { color: var(--muted); font-weight: 560; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .nav-links a.nav-primary { color: var(--teal); font-weight: 660; }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      text-decoration: none;
+    }
+    .nav-links a.nav-primary {
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--sky);
+    }
+    .nav-links a.nav-cta {
+      background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 6px 14px;
+    }
+    .nav-links a.nav-cta:hover { filter: brightness(1.08); }
 
+    /* Hero Split */
     .hero {
-      padding: 50px 0 42px;
+      padding: 48px 0 36px;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 32px;
-      align-items: center;
-      border-bottom: 1px solid var(--line-soft);
+      grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.95fr);
+      gap: 34px;
+      align-items: start;
     }
-    @media (max-width: 880px) {
-      .hero { grid-template-columns: 1fr; padding: 36px 0 32px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 0 24px; gap: 24px; }
     }
-    .coord-tag {
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--mono);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: var(--sky);
       font-size: 11.5px;
-      letter-spacing: 0.4px;
-      color: var(--teal);
-      margin-bottom: 14px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
-    .hero h1 {
-      font-size: clamp(29px, 4.2vw, 41px);
-      font-weight: 790;
-      letter-spacing: -0.85px;
-      line-height: 1.13;
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-solid);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+    h1 {
+      font-size: clamp(31px, 4.4vw, 46px);
+      font-weight: 820;
+      letter-spacing: -1.1px;
+      line-height: 1.08;
       margin-bottom: 16px;
       color: var(--text);
     }
+    .hero-accent {
+      background: linear-gradient(90deg, #38BDF8 0%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
     .hero-sub {
-      font-size: 15.8px;
       color: var(--muted);
-      max-width: 565px;
+      font-size: 15.5px;
+      max-width: 560px;
       margin-bottom: 24px;
+      line-height: 1.62;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 11px;
-      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 9px;
-      padding: 12px 19px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 680;
-      transition: filter 0.14s, border-color 0.14s;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
     }
-    .btn:hover { text-decoration: none; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-primary {
-      background: var(--teal);
-      color: #062229;
+      background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28);
     }
-    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:hover { filter: brightness(1.08); }
     .btn-secondary {
-      background: var(--panel);
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--line);
     }
-    .btn-secondary:hover { border-color: var(--teal); }
+    .btn-secondary:hover { border-color: var(--sky); }
     .hero-note {
-      margin-top: 12px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--dim);
+      margin-bottom: 22px;
+    }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .trust-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(19, 30, 48, 0.9);
+      border: 1px solid var(--line-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
     }
 
-    .pulse-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 15px 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    /* App-Native Interactive Planner Widget (Right Hero Column) */
+    .planner-shell {
+      background: #0F1A2C;
+      border: 1px solid #243854;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 22px 54px rgba(2, 8, 18, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    .pulse-head {
+    .planner-topbar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .planner-title {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.45px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
-    }
-    .pulse-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10.5px 0;
-      border-bottom: 1px solid var(--line-soft);
+      font-size: 13.5px;
+      font-weight: 750;
       color: var(--text);
     }
-    .pulse-row:last-child { border-bottom: none; padding-bottom: 2px; }
-    .pulse-row:hover { text-decoration: none; }
-    .pulse-row:hover .pulse-title { color: var(--teal); }
-    .pulse-cat { font-size: 11px; color: var(--dim); margin-bottom: 1px; }
-    .pulse-title { font-size: 14px; font-weight: 680; transition: color 0.14s; }
-    .pulse-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .planner-stamp {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    /* Authentic CoastHook White Active Segmented Switcher */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #142236;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: #0A1220;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
 
+    /* Authentic CoastHook App Cards inside Live Widget */
+    .app-card-stack {
+      display: grid;
+      gap: 10px;
+    }
+    .app-card-stack[hidden] { display: none; }
+    .app-spot-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      color: var(--text);
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+    }
+    .app-spot-card:hover {
+      text-decoration: none;
+      border-color: var(--sky);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .app-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .app-card-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .app-card-name {
+      font-size: 15px;
+      font-weight: 760;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+    .ma-chip {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .app-window-box {
+      background: var(--recessed);
+      border: 1px solid var(--recessed-line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .app-window-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .app-window-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+    .app-window-time {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .app-window-sub {
+      font-size: 12.2px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .app-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .river-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 2px 0 9px;
+    }
+    .river-cfs {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+    .river-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .spark-svg { width: 92px; height: 34px; flex-shrink: 0; }
+    .details-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .planner-more {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--sky);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .planner-more:hover {
+      background: rgba(14, 165, 233, 0.18);
+      text-decoration: none;
+    }
+
+    /* App-Exact Status Pills */
     .pill {
       display: inline-flex;
       align-items: center;
-      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 650;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 5px;
-      white-space: nowrap;
-      border: 1px solid rgba(52, 211, 153, 0.32);
+      font-weight: 750;
+      padding: 3px 10px;
+      border-radius: 999px;
       color: var(--green);
       background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      white-space: nowrap;
     }
     .pill-amber {
       color: var(--amber);
       background: var(--amber-soft);
-      border-color: rgba(251, 191, 36, 0.32);
+      border-color: rgba(251, 191, 36, 0.5);
     }
     .pill-red {
       color: var(--red);
       background: var(--red-soft);
-      border-color: rgba(248, 113, 113, 0.32);
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+    .pill-sky {
+      color: var(--sky);
+      background: var(--sky-soft);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
-    .section-block { padding: 38px 0 8px; }
+    /* Sections */
+    .section-block {
+      padding: 36px 0 8px;
+    }
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 14px;
+      align-items: flex-end;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .section-head h2 {
-      font-size: 21px;
-      font-weight: 750;
-      letter-spacing: -0.35px;
+      font-size: clamp(22px, 2.8vw, 27px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
     }
     .section-head p {
       font-size: 14px;
       color: var(--muted);
     }
 
-    /* Flagship Boat Ramp Showcase */
-    .ramp-flagship {
-      background: linear-gradient(180deg, #102232 0%, #0C1824 100%);
-      border: 1px solid #244058;
+    /* Real App Screen Showcase Strip */
+    .app-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .app-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .screen-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .screen-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+      text-decoration: none;
+    }
+    .screen-card img {
+      width: 100%;
+      height: auto;
+      display: block;
       border-radius: 12px;
-      padding: 24px 24px 20px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .screen-cap {
+      padding: 0 4px 4px;
+    }
+    .screen-cap strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .screen-cap span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Boat Ramps Flagship Panel */
+    .ramp-flagship {
+      background: linear-gradient(180deg, rgba(16, 35, 58, 0.92), rgba(19, 30, 48, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 22px;
+      padding: 24px;
       margin-bottom: 16px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
     }
     .ramp-flag-top {
       display: flex;
@@ -348,227 +610,244 @@
       align-items: flex-start;
       gap: 18px;
       flex-wrap: wrap;
-      padding-bottom: 18px;
+      margin-bottom: 18px;
     }
-    .ramp-photo-wrap {
-      position: relative;
-      border-radius: 9px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      margin-bottom: 4px;
-      height: 255px;
-      background: #070F17;
-    }
-    @media (max-width: 600px) {
-      .ramp-photo-wrap { height: 195px; }
-    }
-    .ramp-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 63%;
-      display: block;
-    }
-    .ramp-photo-cap {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 24px 14px 10px;
-      background: linear-gradient(180deg, rgba(8, 17, 25, 0) 0%, rgba(8, 17, 25, 0.86) 100%);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: #D6E2EE;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .ramp-flag-copy { max-width: 670px; }
+    .ramp-flag-copy { max-width: 680px; }
     .flag-kicker {
-      font-family: var(--mono);
       font-size: 11.5px;
-      color: var(--teal);
+      font-weight: 750;
+      letter-spacing: 0.55px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      color: var(--sky);
       margin-bottom: 6px;
     }
     .ramp-flag-copy h3 {
       font-size: 22px;
-      font-weight: 760;
+      font-weight: 800;
       letter-spacing: -0.4px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .ramp-flag-copy h3 a { color: var(--text); }
-    .ramp-flag-copy h3 a:hover { color: var(--teal); text-decoration: none; }
+    .ramp-flag-copy h3 a:hover { color: var(--sky); text-decoration: none; }
     .ramp-flag-copy p {
       font-size: 14px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .ramp-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+      background: #070E1A;
+    }
+    .ramp-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      object-position: center 54%;
+    }
+    @media (max-width: 640px) {
+      .ramp-photo-wrap img { height: 215px; }
+    }
+    .ramp-photo-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0D1727;
+      border-top: 1px solid var(--line-soft);
+      font-family: var(--mono);
+      font-size: 11px;
       color: var(--muted);
     }
     .ma-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line-soft);
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .ma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
       .ma-grid { grid-template-columns: 1fr; }
     }
     .ma-col {
-      background: rgba(8, 17, 25, 0.5);
+      background: rgba(10, 18, 32, 0.72);
       border: 1px solid var(--line-soft);
-      border-radius: 8px;
+      border-radius: 14px;
       padding: 13px 14px;
     }
     .ma-code {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 650;
-      color: var(--teal);
-      letter-spacing: 0.35px;
+      font-weight: 700;
+      color: var(--sky);
       text-transform: uppercase;
+      letter-spacing: 0.4px;
       margin-bottom: 2px;
     }
     .ma-title {
-      font-size: 13.5px;
-      font-weight: 680;
+      font-size: 14px;
+      font-weight: 740;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .ma-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px 10px;
-      font-size: 12.8px;
+      gap: 6px;
     }
-    .ma-links a { color: var(--muted); }
-    .ma-links a:hover { color: var(--teal); }
+    .ma-links a {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .ma-links a:hover {
+      color: var(--text);
+      border-color: var(--sky);
+      text-decoration: none;
+    }
     .ramp-specs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
       padding-top: 14px;
-      font-size: 12.8px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 13px;
       color: var(--muted);
     }
-    @media (max-width: 760px) {
-      .ramp-specs { grid-template-columns: 1fr; gap: 8px; }
+    @media (max-width: 720px) {
+      .ramp-specs { grid-template-columns: 1fr; }
     }
-    .ramp-specs strong {
-      color: var(--text);
-      font-weight: 660;
-    }
+    .ramp-specs strong { color: var(--text); font-weight: 700; }
 
-    /* Secondary 2-Column Directories */
+    /* Secondary Pillar Cards */
     .dir-grid-two {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
     @media (max-width: 760px) {
       .dir-grid-two { grid-template-columns: 1fr; }
     }
     .dir-card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 19px 20px;
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
     .dir-count {
-      font-family: var(--mono);
       font-size: 11.5px;
-      color: var(--muted);
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.45px;
-      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+      color: var(--green);
+      margin-bottom: 6px;
     }
     .dir-card h3 {
-      font-size: 17px;
-      font-weight: 720;
-      margin-bottom: 5px;
+      font-size: 19px;
+      font-weight: 780;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
     }
     .dir-card h3 a { color: var(--text); }
-    .dir-card h3 a:hover { color: var(--teal); text-decoration: none; }
-    .dir-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+    .dir-card h3 a:hover { color: var(--sky); text-decoration: none; }
+    .dir-card p { font-size: 13.8px; color: var(--muted); }
     .dir-spots {
-      padding-top: 11px;
-      border-top: 1px solid var(--line-soft);
-      font-size: 13px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 12px;
+      gap: 7px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
     }
-    .dir-all {
-      font-weight: 660;
+    .dir-spots a {
+      font-size: 12.2px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .dir-spots a:hover {
       color: var(--text);
+      border-color: var(--sky);
+      text-decoration: none;
+    }
+    .dir-spots a.dir-all {
+      background: var(--sky-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+      font-weight: 700;
     }
 
+    /* Craft Grid */
     .craft-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 6px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .craft-grid { grid-template-columns: 1fr; }
     }
     .craft-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
     }
     .craft-kicker {
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--teal);
+      color: var(--sky);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.45px;
       margin-bottom: 6px;
     }
     .craft-card h3 {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 16.5px;
+      font-weight: 760;
       margin-bottom: 7px;
-      color: var(--text);
     }
     .craft-card p {
       font-size: 13.8px;
       color: var(--muted);
     }
 
+    /* Coverage & Footer */
     .coverage-panel {
-      background: var(--bg-elev);
+      margin-top: 32px;
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 24px 26px;
-      margin: 38px 0 20px;
+      border-radius: 18px;
+      padding: 22px;
     }
     .coverage-panel h2 {
       font-size: 17px;
-      font-weight: 720;
-      margin-bottom: 8px;
+      font-weight: 760;
+      margin-bottom: 10px;
     }
     .coverage-panel p {
-      font-size: 13.5px;
+      font-size: 13.8px;
       color: var(--muted);
       margin-bottom: 10px;
-      max-width: 840px;
+      max-width: 880px;
     }
     .meta-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
       padding-top: 14px;
       margin-top: 14px;
@@ -587,8 +866,8 @@
 
     footer {
       border-top: 1px solid var(--line-soft);
-      margin-top: 32px;
-      padding: 24px 0 42px;
+      margin-top: 34px;
+      padding: 24px 0 84px;
       font-size: 12.5px;
       color: var(--dim);
     }
@@ -605,15 +884,51 @@
       gap: 16px;
     }
     .foot-links a { color: var(--muted); }
+
+    /* Mobile-Only Sticky App Conversion Bar */
+    .mobile-app-bar {
+      display: none;
+    }
+    @media (max-width: 720px) {
+      .mobile-app-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 16px;
+        background: rgba(19, 30, 48, 0.96);
+        border: 1px solid rgba(56, 189, 248, 0.42);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(12px);
+      }
+      .mab-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .mab-left img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+      .mab-title { font-size: 13.5px; font-weight: 760; color: var(--text); line-height: 1.2; }
+      .mab-sub { font-size: 11.5px; color: var(--muted); }
+      .mab-btn {
+        background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+        color: #FFFFFF;
+        font-size: 12.5px;
+        font-weight: 750;
+        padding: 8px 14px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .mab-btn:hover { text-decoration: none; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap topbar">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v10a4 4 0 0 1-8 0v-1"/><polyline points="5 15 8 12 11 15"/><circle cx="16" cy="4" r="1.5"/></svg>
-        </span>
+        <img class="brand-icon" src="/assets/coasthook-icon.png" alt="CoastHook app icon" width="32" height="32" />
         CoastHook
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -622,8 +937,7 @@
         <a href="/piers/">Squid Piers</a>
         <a href="/or/">OR</a>
         <a href="/ca/">CA</a>
-        <a href="#helm-tools">Helm &amp; Troll HUD</a>
-        <a href="#support">Support</a>
+        <a class="nav-cta" href="/download/?ct=web_home_nav">Get App</a>
       </nav>
     </div>
   </header>
@@ -631,9 +945,9 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="coord-tag">PUGET SOUND &amp; STRAIT BOATERS &middot; MA 4 TO MA 13 &middot; 32 LAUNCHES</div>
-        <h1>Check boat ramp chop, launch-to-haul tide depth, and true trolling speed before you clear the breakwater.</h1>
-        <p class="hero-sub">Built for Pacific Northwest salmon, halibut, lingcod, and crab seasons. CoastHook pairs 2.5km marine wind in knots with NOAA ramp tides and tidal currents from Neah Bay to Olympia, plus a 30-second GPS neutral Drift Check at the helm, USGS river hydrographs, and night squid docks.</p>
+        <div class="hero-eyebrow"><span class="live-dot"></span>Ramp, River &amp; Pier &middot; Puget Sound Tides &amp; Currents</div>
+        <h1>Know if the water is <span class="hero-accent">glass or chop</span> before you tow.</h1>
+        <p class="hero-sub">Built for Puget Sound and Washington anglers. Check launch wind-against-current chop across 32 boat ramps, 15-minute USGS steelhead river hydrographs, 16 bluff-sheltered squid piers, and a 30-second GPS Troll HUD surface drift check.</p>
         <div class="cta-row">
           <a class="btn btn-primary" data-store-cta="ios" data-campaign="web_home_hero" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_home_hero&amp;mt=8" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
@@ -644,55 +958,259 @@
             Google Play
           </a>
         </div>
-        <div class="hero-note">Free to check all 32 boat ramps, slack windows, WDFW creel stats, river flows, and piers without an account.</div>
+        <div class="hero-note">Free to browse all 32 ramps, 10 USGS rivers, and 16 squid piers without an account.</div>
+        <div class="trust-pills">
+          <span class="trust-chip">NOAA CO-OPS Tides &amp; Currents</span>
+          <span class="trust-chip">NWS 2.5km Wind</span>
+          <span class="trust-chip">15-Min USGS CFS</span>
+        </div>
       </div>
 
-      <aside class="pulse-box" aria-label="Live Washington launch and water snapshot">
+      <aside class="planner-shell" aria-label="Live CoastHook 3-pillar planner preview">
         <!-- LIVE_PULSE_START -->
-          <div class="pulse-head">
-            <span class="pulse-dot"></span>
-            <span class="mono">LIVE LAUNCH &amp; WATER SNAPSHOT &middot; DEC 30, 5:19 AM PST</span>
-          </div>
-          <a class="pulse-row" href="/ramps/cornet-bay-ramp/">
-            <div>
-              <div class="pulse-cat">Puget Sound Boat Launch &middot; Area 8-1</div>
-              <div class="pulse-title">Cornet Bay Boat Launch</div>
-              <div class="pulse-sub mono">6:35a–9:51a &middot; 5–12 kt SE &middot; Wind-Protected Ramp</div>
+        <div class="planner-topbar">
+          <div class="planner-title"><span class="live-dot"></span>Live 7-Day Planner</div>
+          <span class="planner-stamp">DEC 30, 8:27 AM PT</span>
+        </div>
+        <div class="seg-bar" role="tablist" aria-label="Fishery pillar">
+          <button class="seg-btn active" type="button" data-tab="ramps" aria-selected="true">Boat Ramps</button>
+          <button class="seg-btn" type="button" data-tab="rivers" aria-selected="false">WA Rivers</button>
+          <button class="seg-btn" type="button" data-tab="piers" aria-selected="false">Squid Piers</button>
+        </div>
+        <div class="app-card-stack" data-panel="ramps">
+          <a class="app-spot-card" href="/ramps/kingston-marina/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Kingston Marina Boat Launch</span>
+                <span class="ma-chip">Area 10</span>
+              </div>
             </div>
-            <span class="pill">98 GLASS LAUNCH</span>
-          </a>
-          <a class="pulse-row" href="/ramps/bellingham-squalicum/">
-            <div>
-              <div class="pulse-cat">Strait &amp; San Juans Launch &middot; Area 7</div>
-              <div class="pulse-title">Squalicum Harbor Boat Launch</div>
-              <div class="pulse-sub mono">9:09a–1:09p &middot; 5–13 kt ENE &middot; Wind-Protected Ramp</div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST LAUNCH &middot; SLACK</span>
+                <span class="pill">98 GLASS LAUNCH</span>
+              </div>
+              <div class="app-window-time mono">6:57a–10:27a</div>
+              <div class="app-window-sub">2–8 kt ESE · Glass Water</div>
             </div>
-            <span class="pill">96 GLASS LAUNCH</span>
-          </a>
-          <a class="pulse-row" href="/rivers/snohomish-monroe/">
-            <div>
-              <div class="pulse-cat">Steelhead &amp; Salmon River &middot; Monroe</div>
-              <div class="pulse-title">Snohomish River</div>
-              <div class="pulse-sub mono">8,640 CFS &middot; Prime 3k–12k CFS</div>
+            <div class="app-card-foot">
+              <span>2-Lane Concrete Launch · 24h</span>
+              <span class="details-pill">Details &rsaquo;</span>
             </div>
-            <span class="pill">DROPPING · PRIME</span>
           </a>
-          <a class="pulse-row" href="/piers/harper-pier/">
-            <div>
-              <div class="pulse-cat">Tonight Shore &amp; Squid Pier &middot; Area 10</div>
-              <div class="pulse-title">Harper Pier</div>
-              <div class="pulse-sub mono">5:00–7:15a &middot; 2 mph SE</div>
+          <a class="app-spot-card" href="/ramps/cornet-bay-ramp/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Cornet Bay Boat Launch</span>
+                <span class="ma-chip">Area 8-1</span>
+              </div>
             </div>
-            <span class="pill">96 PRIME</span>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST LAUNCH &middot; SLACK</span>
+                <span class="pill">98 GLASS LAUNCH</span>
+              </div>
+              <div class="app-window-time mono">6:35a–9:51a</div>
+              <div class="app-window-sub">5–9 kt ESE · Glass Water</div>
+            </div>
+            <div class="app-card-foot">
+              <span>4-Lane State Ramp · Dawn–Dusk</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
           </a>
-          <!-- LIVE_PULSE_END -->
+          <a class="app-spot-card" href="/ramps/bellingham-squalicum/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Squalicum Harbor Boat Launch</span>
+                <span class="ma-chip">Area 7</span>
+              </div>
+            </div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST LAUNCH &middot; SLACK</span>
+                <span class="pill">96 GLASS LAUNCH</span>
+              </div>
+              <div class="app-window-time mono">9:09a–1:09p</div>
+              <div class="app-window-sub">5–13 kt ENE · Wind-Protected Ramp</div>
+            </div>
+            <div class="app-card-foot">
+              <span>4-Lane Concrete Launch · 24h</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="planner-more" href="/ramps/">Compare all 32 Washington Boat Ramps &rarr;</a>
+        </div>
+        <div class="app-card-stack" data-panel="rivers" hidden>
+          <a class="app-spot-card" href="/rivers/green-auburn/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Green River</span>
+                <span class="ma-chip">Auburn</span>
+              </div>
+              <span class="pill">FISHABLE</span>
+            </div>
+            <div class="river-row">
+              <div>
+                <div class="river-cfs mono">1,020 CFS</div>
+                <div class="river-meta">-4% 24h &middot; Prime 600–2.5k CFS</div>
+              </div>
+              <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,4.8 6.0,5.6 7.9,4.0 9.9,9.7 11.8,13.7 13.8,13.7 15.7,13.7 17.7,13.7 19.6,13.7 21.6,13.7 23.5,14.5 25.5,14.5 27.4,16.9 29.4,16.9 31.3,16.9 33.3,16.1 35.3,16.9" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,16.9 37.2,14.9 39.2,9.0 41.1,4.6 43.1,10.6 45.0,11.3 47.0,11.4 48.9,13.2 50.9,15.2 52.8,17.1 54.8,18.6 56.7,20.1 58.7,21.7 60.7,23.1 62.6,24.1 64.6,25.1 66.5,26.2 68.5,27.0 70.4,27.5 72.4,28.0 74.3,28.6 76.3,29.1 78.2,29.5 80.2,29.8 82.1,30.0 84.1,29.5 86.0,27.3 88.0,20.8" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="16.9" r="2.6" fill="#34D399"/></svg>
+            </div>
+            <div class="app-card-foot">
+              <span>Winter Steelhead · Fall Coho/Chum</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="app-spot-card" href="/rivers/calawah-forks/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Calawah River</span>
+                <span class="ma-chip">Forks</span>
+              </div>
+              <span class="pill">DROPPING · PRIME</span>
+            </div>
+            <div class="river-row">
+              <div>
+                <div class="river-cfs mono">2,030 CFS</div>
+                <div class="river-meta">-11% 24h &middot; Prime 500–2.2k CFS</div>
+              </div>
+              <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,16.6 6.0,17.4 7.9,16.3 9.9,10.2 11.8,8.5 13.8,11.1 15.7,12.7 17.7,14.2 19.6,14.9 21.6,15.8 23.5,16.8 25.5,17.2 27.4,17.4 29.4,17.2 31.3,17.0 33.3,18.2 35.3,19.1" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,19.1 37.2,16.5 39.2,18.8 41.1,20.0 43.1,18.1 45.0,15.2 47.0,15.0 48.9,13.4 50.9,10.8 52.8,11.1 54.8,13.6 56.7,16.5 58.7,19.8 60.7,23.1 62.6,25.7 64.6,28.0 66.5,29.8 68.5,30.0 70.4,27.9 72.4,24.8 74.3,23.8 76.3,24.8 78.2,25.5 80.2,23.4 82.1,18.1 84.1,14.2 86.0,12.4 88.0,4.0" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="19.1" r="2.6" fill="#34D399"/></svg>
+            </div>
+            <div class="app-card-foot">
+              <span>Winter Steelhead</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="app-spot-card" href="/rivers/bogachiel-forks/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Bogachiel River</span>
+                <span class="ma-chip">Forks</span>
+              </div>
+              <span class="pill">DROPPING · PRIME</span>
+            </div>
+            <div class="river-row">
+              <div>
+                <div class="river-cfs mono">1,770 CFS</div>
+                <div class="river-meta">-9% 24h &middot; Prime 800–3.2k CFS</div>
+              </div>
+              <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,27.2 9.2,28.0 14.5,25.5 19.8,12.5 25.0,4.0 30.2,9.3 35.5,13.8 40.8,18.2 46.0,22.7 51.2,25.9 56.5,28.0 61.8,30.0 67.0,29.6 72.2,26.3 77.5,26.3 82.8,27.2 88.0,29.2" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="29.2" r="2.6" fill="#34D399"/></svg>
+            </div>
+            <div class="app-card-foot">
+              <span>Winter Steelhead · Fall Salmon</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="planner-more" href="/rivers/">Compare all 10 WA Steelhead Rivers &rarr;</a>
+        </div>
+        <div class="app-card-stack" data-panel="piers" hidden>
+          <a class="app-spot-card" href="/piers/des-moines-pier/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Des Moines Marina Pier</span>
+                <span class="ma-chip">Area 11</span>
+              </div>
+            </div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST &middot; NIGHT</span>
+                <span class="pill">96 PRIME</span>
+              </div>
+              <div class="app-window-time mono">9:15–11:45p</div>
+              <div class="app-window-sub">6 mph S · Calm Wind</div>
+            </div>
+            <div class="app-card-foot">
+              <span>Pier 24h</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="app-spot-card" href="/piers/redondo-pier/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Redondo Beach Pier</span>
+                <span class="ma-chip">Area 11</span>
+              </div>
+            </div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST &middot; NIGHT</span>
+                <span class="pill">94 PRIME</span>
+              </div>
+              <div class="app-window-time mono">9:15–11:45p</div>
+              <div class="app-window-sub">8–16 mph S · Bluff Sheltered</div>
+            </div>
+            <div class="app-card-foot">
+              <span>Lights On</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="app-spot-card" href="/piers/les-davis-pier/">
+            <div class="app-card-head">
+              <div class="app-card-name-row">
+                <span class="app-card-name">Les Davis Pier</span>
+                <span class="ma-chip">Area 11</span>
+              </div>
+            </div>
+            <div class="app-window-box">
+              <div class="app-window-top">
+                <span class="app-window-kicker">BEST &middot; NIGHT</span>
+                <span class="pill">94 PRIME</span>
+              </div>
+              <div class="app-window-time mono">9:15–11:45p</div>
+              <div class="app-window-sub">7–16 mph S · Bluff Sheltered</div>
+            </div>
+            <div class="app-card-foot">
+              <span>Open 24h</span>
+              <span class="details-pill">Details &rsaquo;</span>
+            </div>
+          </a>
+          <a class="planner-more" href="/piers/">Compare all 16 Puget Sound Squid Piers &rarr;</a>
+        </div>
+        <!-- LIVE_PULSE_END -->
       </aside>
+    </section>
+
+    <section class="section-block" aria-label="Inside the CoastHook mobile app">
+      <div class="section-head">
+        <h2>Inside the CoastHook App</h2>
+        <p>Same live NOAA, NWS 2.5km, and USGS engine designed for 5 AM boat ramps, wet river banks, and night piers.</p>
+      </div>
+      <div class="app-gallery">
+        <a class="screen-card" href="/ramps/">
+          <img src="/assets/preview-ramps.jpg" alt="CoastHook 7-Day Boat Ramp Planner showing MA 10 Kingston and Shilshole Glass Launch windows" width="440" height="954" loading="lazy" />
+          <div class="screen-cap">
+            <strong>32 WA Boat Ramps</strong>
+            <span>Wind chop, slack &amp; launch-to-haul tides</span>
+          </div>
+        </a>
+        <a class="screen-card" href="/rivers/">
+          <img src="/assets/preview-rivers.jpg" alt="CoastHook WA Steelhead Rivers showing Green, Cowlitz, and Satsop 15-minute USGS CFS and 48h sparklines" width="440" height="954" loading="lazy" />
+          <div class="screen-cap">
+            <strong>10 USGS Steelhead Rivers</strong>
+            <span>48h recession curves &amp; prime CFS bands</span>
+          </div>
+        </a>
+        <a class="screen-card" href="/piers/">
+          <img src="/assets/preview-piers.jpg" alt="CoastHook Puget Sound Squid Pier Planner showing Shilshole and Pier 62 night windows and wind shelter" width="440" height="954" loading="lazy" />
+          <div class="screen-cap">
+            <strong>16 Night Squid Piers</strong>
+            <span>Bluff wind shelter &amp; evening high slack</span>
+          </div>
+        </a>
+        <a class="screen-card" href="/download/?ct=web_home_troll_card">
+          <img src="/assets/preview-troll.jpg" alt="CoastHook Precision GPS Troll HUD with 30-second Surface Drift Check and live tidal current" width="440" height="954" loading="lazy" />
+          <div class="screen-cap">
+            <strong>Precision GPS Troll HUD</strong>
+            <span>30-sec neutral surface drift check</span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <section id="forecasts" class="section-block">
       <div class="section-head">
-        <h2>Boat Launch &amp; Fishery Forecasts</h2>
-        <p>Live 7-day NOAA tide curves, marine wind shelter, and local ramp notes across Washington.</p>
+        <h2>Boat Launch &amp; Fishery Directories</h2>
+        <p>Every Washington launch, steelhead river, and public squid pier updated daily with inline tide &amp; CFS charts.</p>
       </div>
 
       <div class="ramp-flagship">
@@ -702,11 +1220,11 @@
             <h3><a href="/ramps/">Puget Sound &amp; Strait Boat Ramps (Marine Areas 4 to 13) &rarr;</a></h3>
             <p>Plan salmon, lingcod, halibut, and crabbing mornings before hooking up the trailer. Every launch page shows shoreline wind protection in knots, wind-against-current chop, exact tide height at launch vs. haul-out, and run time to the fishing grounds.</p>
           </div>
-          <a class="btn btn-secondary" href="/ramps/">All 32 Boat Ramps &rarr;</a>
+          <a class="btn btn-primary" href="/ramps/">Browse All 32 Ramps &rarr;</a>
         </div>
 
         <figure class="ramp-photo-wrap">
-          <img src="/assets/don-armeni-5am-launch.jpg" alt="Pre-dawn salmon boat trailers lined up at Don Armeni Boat Ramp in West Seattle with the Seattle skyline across Elliott Bay" loading="eager" width="1440" height="1080" />
+          <img src="/assets/don-armeni-5am-launch.jpg" alt="Pre-dawn salmon boat trailers lined up at Don Armeni Boat Ramp in West Seattle with the Seattle skyline across Elliott Bay" loading="lazy" width="1440" height="1080" />
           <figcaption class="ramp-photo-cap">
             <span>DON ARMENI BOAT RAMP &middot; AREA 10 (WEST SEATTLE)</span>
             <span>PRE-DAWN LAUNCH LINEUP ACROSS ELLIOTT BAY</span>
@@ -783,7 +1301,7 @@
           <div>
             <div class="dir-count">10 USGS Hydrographs</div>
             <h3><a href="/rivers/">WA Steelhead &amp; Salmon Rivers &rarr;</a></h3>
-            <p>15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA NWPS rain-flow projections, shaded green-water bands, and WDFW boat/bank access sites.</p>
+            <p>15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA NWPS rain-flow projections, shaded green-water bands, and WDFW boat and bank access sites.</p>
           </div>
           <div class="dir-spots">
             <a href="/rivers/cowlitz-castlerock/">Cowlitz</a>
@@ -815,22 +1333,22 @@
     <section id="helm-tools" class="section-block">
       <div class="section-head">
         <h2>Why Skippers Keep CoastHook at the Helm</h2>
-        <p>Built for the tidal rips, micro-winds, and summer salmon openers standard weather apps miss.</p>
+        <p>Built for the tidal rips, micro-winds, and salmon openers standard weather apps miss.</p>
       </div>
       <div class="craft-grid">
         <div class="craft-card">
           <div class="craft-kicker">01 / Ramp Exposure &amp; Wind-Against-Tide Chop</div>
-          <h3>Know which launch is tucked in the lee</h3>
+          <h3>Know which launch sits in the lee</h3>
           <p>A 13-knot south breeze leaves Don Armeni launchable in the West Seattle lee while stacking steep chop across exposed north-facing basins. Every ramp is scored against its true shoreline fetch and opposing NOAA current station.</p>
         </div>
         <div class="craft-card">
           <div class="craft-kicker">02 / 30-Second Neutral Drift Check (Troll HUD)</div>
-          <h3>True downrigger lure speed in 2.5-knot currents</h3>
-          <p>Trolling at 2.4 mph GPS speed-over-ground into an Admiralty or Possession flood stalls your flasher or blows back your wire. Drop into neutral for 30 seconds to calibrate real speed-through-water for Chinook and Coho, plus mark crab and shrimp pots.</p>
+          <h3>Measure live surface current on the helm</h3>
+          <p>GPS speed-over-ground lies when Puget Sound tide rips at 2.5 knots. Drop into neutral for 30 seconds to measure surface current speed and direction, then hold steady Chinook and Coho trolling speed and mark crab or shrimp pots.</p>
         </div>
         <div class="craft-card">
           <div class="craft-kicker">03 / WDFW Creel Trends &amp; Private Deck Logbook</div>
-          <h3>Track catch-per-boat trends without burning your spot</h3>
+          <h3>Track catch trends without burning your spot</h3>
           <p>Follow public WDFW boat-ramp creel CPUE averages and quota updates during summer and fall salmon openers. When a fish hits the deck, snap a photo to stamp NOAA tide stage, wind, and lure privately on your phone.</p>
         </div>
         <div class="craft-card">
@@ -844,7 +1362,7 @@
     <section id="coverage" class="coverage-panel">
       <h2>Pacific Coast Coverage &amp; Independence</h2>
       <p><strong style="color:var(--text);">Live coastwide in the app:</strong> US West Coast NOAA tide stations across Washington, Oregon, and California, supported NOAA tidal current stations (Puget Sound, Strait of Juan de Fuca, Yaquina Bay, Humboldt Bay, San Francisco Bay), hourly wind-vs-current chop checks, Precision Troll HUD, crab/shrimp pot markers, and the Private Catch Logbook.</p>
-      <p><strong style="color:var(--text);">Regional directories:</strong> Boat ramp launch rankings, WDFW creel CPUE trends, USGS steelhead hydrographs, and squid pier forecasts are live across Washington today. Explore our coastwide NOAA tide &amp; USGS field guides for <a href="/or/">Oregon Coast (/or/)</a> (<a href="/or/ramps/">launches &amp; bars</a>, <a href="/or/rivers/">rivers</a>, <a href="/or/crabbing/">bay crabbing</a>, <a href="/or/piers/">piers</a>) and <a href="/ca/">California Coast (/ca/)</a> (<a href="/ca/ramps/">harbors</a>, <a href="/ca/rivers/">low-flow rivers</a>, <a href="/ca/crabbing/">crabbing</a>, <a href="/ca/piers/">public piers &amp; surf</a>), with British Columbia rolling out next.</p>
+      <p><strong style="color:var(--text);">Regional directories:</strong> Boat ramp launch rankings, WDFW creel CPUE trends, USGS steelhead hydrographs, and squid pier forecasts are live across Washington today. Explore our NOAA tide &amp; USGS reference guides for <a href="/or/">Oregon Coast (/or/)</a> (<a href="/or/ramps/">launches &amp; bars</a>, <a href="/or/rivers/">rivers</a>, <a href="/or/crabbing/">bay crabbing</a>, <a href="/or/piers/">piers</a>) and <a href="/ca/">California Coast (/ca/)</a> (<a href="/ca/ramps/">harbors</a>, <a href="/ca/rivers/">low-flow rivers</a>, <a href="/ca/crabbing/">crabbing</a>, <a href="/ca/piers/">public piers &amp; surf</a>), with dedicated OR &amp; CA 7-day cards shipping February 2027.</p>
       <p>CoastHook is an independent marine tool built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a> and is not affiliated with WDFW, ODFW, CDFW, DFO, NOAA, or USGS. Always verify official agency emergency rules and Coast Guard / NWS marine advisories before leaving the dock.</p>
 
       <div class="meta-strip" id="support">
@@ -879,6 +1397,37 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-app-bar" aria-label="Get CoastHook app">
+    <div class="mab-left">
+      <img src="/assets/coasthook-icon.png" alt="CoastHook" width="36" height="36" />
+      <div>
+        <div class="mab-title">CoastHook App</div>
+        <div class="mab-sub">Free 7-Day Ramps, Rivers &amp; Piers</div>
+      </div>
+    </div>
+    <a class="mab-btn" href="/download/?ct=web_home_sticky">Get Free</a>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll(".seg-btn[data-tab]");
+      var panels = document.querySelectorAll(".app-card-stack[data-panel]");
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var target = b.getAttribute("data-tab");
+          btns.forEach(function (x) {
+            var on = x.getAttribute("data-tab") === target;
+            x.classList.toggle("active", on);
+            x.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute("data-panel") !== target;
+          });
+        });
+      });
+    })();
+  </script>
   <script defer src="/assets/analytics.js"></script>
 </body>
 </html>

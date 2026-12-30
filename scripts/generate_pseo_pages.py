@@ -639,10 +639,82 @@ table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
   color: var(--text);
   letter-spacing: -0.3px;
 }
+.window-bite {
+  font-size: 12.8px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
 .window-sub {
-  font-size: 12.5px;
+  font-size: 12.2px;
   color: var(--muted);
   margin-top: 3px;
+}
+.bite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+.bite-card {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.bite-card.is-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+.bite-card.is-bad {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(248, 113, 113, 0.38);
+}
+.bite-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bite-card-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.bite-card-main {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.bite-card-slack {
+  font-size: 13.2px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
+.bite-card-meta {
+  font-size: 12.6px;
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.45;
+}
+.bite-card-why {
+  font-size: 12.5px;
+  color: #CBD5E1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  line-height: 1.45;
+}
+.td-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.8px;
+  color: #BAE6FD;
+  margin-top: 2px;
 }
 .river-row {
   display: flex;
@@ -1143,7 +1215,15 @@ def live_hydration_script(fishery, spot_id):
         var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : (s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : ""));
+        var tideVal = "";
+        if ("{fishery}" === "squid") {{
+          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
+        }} else if ("{fishery}" === "salmon") {{
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
+        }} else {{
+          tideVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
+        }}
+        set("live-tide", tideVal);
         set("live-status", s.ratingBadge || s.windowSubLabel);
         var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
@@ -1174,10 +1254,18 @@ def build_7day_rows(days, spot_id, fishery):
         if not match:
             continue
         win = clean_text(match.get("bestWindow") or "Check app")
+        win_sub = ""
         if fishery == "squid":
             tide_col = f"{clean_text(match.get('peakHighDisplay',''))} @ {clean_text(match.get('peakTimeDisplay',''))}".strip(" @")
             wind_col = f"{clean_text(match.get('windDisplay',''))} · {clean_text(match.get('shelterBadge',''))}".strip(" ·")
         elif fishery == "salmon":
+            sws = match.get("salmonWindows") or []
+            if sws and sws[0].get("biteWindow"):
+                bw = clean_text(sws[0].get("biteWindow"))
+                sl = clean_text(sws[0].get("slackClock") or "")
+                win_sub = f"Bite {bw}" + (f" · Slack {sl}" if sl else "")
+            elif match.get("windowSubLabel"):
+                win_sub = clean_text(match.get("windowSubLabel"))
             tide_col = clean_text(match.get("peakHighDisplay") or match.get("currentFlowLabel") or "")
             wind_col = f"{clean_text(match.get('windKtDisplay') or match.get('windDisplay') or '')} · {clean_text(match.get('shelterBadge',''))}".strip(" ·")
         else:
@@ -1186,10 +1274,11 @@ def build_7day_rows(days, spot_id, fishery):
             wind_col = clean_text(match.get("rainDisplay") or match.get("trendLabel") or "")
         badge = clean_text(match.get("ratingBadge") or match.get("windowSubLabel") or "")
         pcls = pill_class(badge)
+        win_cell = f'{esc(win)}<span class="td-sub">{esc(win_sub)}</span>' if win_sub else esc(win)
         rows.append(
             f"<tr>"
             f'<td class="td-day">{esc(day_lbl)}</td>'
-            f'<td class="td-mono">{esc(win)}</td>'
+            f'<td class="td-mono">{win_cell}</td>'
             f'<td class="td-mono">{esc(tide_col)}</td>'
             f"<td>{esc(wind_col)}</td>"
             f'<td><span class="{pcls}">{esc(badge)}</span></td>'
@@ -1833,11 +1922,23 @@ def build_all():
             elif fishery == "salmon":
                 ma_code = clean_text(s.get("regionLabel") or "")
                 ma_chip = f'<span class="ma-chip">{esc(ma_code.replace("Marine Area ", "MA "))}</span>' if ma_code else ""
-                win = clean_text(s.get("bestWindow") or "Check Window")
+                sws = s.get("salmonWindows") or []
+                w0 = sws[0] if sws else {}
+                period_lbl = clean_text(w0.get("shortChipLabel") or "Morning").upper()
+                win = clean_text(s.get("bestWindow") or w0.get("dockWindow") or "Check Window")
+                bite_str = ""
+                if w0.get("biteWindow"):
+                    bite_str = f"Bite {clean_text(w0.get('biteWindow'))}"
+                    if w0.get("slackClock"):
+                        bite_str += f" · Slack {clean_text(w0.get('slackClock'))}"
+                elif s.get("windowSubLabel"):
+                    bite_str = clean_text(s.get("windowSubLabel"))
+                tide_rng = clean_text(s.get("peakHighDisplay") or w0.get("tideRangeDisplay") or "")
                 wind = clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "")
                 shelter = clean_text(s.get("shelterBadge") or "")
-                wsub = " · ".join(x for x in [wind, shelter] if x)
+                wsub = " · ".join(x for x in [f"Tide {tide_rng}" if tide_rng else "", wind, shelter] if x)
                 access = clean_text(s.get("accessTitle") or sub)
+                bite_html = f'<div class="window-bite">{esc(bite_str)}</div>' if bite_str else ""
                 cards_html.append(f"""
             <a class="hub-card" href="/{folder}/{esc(sid)}/" data-group="{esc(grp_key)}" data-search="{esc(search_blob)}">
               <div>
@@ -1849,10 +1950,11 @@ def build_all():
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; {esc(period_lbl)}</span>
                     <span class="{pcls}">{esc(badge)}</span>
                   </div>
                   <div class="window-main mono">{esc(win)}</div>
+                  {bite_html}
                   <div class="window-sub">{esc(wsub)}</div>
                 </div>
               </div>
@@ -2351,6 +2453,7 @@ def build_all():
 
             seven_day_section = ""
             if seven_day_rows:
+                win_th = "Launch & Bite Window" if fishery == "salmon" else "Best Window"
                 seven_day_section = f"""
                 <section class="panel">
                   <div class="panel-head">
@@ -2362,7 +2465,7 @@ def build_all():
                       <thead>
                         <tr>
                           <th>Day</th>
-                          <th>Best Window</th>
+                          <th>{esc(win_th)}</th>
                           <th>{esc(col3_th)}</th>
                           <th>{esc(col4_th)}</th>
                           <th>Rating</th>
@@ -2375,6 +2478,64 @@ def build_all():
                   </div>
                 </section>
                 """
+
+            # Dedicated Morning / Afternoon Bite & Launch Windows panel for Boat Ramps (matches mobile app)
+            bite_windows_section = ""
+            if fishery == "salmon":
+                sws = s.get("salmonWindows") or []
+                if sws:
+                    bw_cards = []
+                    for idx, w in enumerate(sws):
+                        sev = str(w.get("chopSeverity") or "").upper()
+                        wscore = w.get("displayScore")
+                        sev_label = sev.replace("_", " ").title() if sev else "Forecast"
+                        if sev == "GLASS":
+                            w_badge = f"{wscore} GLASS LAUNCH" if wscore is not None else "GLASS LAUNCH"
+                            c_extra = ""
+                            w_pcls = "pill"
+                        elif sev in ("STEEP_CHOP", "ROUGH", "BLOWN_OUT", "DANGEROUS"):
+                            w_badge = f"{wscore} {sev.replace('_', ' ')}" if wscore is not None else sev_label
+                            c_extra = " is-bad"
+                            w_pcls = "pill pill-red"
+                        else:
+                            w_badge = f"{wscore} {sev.replace('_', ' ')}" if wscore is not None else sev_label
+                            c_extra = " is-warn"
+                            w_pcls = "pill pill-amber"
+                        p_lbl = clean_text(w.get("periodLabel") or ("Morning Window" if idx == 0 else "Afternoon Window"))
+                        kicker_txt = f"BEST BITE · {p_lbl.upper()}" if idx == 0 else p_lbl.upper()
+                        b_win = clean_text(w.get("biteWindow") or "")
+                        d_win = clean_text(w.get("dockWindow") or "")
+                        sl_lbl = clean_text(w.get("slackTurnLabel") or (f"Slack {w.get('slackClock')}" if w.get("slackClock") else ""))
+                        meta_parts = [
+                            f"Launch–Haul {d_win}" if d_win else "",
+                            f"Tide {clean_text(w.get('tideRangeDisplay'))}" if w.get("tideRangeDisplay") else "",
+                            clean_text(w.get("windKtDisplay")),
+                            clean_text(w.get("currentSummary")),
+                        ]
+                        meta_line = " · ".join(x for x in meta_parts if x)
+                        why_w = clean_text((w.get("weatherBreakdown") or {}).get("whyExplanation") or w.get("seaStateSummary") or "")
+                        why_w_html = f'<div class="bite-card-why">{esc(why_w)}</div>' if why_w else ""
+                        bw_cards.append(f"""
+                        <div class="bite-card{c_extra}">
+                          <div class="bite-card-top">
+                            <span class="bite-card-kicker">{esc(kicker_txt)}</span>
+                            <span class="{w_pcls}">{esc(w_badge)}</span>
+                          </div>
+                          <div class="bite-card-main mono">Bite {esc(b_win or d_win)}</div>
+                          <div class="bite-card-slack">{esc(sl_lbl)}</div>
+                          <div class="bite-card-meta">{esc(meta_line)}</div>
+                          {why_w_html}
+                        </div>
+                        """)
+                    bite_windows_section = f"""
+                    <section class="panel">
+                      <div class="panel-head">
+                        <h2>Today's Bite &amp; Launch Windows ({esc(day_label)})</h2>
+                        <span class="panel-note">1h Before &middot; Slack Turn &middot; 1h After</span>
+                      </div>
+                      <div class="bite-grid">{''.join(bw_cards)}</div>
+                    </section>
+                    """
 
             spot_photo_html = ""
             if sid == "don-armeni-ramp":
@@ -2390,8 +2551,10 @@ def build_all():
 
             # App-matched "Why <Badge>" condition summary banner
             if fishery == "salmon":
+                sw0 = (s.get("salmonWindows") or [{}])[0]
                 why_detail = clean_text(
-                    s.get("windVsCurrentSummary")
+                    (sw0.get("weatherBreakdown") or {}).get("whyExplanation")
+                    or s.get("windVsCurrentSummary")
                     or f"{clean_text(s.get('windKtDisplay') or s.get('windDisplay'))} ({clean_text(s.get('shelterBadge'))}), {clean_text(s.get('windowDetailLabel'))}"
                 )
             elif fishery == "rivers":
@@ -2445,6 +2608,8 @@ def build_all():
                 <div class="inst-s">{esc(stat4[2])}</div>
               </div>
             </section>
+
+            {bite_windows_section}
 
             {chart_section}
 
@@ -2509,12 +2674,25 @@ def build_all():
             def render_home_ramp_card(r):
                 ma_short = clean_text(r.get("regionLabel") or "").replace("Marine Area ", "MA ")
                 badge = clean_text(r.get("ratingBadge") or "Live")
+                sws = r.get("salmonWindows") or []
+                w0 = sws[0] if sws else {}
+                period_lbl = clean_text(w0.get("shortChipLabel") or "Morning").upper()
+                bite_str = ""
+                if w0.get("biteWindow"):
+                    bite_str = f"Bite {clean_text(w0.get('biteWindow'))}"
+                    if w0.get("slackClock"):
+                        bite_str += f" · Slack {clean_text(w0.get('slackClock'))}"
+                elif r.get("windowSubLabel"):
+                    bite_str = clean_text(r.get("windowSubLabel"))
+                tide_rng = clean_text(r.get("peakHighDisplay") or w0.get("tideRangeDisplay") or "")
                 wline = " · ".join(
                     x for x in [
+                        f"Tide {tide_rng}" if tide_rng else "",
                         clean_text(r.get("windKtDisplay") or r.get("windDisplay")),
                         clean_text(r.get("shelterBadge")),
                     ] if x
                 )
+                bite_html = f'\n              <div class="app-window-bite">{esc(bite_str)}</div>' if bite_str else ""
                 return f"""          <a class="app-spot-card" href="/ramps/{esc(r['id'])}/">
             <div class="app-card-head">
               <div class="app-card-name-row">
@@ -2524,10 +2702,10 @@ def build_all():
             </div>
             <div class="app-window-box">
               <div class="app-window-top">
-                <span class="app-window-kicker">BEST LAUNCH &middot; SLACK</span>
+                <span class="app-window-kicker">BEST BITE &middot; {esc(period_lbl)}</span>
                 <span class="{pill_class(badge)}">{esc(badge)}</span>
               </div>
-              <div class="app-window-time mono">{esc(clean_text(r.get('bestWindow')))}</div>
+              <div class="app-window-time mono">{esc(clean_text(r.get('bestWindow')))}</div>{bite_html}
               <div class="app-window-sub">{esc(wline)}</div>
             </div>
             <div class="app-card-foot">

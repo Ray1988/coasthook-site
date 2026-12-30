@@ -656,10 +656,82 @@ table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
   color: var(--text);
   letter-spacing: -0.3px;
 }
+.window-bite {
+  font-size: 12.8px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
 .window-sub {
-  font-size: 12.5px;
+  font-size: 12.2px;
   color: var(--muted);
   margin-top: 3px;
+}
+.bite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+.bite-card {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.bite-card.is-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+.bite-card.is-bad {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(248, 113, 113, 0.38);
+}
+.bite-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bite-card-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.bite-card-main {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.bite-card-slack {
+  font-size: 13.2px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
+.bite-card-meta {
+  font-size: 12.6px;
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.45;
+}
+.bite-card-why {
+  font-size: 12.5px;
+  color: #CBD5E1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  line-height: 1.45;
+}
+.td-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.8px;
+  color: #BAE6FD;
+  margin-top: 2px;
 }
 .river-row {
   display: flex;
@@ -814,9 +886,9 @@ footer {
                 <h1>Cornet Bay Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Cornet Bay Boat Launch in Deception Pass (WDFW Area 8-1).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 30, 8:34 AM PT<br/>Wed 12/30</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 30, 8:39 AM PT<br/>Wed 12/30</div>
             </section>
-            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Calm water · light current</div>
+            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Light 5 kt ESE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
@@ -840,6 +912,38 @@ footer {
                 <div class="inst-s">Discover Pass · Extreme Deception Pass tidal current rip</div>
               </div>
             </section>
+
+            
+                    <section class="panel">
+                      <div class="panel-head">
+                        <h2>Today's Bite &amp; Launch Windows (Wed 12/30)</h2>
+                        <span class="panel-note">1h Before &middot; Slack Turn &middot; 1h After</span>
+                      </div>
+                      <div class="bite-grid">
+                        <div class="bite-card">
+                          <div class="bite-card-top">
+                            <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
+                            <span class="pill">98 GLASS LAUNCH</span>
+                          </div>
+                          <div class="bite-card-main mono">Bite 6:55a–9:31a</div>
+                          <div class="bite-card-slack">Slack 8:01a (Ebb → Flood)</div>
+                          <div class="bite-card-meta">Launch–Haul 6:35a–9:51a · Tide +6.2 → +11.1 ft · 5–9 kt ESE · Window max 1.5 kt Flood</div>
+                          <div class="bite-card-why">Light 5 kt ESE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
+                        </div>
+                        
+                        <div class="bite-card is-bad">
+                          <div class="bite-card-top">
+                            <span class="bite-card-kicker">AFTERNOON WINDOW</span>
+                            <span class="pill pill-red">38 STEEP CHOP</span>
+                          </div>
+                          <div class="bite-card-main mono">Bite 1:04p–4:04p</div>
+                          <div class="bite-card-slack">Slack 2:34p (Flood → Ebb)</div>
+                          <div class="bite-card-meta">Launch–Haul 12:44p–4:24p · Tide +8.9 → +3.3 ft · 11–32 kt SSE · Window max 1.4 kt Ebb</div>
+                          <div class="bite-card-why">11 kt SSE (32 kt gusts) blows directly against a 1.4 kt Ebb tide, standing up steep square opposing chop.</div>
+                        </div>
+                        </div>
+                    </section>
+                    
 
             
                 <section class="panel">
@@ -878,14 +982,14 @@ footer {
                       <thead>
                         <tr>
                           <th>Day</th>
-                          <th>Best Window</th>
+                          <th>Launch &amp; Bite Window</th>
                           <th>Launch → Haul Tide</th>
                           <th>Marine Wind &amp; Shelter</th>
                           <th>Rating</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Wed 12/30 · Today</td><td class="td-mono">6:35a–9:51a</td><td class="td-mono">+6.2 → +11.1 ft</td><td>5–9 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Thu 12/31 · Tomorrow</td><td class="td-mono">1:39p–5:02p</td><td class="td-mono">+8.2 → +2.3 ft</td><td>7–12 kt SE · Wind-Protected Ramp</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">8:02a–11:42a</td><td class="td-mono">+7.5 → +10.4 ft</td><td>5–9 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">8:52a–12:32p</td><td class="td-mono">+8.0 → +10.0 ft</td><td>3–6 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">9:40a–1:20p</td><td class="td-mono">+8.1 → +9.6 ft</td><td>13–20 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:35a–8:50a</td><td class="td-mono">+9.4 → +8.2 ft</td><td>11–16 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">6:35a–9:45a</td><td class="td-mono">+10.2 → +8.1 ft</td><td>13–20 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr>
+                        <tr><td class="td-day">Wed 12/30 · Today</td><td class="td-mono">6:35a–9:51a<span class="td-sub">Bite 6:55a–9:31a · Slack 8:01a</span></td><td class="td-mono">+6.2 → +11.1 ft</td><td>5–9 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Thu 12/31 · Tomorrow</td><td class="td-mono">1:39p–5:02p<span class="td-sub">Bite 7:30a–10:30a · Slack 9:00a</span></td><td class="td-mono">+8.2 → +2.3 ft</td><td>7–12 kt SE · Wind-Protected Ramp</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Fri 1/1</td><td class="td-mono">8:02a–11:42a<span class="td-sub">Bite 8:22a–11:22a · Slack 9:52a</span></td><td class="td-mono">+7.5 → +10.4 ft</td><td>5–9 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">8:52a–12:32p<span class="td-sub">Bite 9:12a–12:12p · Slack 10:42a</span></td><td class="td-mono">+8.0 → +10.0 ft</td><td>3–6 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">9:40a–1:20p<span class="td-sub">Bite 10:00a–1:00p · Slack 11:30a</span></td><td class="td-mono">+8.1 → +9.6 ft</td><td>13–20 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:35a–8:50a<span class="td-sub">Bite 6:55a–8:30a · Slack 7:00a</span></td><td class="td-mono">+9.4 → +8.2 ft</td><td>11–16 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">6:35a–9:45a<span class="td-sub">Bite 6:55a–9:25a · Slack 7:55a</span></td><td class="td-mono">+10.2 → +8.1 ft</td><td>13–20 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -964,7 +1068,15 @@ footer {
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        set("live-tide", s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : (s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : ""));
+        var tideVal = "";
+        if ("salmon" === "squid") {
+          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
+        } else if ("salmon" === "salmon") {
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
+        } else {
+          tideVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
+        }
+        set("live-tide", tideVal);
         set("live-status", s.ratingBadge || s.windowSubLabel);
         var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);

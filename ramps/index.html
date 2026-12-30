@@ -803,10 +803,82 @@ table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
   color: var(--text);
   letter-spacing: -0.3px;
 }
+.window-bite {
+  font-size: 12.8px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
 .window-sub {
-  font-size: 12.5px;
+  font-size: 12.2px;
   color: var(--muted);
   margin-top: 3px;
+}
+.bite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+.bite-card {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.bite-card.is-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+.bite-card.is-bad {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(248, 113, 113, 0.38);
+}
+.bite-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bite-card-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.bite-card-main {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.bite-card-slack {
+  font-size: 13.2px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
+.bite-card-meta {
+  font-size: 12.6px;
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.45;
+}
+.bite-card-why {
+  font-size: 12.5px;
+  color: #CBD5E1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  line-height: 1.45;
+}
+.td-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.8px;
+  color: #BAE6FD;
+  margin-top: 2px;
 }
 .river-row {
   display: flex;
@@ -961,7 +1033,7 @@ footer {
             <h1>Puget Sound &amp; Strait Boat Ramps</h1>
             <p class="lede">Morning launch wind (kt), wind-against-current chop checks, launch-to-haul ramp tide heights, and slack-water salmon windows across 32 Washington launches from Neah Bay to Olympia.</p>
           </div>
-          <div class="stamp">Updated Dec 30, 8:34 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
+          <div class="stamp">Updated Dec 30, 8:39 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
         
         <figure class="field-photo">
@@ -990,11 +1062,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">98 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">6:35a–9:51a</div>
-                  <div class="window-sub">5–9 kt ESE · Glass Water</div>
+                  <div class="window-bite">Bite 6:55a–9:31a · Slack 8:01a</div>
+                  <div class="window-sub">Tide +6.2 → +11.1 ft · 5–9 kt ESE · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1013,11 +1086,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">98 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:45a–11:15a</div>
-                  <div class="window-sub">4–11 kt E · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 8:00a–11:00a · Slack 9:30a</div>
+                  <div class="window-sub">Tide +9.8 → +11.3 ft · 4–11 kt E · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1036,11 +1110,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">98 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">6:57a–10:27a</div>
-                  <div class="window-sub">2–8 kt E · Glass Water</div>
+                  <div class="window-bite">Bite 7:12a–10:12a · Slack 8:42a</div>
+                  <div class="window-sub">Tide +8.5 → +12.4 ft · 2–8 kt E · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1059,11 +1134,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">98 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:42a–11:22a</div>
-                  <div class="window-sub">4–9 kt ENE · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 8:02a–11:02a · Slack 9:32a</div>
+                  <div class="window-sub">Tide +10.1 → +11.6 ft · 4–9 kt ENE · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1082,11 +1158,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">98 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:27a–10:57a</div>
-                  <div class="window-sub">2–9 kt N · Glass Water</div>
+                  <div class="window-bite">Bite 7:42a–10:42a · Slack 9:12a</div>
+                  <div class="window-sub">Tide +9.8 → +12.1 ft · 2–9 kt N · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1105,11 +1182,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">98 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:09a–10:39a</div>
-                  <div class="window-sub">4–9 kt NE · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 7:24a–10:24a · Slack 8:54a</div>
+                  <div class="window-sub">Tide +9.0 → +12.6 ft · 4–9 kt NE · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1128,11 +1206,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">9:09a–1:09p</div>
-                  <div class="window-sub">5–13 kt ENE · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 9:39a–12:39p · Slack 11:09a</div>
+                  <div class="window-sub">Tide +9.0 → +6.9 ft · 5–13 kt ENE · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1151,11 +1230,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:41a–12:31p</div>
-                  <div class="window-sub">4–11 kt E · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 9:06a–12:06p · Slack 10:36a</div>
+                  <div class="window-sub">Tide +11.1 → +9.3 ft · 4–11 kt E · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1174,11 +1254,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">9:27a–12:57p</div>
-                  <div class="window-sub">4–13 kt E · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 9:42a–12:42p · Slack 11:12a</div>
+                  <div class="window-sub">Tide +11.7 → +8.5 ft · 4–13 kt E · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1197,11 +1278,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:59a–11:39a</div>
-                  <div class="window-sub">2–9 kt E · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 8:19a–11:19a · Slack 9:49a</div>
+                  <div class="window-sub">Tide +9.8 ft · 2–9 kt E · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1220,11 +1302,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">9:03a–12:33p</div>
-                  <div class="window-sub">4–11 kt ENE · Glass Water</div>
+                  <div class="window-bite">Bite 9:18a–12:18p · Slack 10:48a</div>
+                  <div class="window-sub">Tide +12.1 → +9.7 ft · 4–11 kt ENE · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1243,11 +1326,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">9:12a–12:42p</div>
-                  <div class="window-sub">4–11 kt NE · Glass Water</div>
+                  <div class="window-bite">Bite 9:27a–12:27p · Slack 10:57a</div>
+                  <div class="window-sub">Tide +12.4 → +9.7 ft · 4–11 kt NE · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1266,11 +1350,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">96 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">9:10a–12:40p</div>
-                  <div class="window-sub">4–12 kt NE · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 9:25a–12:25p · Slack 10:55a</div>
+                  <div class="window-sub">Tide +13.0 → +11.4 ft · 4–12 kt NE · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1289,11 +1374,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">92 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:40a–12:20p</div>
-                  <div class="window-sub">2–9 kt N · Glass Water</div>
+                  <div class="window-bite">Bite 9:00a–12:00p · Slack 10:30a</div>
+                  <div class="window-sub">Tide +11.8 → +10.6 ft · 2–9 kt N · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1312,11 +1398,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">92 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:57a–12:27p</div>
-                  <div class="window-sub">3–9 kt NNE · Glass Water</div>
+                  <div class="window-bite">Bite 9:12a–12:12p · Slack 10:42a</div>
+                  <div class="window-sub">Tide +12.0 → +9.9 ft · 3–9 kt NNE · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1335,11 +1422,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">88 GLASS LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:22a–12:02p</div>
-                  <div class="window-sub">6–14 kt ENE · Glass Water</div>
+                  <div class="window-bite">Bite 8:42a–11:42a · Slack 10:12a</div>
+                  <div class="window-sub">Tide +12.4 → +14.5 ft · 6–14 kt ENE · Glass Water</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1358,11 +1446,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:57a–11:27a</div>
-                  <div class="window-sub">7–15 kt ESE · Open Fetch</div>
+                  <div class="window-bite">Bite 8:12a–11:12a · Slack 9:42a</div>
+                  <div class="window-sub">Tide +7.2 → +8.1 ft · 7–15 kt ESE · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1381,11 +1470,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:25a–12:05p</div>
-                  <div class="window-sub">5–13 kt E · Open Fetch</div>
+                  <div class="window-bite">Bite 8:45a–11:45a · Slack 10:15a</div>
+                  <div class="window-sub">Tide +8.5 → +7.6 ft · 5–13 kt E · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1404,11 +1494,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:27a–11:57a</div>
-                  <div class="window-sub">7–13 kt E · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 8:42a–11:42a · Slack 10:12a</div>
+                  <div class="window-sub">Tide +8.3 → +7.5 ft · 7–13 kt E · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1427,11 +1518,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:11a–11:41a</div>
-                  <div class="window-sub">8–16 kt ESE · Open Fetch</div>
+                  <div class="window-bite">Bite 8:26a–11:26a · Slack 9:56a</div>
+                  <div class="window-sub">Tide +9.0 → +7.8 ft · 8–16 kt ESE · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1450,11 +1542,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:54a–12:24p</div>
-                  <div class="window-sub">5–15 kt SE · Wind-Protected Ramp</div>
+                  <div class="window-bite">Bite 9:09a–12:09p · Slack 10:39a</div>
+                  <div class="window-sub">Tide +11.8 → +10.0 ft · 5–15 kt SE · Wind-Protected Ramp</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1473,11 +1566,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">8:06a–11:46a</div>
-                  <div class="window-sub">7–16 kt SE · Open Fetch</div>
+                  <div class="window-bite">Bite 8:26a–11:26a · Slack 9:56a</div>
+                  <div class="window-sub">Tide +8.9 → +7.7 ft · 7–16 kt SE · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1496,11 +1590,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">7:27a–10:57a</div>
-                  <div class="window-sub">8–15 kt NNE · Open Fetch</div>
+                  <div class="window-bite">Bite 7:42a–10:42a · Slack 9:12a</div>
+                  <div class="window-sub">Tide +10.5 → +12.2 ft · 8–15 kt NNE · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1519,11 +1614,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill">76 CALM LAUNCH</span>
                   </div>
                   <div class="window-main mono">9:01a–12:31p</div>
-                  <div class="window-sub">5–14 kt NE · Open Fetch</div>
+                  <div class="window-bite">Bite 9:16a–12:16p · Slack 10:46a</div>
+                  <div class="window-sub">Tide +13.9 → +13.4 ft · 5–14 kt NE · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1542,11 +1638,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">59 MODERATE CHOP</span>
                   </div>
                   <div class="window-main mono">7:34a–11:14a</div>
-                  <div class="window-sub">7–20 kt ESE · Open Fetch</div>
+                  <div class="window-bite">Bite 7:54a–10:54a · Slack 9:24a</div>
+                  <div class="window-sub">Tide +7.5 → +5.7 ft · 7–20 kt ESE · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1565,11 +1662,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">55 MODERATE CHOP</span>
                   </div>
                   <div class="window-main mono">7:32a–11:22a</div>
-                  <div class="window-sub">7–19 kt E · Open Fetch</div>
+                  <div class="window-bite">Bite 7:57a–10:57a · Slack 9:27a</div>
+                  <div class="window-sub">Tide +8.3 → +7.2 ft · 7–19 kt E · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1588,11 +1686,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; AFTERNOON</span>
                     <span class="pill pill-amber">55 MODERATE CHOP</span>
                   </div>
                   <div class="window-main mono">10:51a–2:21p</div>
-                  <div class="window-sub">5–18 kt S · Open Fetch</div>
+                  <div class="window-bite">Bite 11:06a–2:06p · Slack 12:36p</div>
+                  <div class="window-sub">Tide +12.5 → +6.1 ft · 5–18 kt S · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1611,11 +1710,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">55 MODERATE CHOP</span>
                   </div>
                   <div class="window-main mono">9:22a–1:02p</div>
-                  <div class="window-sub">5–18 kt S · Open Fetch</div>
+                  <div class="window-bite">Bite 9:42a–12:42p · Slack 11:12a</div>
+                  <div class="window-sub">Tide +11.8 → +9.6 ft · 5–18 kt S · Open Fetch</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1634,11 +1734,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">48 STEEP CHOP</span>
                   </div>
                   <div class="window-main mono">7:19a–10:59a</div>
-                  <div class="window-sub">12–29 kt E · Wind-vs-Tide Chop</div>
+                  <div class="window-bite">Bite 7:39a–10:39a · Slack 9:09a</div>
+                  <div class="window-sub">Tide +7.4 → +3.4 ft · 12–29 kt E · Wind-vs-Tide Chop</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1657,11 +1758,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">48 STEEP CHOP</span>
                   </div>
                   <div class="window-main mono">9:43a–1:23p</div>
-                  <div class="window-sub">6–22 kt SSE · Wind-vs-Tide Chop</div>
+                  <div class="window-bite">Bite 10:03a–1:03p · Slack 11:33a</div>
+                  <div class="window-sub">Tide +12.4 → +8.1 ft · 6–22 kt SSE · Wind-vs-Tide Chop</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1680,11 +1782,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">48 STEEP CHOP</span>
                   </div>
                   <div class="window-main mono">7:34a–11:14a</div>
-                  <div class="window-sub">10–22 kt E · Wind-vs-Tide Chop</div>
+                  <div class="window-bite">Bite 7:54a–10:54a · Slack 9:24a</div>
+                  <div class="window-sub">Tide +7.5 → +5.7 ft · 10–22 kt E · Wind-vs-Tide Chop</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1703,11 +1806,12 @@ footer {
                 </div>
                 <div class="window-box">
                   <div class="window-box-top">
-                    <span class="window-kicker">BEST LAUNCH &middot; SLACK</span>
+                    <span class="window-kicker">BEST BITE &middot; MORNING</span>
                     <span class="pill pill-amber">45 STEEP CHOP</span>
                   </div>
                   <div class="window-main mono">7:24a–10:54a</div>
-                  <div class="window-sub">15–28 kt E · Wind-vs-Tide Chop</div>
+                  <div class="window-bite">Bite 7:39a–10:39a · Slack 9:09a</div>
+                  <div class="window-sub">Tide +7.4 → +4.0 ft · 15–28 kt E · Wind-vs-Tide Chop</div>
                 </div>
               </div>
               <div class="hub-metrics">

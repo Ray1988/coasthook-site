@@ -144,7 +144,7 @@
         <a href="/" class="back-link">&larr; Back to Home</a>
         
         <h1>Privacy Policy</h1>
-        <div class="last-updated">Last updated: December 29, 2026</div>
+        <div class="last-updated">Last updated: December 30, 2026</div>
 
         <div class="contact-box">
             <p><strong>Contact Support:</strong> <a href="mailto:support@coasthook.com">support@coasthook.com</a></p>
@@ -154,7 +154,8 @@
 
         <h2>Information We Collect</h2>
         <ul>
-            <li><strong>Account information.</strong> When you sign in (using Google, Apple, or email via Firebase Authentication), we receive your email address (or Apple private relay address) and a unique account identifier. We store a profile you create (handle, display name, and an optional avatar photo).</li>
+            <li><strong>Account &amp; guest session information.</strong> You can use CoastHook in Guest Mode without creating an account; in Guest Mode, Firebase Anonymous Authentication assigns a pseudonymous session identifier (alongside a local install identifier) so your deck display preferences and coarse fishing spot preferences stay consistent across sessions. When you sign in (using Google, Apple, or email via Firebase Authentication), we receive your email address (or Apple private relay address) and link or merge your guest fishing preferences into your account. We also store any public profile you create (handle, display name, and an optional avatar photo).</li>
+            <li><strong>Coarse fishing &amp; display preferences.</strong> To personalize your planner defaults and sunlit deck readability, we store coarse, non-GPS usage summaries (such as your primary fishery, top boat ramps/piers/rivers viewed, time-of-day activity buckets, and deck text size setting). Raw GPS coordinates are never stored in your behavior profile.</li>
             <li><strong>Location.</strong> With your permission, we collect your device's GPS location to show local weather, tide, and current conditions, to compute your boat speed and heading, and to tag catch reports you choose to share. If you deny location access, the app uses a default area instead.</li>
             <li><strong>Photos.</strong> Photos you attach to a catch report or set as your avatar are uploaded and stored.</li>
             <li><strong>User content.</strong> Catch reports, captions, comments, likes, saves, follows, and direct messages you send to other anglers.</li>
@@ -186,7 +187,8 @@
         <ul>
             <li>You can revoke location and photo permissions at any time in your device settings.</li>
             <li>You can delete individual catch reports you posted from within the app.</li>
-            <li>To delete your account and all associated data, you can initiate deletion instantly from within the app settings (Profile -> Edit Profile -> Delete Account), or contact us at the email above; we will process email requests within 30 days.</li>
+            <li>In Guest Mode, you can clear your pseudonymous guest fishing preferences, telemetry, and local logbook vault instantly at any time from within the app (Logbook -&gt; Profile &amp; Support -&gt; Reset Guest Data), which permanently purges your server-side guest profile and rotates a fresh guest identifier.</li>
+            <li>To delete a signed-in account and all associated data (including your merged fishing preferences, reports, comments, messages, and profile), you can initiate deletion instantly from within the app settings (Logbook -&gt; Profile &amp; Support -&gt; Edit Profile -&gt; Delete Account), or contact us at the email above; we will process email requests within 30 days.</li>
         </ul>
 
         <h2>Children</h2>

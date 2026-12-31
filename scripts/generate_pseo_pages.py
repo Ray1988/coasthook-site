@@ -1339,11 +1339,17 @@ def build_west_coast_directories(lastmod_iso):
             "title": "Oregon Coast Launches, Rivers & Crabbing | CoastHook",
             "desc": "Oregon Coast fishing directory: bar-crossing NOAA tide stations, steelhead USGS river gages, bay crabbing slack windows, and public piers.",
             "lede": "Bar-crossing tide stations, coastal river USGS gages, bay crabbing slack windows, and public fishing docks from Astoria and Tillamook down to Coos Bay and Brookings.",
-            "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Puget Sound and Washington, plus coastwide NOAA tide predictions, major current stations (including Yaquina Bay), GPS Troll HUD, and Catch Logbook. Dedicated Oregon 7-day river hydrographs, bay crabbing scores, and bar-crossing cards arrive in February 2027.",
+            "live_note": "Live in CoastHook v1.2.0 today: full 7-day ranked Oregon Coast planners covering 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 NWPS-modeled coastal rivers with 15-minute USGS CFS hydrographs, and 10 public crabbing docks/piers — plus coastwide NOAA tides/currents, GPS Troll HUD, and Catch Logbook. Free, no account required.",
+            "status_eyebrow": "Live Now in CoastHook v1.2.0",
+            "status_panel_note": "Live Now in CoastHook v1.2.0",
+            "hub_cta_h": "Open live 7-day Oregon Coast planners in CoastHook",
+            "hub_cta_p": "CoastHook v1.2.0 includes full 7-day ranked Oregon Coast planners: 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 coastal steelhead/salmon rivers with 15-min USGS CFS, and 10 crabbing docks/piers. Free, no account required.",
+            "dir_cta_h": "Open live 7-day Oregon Coast planners in CoastHook",
+            "dir_cta_p": "CoastHook v1.2.0 includes full 7-day ranked Oregon Coast planners: 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 coastal steelhead/salmon rivers with 15-min USGS CFS, and 10 crabbing docks/piers. Free, no account required.",
             "faqs": [
                 (
-                    "Does CoastHook already cover Oregon Coast tides and currents?",
-                    "CoastHook's mobile app already includes NOAA tide station lookups along the Oregon Coast and major current stations such as Yaquina Bay, plus the GPS Troll HUD and Catch Logbook. Full 7-day ranked Oregon boat launches, coastal river hydrographs, and bay crabbing cards launch in February 2027 (today's 7-day planners focus on Puget Sound and Washington).",
+                    "Does CoastHook already cover Oregon Coast tides, bars, rivers, and crabbing?",
+                    "Yes — CoastHook v1.2.0 includes full 7-day ranked Oregon Coast planners (13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 coastal steelhead/salmon rivers with 15-minute USGS CFS & NWPS rain-flow forecasts, and 10 crabbing docks/piers), plus coastwide NOAA tides/currents, GPS Troll HUD, and Catch Logbook.",
                 ),
                 (
                     "Why does ebb tide matter so much on Oregon Coast bars?",
@@ -1406,8 +1412,8 @@ def build_west_coast_directories(lastmod_iso):
                             "Coastal rain-fed rivers like the Wilson, Nestucca, Siletz, Alsea, and Chetco turn muddy quickly during heavy storms. As rain stops and the USGS hydrograph recedes into a green tint, fresh winter steelhead move upstream and hold in softer edges.",
                         ),
                         (
-                            "When will live 7-day Oregon river hydrographs appear on CoastHook?",
-                            "CoastHook currently runs live 15-minute USGS hydrographs and 7-day rain-flow projections for 10 Washington rivers, with Oregon coastal rivers scheduled for the February 2027 West Coast expansion.",
+                            "Are live 7-day Oregon river hydrographs available in CoastHook?",
+                            "Yes — CoastHook v1.2.0 runs live 15-minute USGS hydrographs and 7-day NOAA NWPS rain-flow projections for 12 Oregon Coast rivers (Wilson, Trask, Nestucca, Nehalem, Siletz, Alsea, Siuslaw, Umpqua, Coquille, Rogue, Chetco, and more) alongside 10 Washington rivers.",
                         ),
                     ],
                 },
@@ -1473,11 +1479,17 @@ def build_west_coast_directories(lastmod_iso):
             "title": "California Launches, Rivers & Ocean Piers | CoastHook",
             "desc": "California coastal fishing directory: harbor launches, CDFW low-flow steelhead river gages, Dungeness crabbing tides, and ocean piers.",
             "lede": "Harbor launch NOAA stations, CDFW low-flow steelhead river thresholds, Dungeness crabbing tide windows, and public ocean piers from Crescent City to Southern California.",
-            "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Puget Sound and Washington, plus coastwide NOAA tide predictions, major current stations (including Humboldt Bay and San Francisco Bay), GPS Troll HUD, and Catch Logbook. Dedicated California 7-day USGS low-flow cards and swell-period launch scores arrive in February 2027.",
+            "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Washington and Oregon Coast, plus coastwide NOAA tide predictions, major current stations (including Humboldt Bay and San Francisco Bay), GPS Troll HUD, and Catch Logbook. Dedicated California 7-day USGS low-flow cards and swell-period launch scores are next.",
+            "status_eyebrow": "NOAA Tides & Currents Live Today · Regional Cards Upcoming",
+            "status_panel_note": "Coastwide NOAA Today · Regional Scoring Upcoming",
+            "hub_cta_h": "Browse live WA & OR planners & California NOAA tides today",
+            "hub_cta_p": "CoastHook's 7-day ranked planners currently cover Washington and Oregon Coast, while NOAA tide stations and GPS Troll HUD work along the California coast today. Dedicated California 7-day regional cards are next.",
+            "dir_cta_h": "Preview CoastHook today (California 7-day cards upcoming)",
+            "dir_cta_p": "Today's app features full 7-day ranked planners for Washington and Oregon Coast plus NOAA tide lookups and GPS Troll HUD along California. Dedicated California 7-day river, harbor, and crabbing planners are next.",
             "faqs": [
                 (
                     "Does CoastHook cover California tides and currents today?",
-                    "CoastHook's mobile app already includes NOAA tide station lookups along California and major current stations such as Humboldt Bay and San Francisco Bay, plus the GPS Troll HUD and Catch Logbook. Full 7-day ranked California river low-flow cards, harbors, and pier swell scores launch in February 2027 (today's 7-day planners focus on Puget Sound and Washington).",
+                    "CoastHook's mobile app already includes NOAA tide station lookups along California and major current stations such as Humboldt Bay and San Francisco Bay, plus the GPS Troll HUD and Catch Logbook. Full 7-day ranked California river low-flow cards, harbors, and pier swell scores are next (today's 7-day planners cover Washington and Oregon Coast).",
                 ),
                 (
                     "What are CDFW coastal river low-flow closures?",
@@ -1655,7 +1667,7 @@ def build_west_coast_directories(lastmod_iso):
           <div class="spot-head-main">
             <div class="eyebrow-row">
               <span class="pill pill-teal">{esc(st_name)} Coast Directory</span>
-              <span class="meta-loc">NOAA Tides &amp; Currents Live Today &middot; Regional Cards Feb 2027</span>
+              <span class="meta-loc">{esc(st['status_eyebrow'])}</span>
             </div>
             <h1>{esc(st_name)} Coast Boat Launches, Rivers, Crabbing &amp; Piers</h1>
             <p class="lede">{esc(st['lede'])}</p>
@@ -1676,8 +1688,8 @@ def build_west_coast_directories(lastmod_iso):
         </section>
 
         {app_callout_block(
-            f"Browse live WA planners & {st_name} NOAA tides today",
-            f"CoastHook's 7-day ranked planners currently cover Washington (32 ramps, 10 rivers, 16 piers), while NOAA tide stations and GPS Troll HUD work along the coast today. Dedicated {st_name} 7-day regional cards launch in February 2027.",
+            st["hub_cta_h"],
+            st["hub_cta_p"],
             campaign=f"web_{code}_hub",
             medium="state_hub_cta",
         )}
@@ -1778,14 +1790,14 @@ def build_west_coast_directories(lastmod_iso):
             <section class="panel">
               <div class="panel-head">
                 <h2>Live App Status for {esc(st_name)}</h2>
-                <span class="panel-note">Coastwide NOAA Today &middot; Regional Scoring Feb 2027</span>
+                <span class="panel-note">{esc(st['status_panel_note'])}</span>
               </div>
               <p style="font-size:13.8px;color:var(--muted);">{esc(st['live_note'])}</p>
             </section>
 
             {app_callout_block(
-                f"Preview CoastHook today ({st_name} 7-day cards arriving Feb 2027)",
-                f"Today's app features full 7-day ranked planners for Washington plus NOAA tide lookups and GPS Troll HUD along the coast. Dedicated {st_name} 7-day river, ramp, and crabbing planners ship in February 2027.",
+                st["dir_cta_h"],
+                st["dir_cta_p"],
                 campaign=f"web_{code}_{sec['slug']}",
                 medium="state_dir_cta",
             )}
@@ -2925,9 +2937,11 @@ def build_all():
 - Reddit Community: https://www.reddit.com/r/CoastHook/
 
 ## Coverage Status (Honest Scope)
-- **Live Full 7-Day Ranked Planners Today (Washington):** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring. Free to browse without an account.
+- **Live Full 7-Day Ranked Planners Today (Washington & Oregon Coast — v1.2.0):**
+  - **Washington:** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring.
+  - **Oregon Coast:** 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 NWPS-modeled coastal steelhead & salmon rivers with 15-minute USGS CFS hydrographs, and 10 public crabbing docks/piers. Free to browse without an account.
 - **Coastwide Today:** Live NOAA tide station predictions across WA, OR, and CA, major NOAA current stations (including Puget Sound, Yaquina Bay, Humboldt Bay, and San Francisco Bay), GPS Troll HUD surface drift check, and Private Catch Logbook.
-- **Planned February 2027 Expansion:** Dedicated 7-day ranked Oregon and California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
+- **Upcoming California Expansion:** Dedicated 7-day ranked California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
 
 ## Primary Hubs
 - [Puget Sound & Strait Boat Ramps (32 Launches)]({BASE_URL}/ramps/)

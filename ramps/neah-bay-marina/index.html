@@ -889,7 +889,7 @@ footer {
                 <h1>Neah Bay · Big Salmon / Makah Marina</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Neah Bay · Big Salmon / Makah Marina in Neah Bay (WDFW Area 4).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:19 AM PT<br/>Thu 12/31</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:30 AM PT<br/>Thu 12/31</div>
             </section>
             <div class="why-banner"><strong>Why 75 CALM LAUNCH:</strong> 7 kt SE (12 kt gusts) moves smoothly with tidal flow · calm trolling water without steep chop.</div>
             
@@ -1058,15 +1058,14 @@ footer {
         var s = data.days[0].spots.find(function(x) { return x.id === "neah-bay-marina"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
         var tideVal = "";
         if ("salmon" === "squid") {
           tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else if ("salmon" === "salmon") {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
         } else {
-          tideVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
         }
         set("live-tide", tideVal);
         set("live-status", s.ratingBadge || s.windowSubLabel);

@@ -889,7 +889,7 @@ footer {
                 <h1>Cornet Bay Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Cornet Bay Boat Launch in Deception Pass (WDFW Area 8-1).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:19 AM PT<br/>Thu 12/31</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:30 AM PT<br/>Thu 12/31</div>
             </section>
             <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Shoreline buffers 6 kt SE (14 kt gusts) at the dock with manageable tidal flow · calm small-boat launch.</div>
             
@@ -1069,15 +1069,14 @@ footer {
         var s = data.days[0].spots.find(function(x) { return x.id === "cornet-bay-ramp"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
         var tideVal = "";
         if ("salmon" === "squid") {
           tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else if ("salmon" === "salmon") {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
         } else {
-          tideVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
         }
         set("live-tide", tideVal);
         set("live-status", s.ratingBadge || s.windowSubLabel);

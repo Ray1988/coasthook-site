@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6785412778, app-argument=https://coasthook.com/or/ramps/or-charleston-coos/" />
+  <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
+  <title>Charleston Marina Tides &amp; Wind | CoastHook OR</title>
+  <meta name="description" content="Live NOAA tides, wind chop &amp; 7-day launch windows for Charleston Marina (South Coast, OR). Today: 60 MODERATE CHOP." />
+  <link rel="canonical" href="https://coasthook.com/or/ramps/or-charleston-coos/" />
+  <meta property="og:site_name" content="CoastHook" />
+  <meta property="og:title" content="Charleston Marina Tides &amp; Wind | CoastHook OR" />
+  <meta property="og:description" content="Live NOAA tides, wind chop &amp; 7-day launch windows for Charleston Marina (South Coast, OR). Today: 60 MODERATE CHOP." />
+  <meta property="og:url" content="https://coasthook.com/or/ramps/or-charleston-coos/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Charleston Marina Tides &amp; Wind | CoastHook OR" />
+  <meta name="twitter:description" content="Live NOAA tides, wind chop &amp; 7-day launch windows for Charleston Marina (South Coast, OR). Today: 60 MODERATE CHOP." />
+  <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CoastHook",
+          "item": "https://coasthook.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oregon",
+          "item": "https://coasthook.com/or/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Oregon Boat Launches",
+          "item": "https://coasthook.com/or/ramps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Charleston Marina",
+          "item": "https://coasthook.com/or/ramps/or-charleston-coos/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are today's launch conditions at Charleston Marina?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Current status is 60 MODERATE CHOP with 10\u201317 kt SSE wind and +1.8 \u2192 +4.2 ft tide swing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does CoastHook get Charleston Marina tide and wind data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <style>
+:root {
+  --bg: #0A1220;
+  --bg-elev: #131E30;
+  --panel: #131E30;
+  --panel-alt: #0C1626;
+  --recessed: #0F233A;
+  --recessed-line: rgba(56, 189, 248, 0.36);
+  --line: #22334D;
+  --line-soft: #18263B;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --dim: #64748B;
+  --sky: #38BDF8;
+  --blue: #0EA5E9;
+  --blue-deep: #0284C7;
+  --teal: #38BDF8;
+  --teal-soft: rgba(14, 165, 233, 0.14);
+  --green: #34D399;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --amber: #FBBF24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --red: #F87171;
+  --red-soft: rgba(239, 68, 68, 0.14);
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--sans);
+  background:
+    radial-gradient(960px 460px at 14% -8%, rgba(14, 165, 233, 0.17) 0%, transparent 66%),
+    radial-gradient(760px 380px at 88% 4%, rgba(16, 185, 129, 0.08) 0%, transparent 62%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+a { color: var(--sky); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+header {
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(10, 18, 32, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.topbar {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.35px;
+  color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.nav-links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
+.nav-links a.active {
+  background: var(--teal-soft);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--sky);
+}
+.nav-store {
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--line);
+  background: var(--card, #131E30);
+  color: var(--text) !important;
+  font-size: 12.5px;
+  font-weight: 700 !important;
+}
+.nav-store.nav-ios {
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  border-color: transparent;
+  color: #FFFFFF !important;
+}
+.nav-store:hover { border-color: var(--sky); }
+
+.crumb {
+  padding: 20px 0 8px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.crumb a { color: var(--muted); }
+
+.spot-head {
+  padding: 8px 0 22px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.spot-head-main { max-width: 720px; }
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.25px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.52);
+  color: var(--green);
+  background: var(--green-soft);
+  white-space: nowrap;
+}
+.pill-amber {
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-color: rgba(251, 191, 36, 0.52);
+}
+.pill-red {
+  color: var(--red);
+  background: var(--red-soft);
+  border-color: rgba(248, 113, 113, 0.52);
+}
+.pill-teal {
+  color: var(--sky);
+  background: var(--teal-soft);
+  border-color: rgba(56, 189, 248, 0.48);
+}
+.meta-loc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+h1 {
+  font-size: clamp(26px, 4vw, 37px);
+  font-weight: 820;
+  letter-spacing: -0.75px;
+  line-height: 1.12;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.lede {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 690px;
+}
+.stamp {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--dim);
+  text-align: right;
+}
+
+.why-banner {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #D1FAE5;
+  font-size: 13.8px;
+  line-height: 1.5;
+}
+.why-banner strong { color: var(--green); }
+
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 16px;
+}
+@media (max-width: 860px) {
+  .inst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stamp { text-align: left; }
+}
+@media (max-width: 480px) {
+  .inst-grid { grid-template-columns: 1fr; }
+}
+.inst {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.inst-k {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.inst-v {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  line-height: 1.25;
+}
+.inst-v.text-val {
+  font-size: 16px;
+  font-weight: 720;
+}
+.inst-s {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.panel-head h2 {
+  font-size: 17px;
+  font-weight: 760;
+  letter-spacing: -0.25px;
+}
+.panel-note {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.chart-box {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--panel-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 12px 10px 6px;
+}
+.chart-svg {
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+  display: block;
+}
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table.outlook {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 560px;
+}
+table.outlook th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--muted);
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+table.outlook td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+table.outlook tr:last-child td { border-bottom: none; }
+table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+.td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
+.td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+
+.kv-list { list-style: none; }
+.kv-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13.5px;
+}
+.kv-list li:last-child { border-bottom: none; }
+.kv-k { color: var(--muted); flex-shrink: 0; }
+.kv-v { color: var(--text); text-align: right; font-weight: 600; }
+
+.access-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.access-item:last-child { border-bottom: none; }
+.access-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.access-meta { font-family: var(--mono); font-size: 11.5px; color: var(--sky); margin: 2px 0 4px; }
+.access-dir { font-size: 13px; color: var(--muted); }
+
+.app-strip {
+  background: linear-gradient(180deg, rgba(16, 36, 60, 0.96) 0%, rgba(19, 30, 48, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.app-strip-copy { max-width: 590px; }
+.app-strip h2 { font-size: 18px; font-weight: 780; margin-bottom: 5px; }
+.app-strip p { font-size: 13.8px; color: var(--muted); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 720;
+  transition: transform 0.14s, filter 0.14s, border-color 0.14s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost {
+  background: #0F1A2C;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { border-color: var(--sky); }
+
+.qa-item {
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.qa-item:first-of-type { border-top: none; padding-top: 2px; }
+.qa-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+.qa-item p { font-size: 13.8px; color: var(--muted); line-height: 1.55; }
+
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (max-width: 780px) { .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .nearby-grid { grid-template-columns: 1fr; } }
+.near-card {
+  display: block;
+  background: #0F1A2C;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  color: var(--text);
+  transition: border-color 0.14s, transform 0.14s;
+}
+.near-card:hover { border-color: var(--sky); text-decoration: none; transform: translateY(-1px); }
+.near-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.near-name { font-size: 14px; font-weight: 720; color: var(--text); }
+.near-dist { font-family: var(--mono); font-size: 11.5px; color: var(--sky); white-space: nowrap; }
+.near-sub { font-size: 12.2px; color: var(--muted); }
+
+/* App-Style Hub Filter Bar & Interactive Cards */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 4px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.filter-chip:hover { color: var(--text); border-color: var(--sky); }
+.filter-chip.active {
+  background: var(--teal-soft);
+  border-color: var(--sky);
+  color: var(--sky);
+}
+.hub-search {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 7px 14px;
+  min-width: 245px;
+  outline: none;
+}
+.hub-search:focus { border-color: var(--sky); }
+.hub-search::placeholder { color: var(--dim); }
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+  margin: 16px 0 34px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.14s, background 0.15s;
+}
+.hub-card:hover {
+  border-color: var(--sky);
+  background: #17253B;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.hub-card.is-hidden { display: none; }
+.hub-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.hub-card h3 { font-size: 16.5px; font-weight: 760; line-height: 1.25; letter-spacing: -0.2px; }
+.hub-region { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.ma-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.window-box {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 13px;
+  padding: 11px 13px;
+  margin-bottom: 11px;
+}
+.window-box-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.window-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.window-main {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.window-bite {
+  font-size: 12.8px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
+.window-sub {
+  font-size: 12.2px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.bite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+.bite-card {
+  background: var(--recessed);
+  border: 1px solid var(--recessed-line);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.bite-card.is-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+.bite-card.is-bad {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(248, 113, 113, 0.38);
+}
+.bite-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bite-card-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.bite-card-main {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.bite-card-slack {
+  font-size: 13.2px;
+  font-weight: 680;
+  color: #BAE6FD;
+  margin-top: 3px;
+}
+.bite-card-meta {
+  font-size: 12.6px;
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.45;
+}
+.bite-card-why {
+  font-size: 12.5px;
+  color: #CBD5E1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  line-height: 1.45;
+}
+.td-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.8px;
+  color: #BAE6FD;
+  margin-top: 2px;
+}
+.river-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+.river-cfs {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+.river-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.spark-svg { width: 92px; height: 34px; flex-shrink: 0; }
+.hub-metrics {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.2px;
+  color: var(--muted);
+}
+.hub-metrics strong { color: var(--text); font-weight: 680; }
+.details-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--sky);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+footer {
+  border-top: 1px solid var(--line-soft);
+  margin-top: 48px;
+  padding: 26px 0 84px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.foot-links a { color: var(--muted); }
+
+.field-photo {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 18px 0 6px;
+  height: 256px;
+  background: #070E1A;
+}
+@media (max-width: 600px) { .field-photo { height: 195px; } }
+.field-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  display: block;
+}
+.field-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 14px 10px;
+  background: linear-gradient(180deg, rgba(10, 18, 32, 0) 0%, rgba(10, 18, 32, 0.88) 100%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #E2E8F0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mobile-app-bar { display: none; }
+@media (max-width: 720px) {
+  .mobile-app-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(19, 30, 48, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+  }
+  .mab-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mab-left img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+  .mab-title { font-size: 13.5px; font-weight: 760; color: var(--text); line-height: 1.2; }
+  .mab-sub { font-size: 11.5px; color: var(--muted); }
+  .mab-btn {
+    background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 750;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .mab-btn:hover { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/"><img class="brand-icon" src="/assets/coasthook-icon.png" alt="CoastHook app icon" width="32" height="32" />CoastHook</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/ramps/" class="">Boat Ramps</a>
+        <a href="/rivers/" class="">WA Rivers</a>
+        <a href="/piers/" class="">Squid Piers</a>
+        <a href="/or/" class="active">OR</a>
+        <a href="/ca/" class="">CA</a>
+        <a class="nav-store nav-ios" data-store-cta="ios" data-campaign="web_or_ramps_or-charleston-coos_nav" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?pt=129099785&amp;ct=web_or_ramps_or-charleston-coos_nav&amp;mt=8" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" data-store-cta="android" data-campaign="web_or_ramps_or-charleston-coos_nav" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dtop_nav%26utm_campaign%3Dweb_or_ramps_or-charleston-coos_nav" target="_blank" rel="noopener">Android</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+            <div class="crumb"><a href="/">CoastHook</a> / <a href="/or/">Oregon</a> / <a href="/or/ramps/">Oregon Boat Launches</a> / Charleston Marina</div>
+            <section class="spot-head">
+              <div class="spot-head-main">
+                <div class="eyebrow-row">
+                  <span class="pill pill-amber" id="live-status">60 MODERATE CHOP</span>
+                  <span class="meta-loc">South Coast &middot; Coos Bay, OR</span>
+                </div>
+                <h1>Charleston Marina (Coos Bay)</h1>
+                <p class="lede">Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for Charleston Marina (Coos Bay) in South Coast, Oregon.</p>
+              </div>
+              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:30 AM PT<br/>Thu 12/31</div>
+            </section>
+            <section class="inst-grid" aria-label="Current conditions">
+              <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">12:52p–4:22p</div><div class="inst-s">Launch &amp; slack timing</div></div>
+              <div class="inst"><div class="inst-k">Marine Wind</div><div class="inst-v " id="live-wind">10–17 kt SSE</div><div class="inst-s">NWS coastal forecast</div></div>
+              <div class="inst"><div class="inst-k">Tide Swing</div><div class="inst-v " id="live-tide">+1.8 → +4.2 ft</div><div class="inst-s">7:17a</div></div>
+              <div class="inst"><div class="inst-k">Region</div><div class="inst-v text-val">South Coast</div><div class="inst-s">Coos Bay, OR</div></div>
+            </section>
+            <section class="panel"><div class="panel-head"><h2>Today&#x27;s NOAA Tide Curve</h2><span class="panel-note">Official NOAA / USGS</span></div>
+    <div class="chart-box">
+      <svg class="chart-svg" viewBox="0 0 680 175" role="img" aria-label="Hourly NOAA tide height curve">
+        <defs>
+          <linearGradient id="tideGrad-salmon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <line x1="52" y1="129.2" x2="662" y2="129.2" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="133.2" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+1.8ft</text><line x1="52" y1="85.3" x2="662" y2="85.3" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="89.3" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+4.9ft</text><line x1="52" y1="41.3" x2="662" y2="41.3" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="45.3" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+7.9ft</text>
+        <polygon points="52.0,145 52.0,45.6 95.6,41.3 139.1,47.1 182.7,61.5 226.3,80.2 269.9,100.4 313.4,117.7 357.0,127.7 400.6,129.2 444.1,123.4 487.7,111.9 531.3,98.9 574.9,87.4 618.4,78.8 662.0,77.3 662.0,145" fill="url(#tideGrad-salmon)"/>
+        <polyline points="52.0,45.6 95.6,41.3 139.1,47.1 182.7,61.5 226.3,80.2 269.9,100.4 313.4,117.7 357.0,127.7 400.6,129.2 444.1,123.4 487.7,111.9 531.3,98.9 574.9,87.4 618.4,78.8 662.0,77.3" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="95.6" cy="41.3" r="3.8" fill="#38BDF8" stroke="#0A1220" stroke-width="1.5"/><text x="95.6" y="32.3" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="10.5" font-weight="600">+7.9ft</text><circle cx="400.6" cy="129.2" r="3.8" fill="#94A3B8" stroke="#0A1220" stroke-width="1.5"/><text x="400.6" y="142" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10.5" font-weight="600">+1.8ft</text>
+        <text x="52.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">5a</text><text x="139.1" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">7a</text><text x="226.3" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">9a</text><text x="313.4" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">11a</text><text x="400.6" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">1p</text><text x="487.7" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">3p</text><text x="574.9" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">5p</text><text x="662.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">7p</text>
+      </svg>
+    </div>
+    </section>
+            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
+                <tbody><tr><td class="td-day">Thu 12/31 · Today</td><td class="td-mono">12:52p–4:22p<span class="td-sub">Bite 6:47a–8:57a · Slack 7:27a</span></td><td class="td-mono">+1.8 → +4.2 ft</td><td>10–17 kt SSE · Wind-Protected Ramp</td><td><span class="pill pill-amber">60 MODERATE CHOP</span></td></tr><tr><td class="td-day">Fri 1/1 · Tomorrow</td><td class="td-mono">6:32a–9:58a<span class="td-sub">Bite 6:47a–9:43a · Slack 8:13a</span></td><td class="td-mono">+7.9 → +5.0 ft</td><td>7–11 kt S · Wind-Protected Ramp</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">7:18a–10:48a<span class="td-sub">Bite 7:33a–10:33a · Slack 9:03a</span></td><td class="td-mono">+7.9 → +4.9 ft</td><td>5–8 kt SSE · Partially Wind-Protected</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">8:08a–11:38a<span class="td-sub">Bite 8:23a–11:23a · Slack 9:53a</span></td><td class="td-mono">+7.9 → +4.8 ft</td><td>10–17 kt SW · Partially Wind-Protected</td><td><span class="pill">75 CALM LAUNCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">8:56a–12:26p<span class="td-sub">Bite 9:11a–12:11p · Slack 10:41a</span></td><td class="td-mono">+8.0 → +4.7 ft</td><td>8–19 kt S · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">9:41a–1:11p<span class="td-sub">Bite 9:56a–12:56p · Slack 11:26a</span></td><td class="td-mono">+8.0 → +4.5 ft</td><td>12–35 kt S · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">10:23a–1:53p<span class="td-sub">Bite 10:38a–1:38p · Slack 12:08p</span></td><td class="td-mono">+8.1 → +4.4 ft</td><td>11–31 kt S · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr></tbody></table></div></section>
+            
+    <section class="app-strip">
+      <div class="app-strip-copy">
+        <h2>Get Charleston Marina Calm-Launch Alerts in CoastHook</h2>
+        <p>Track 7-day launch windows, wind chop, and ocean bar conditions for Charleston Marina (Coos Bay) in the free CoastHook iOS &amp; Android app.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-store-cta="ios" data-campaign="web_or_ramps_or-charleston-coos" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?pt=129099785&amp;ct=web_or_ramps_or-charleston-coos&amp;mt=8" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a class="btn btn-ghost" data-store-cta="android" data-campaign="web_or_ramps_or-charleston-coos" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Dspot_cta%26utm_campaign%3Dweb_or_ramps_or-charleston-coos" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </section>
+    
+            <section class="panel"><div class="panel-head"><h2>Common Questions for Charleston Marina</h2></div><div class="qa-item"><h3>What are today&#x27;s launch conditions at Charleston Marina?</h3><p>Current status is 60 MODERATE CHOP with 10–17 kt SSE wind and +1.8 → +4.2 ft tide swing.</p></div><div class="qa-item"><h3>Where does CoastHook get Charleston Marina tide and wind data?</h3><p>All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts.</p></div></section>
+            <section class="panel"><div class="panel-head"><h2>More Oregon Coast Boat Ramps</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/or-warrenton-marina/"><div class="near-top"><span class="near-name">Warrenton Boat Basin</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">North Coast</div></a><a class="near-card" href="/or/ramps/or-florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw</span><span class="pill">80 CALM LAUNCH</span></div><div class="near-sub">Central Coast</div></a><a class="near-card" href="/or/ramps/or-bandon-coquille/"><div class="near-top"><span class="near-name">Bandon Boat Launch (Coquille)</span><span class="pill">78 CALM LAUNCH</span></div><div class="near-sub">South Coast</div></a><a class="near-card" href="/or/ramps/or-garibaldi-basin/"><div class="near-top"><span class="near-name">Garibaldi Boat Basin (Tillamook Bay)</span><span class="pill">75 CALM LAUNCH</span></div><div class="near-sub">North Coast</div></a><a class="near-card" href="/or/ramps/or-winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor (Umpqua)</span><span class="pill">75 CALM LAUNCH</span></div><div class="near-sub">South Coast</div></a><a class="near-card" href="/or/ramps/or-hammond-basin/"><div class="near-top"><span class="near-name">Hammond Boat Basin (Columbia / Buoy 10)</span><span class="pill pill-amber">67 MODERATE CHOP</span></div><div class="near-sub">North Coast</div></a></div></section>
+            
+    <script>
+    (function() {
+      var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=or-coast&fishery=salmon";
+      fetch(api, { mode: "cors" }).then(function(r) {
+        return r.ok ? r.json() : null;
+      }).then(function(data) {
+        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
+        var s = data.days[0].spots.find(function(x) { return x.id === "or-charleston-coos"; });
+        if (!s) return;
+        var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        
+        set("live-window", (s.bestWindow || "").replace("->", "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
+        var tideVal = "";
+        if ("salmon" === "squid") {
+          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
+        } else {
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
+        }
+        set("live-tide", tideVal);
+        set("live-status", s.ratingBadge || s.windowSubLabel);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-updated", "Live NOAA/USGS sync · " + dLbl);
+      }).catch(function() {});
+    })();
+    </script>
+    
+            
+  </main>
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 CoastHook &middot; Built in Washington by <a href="https://rxllogic.com" target="_blank" rel="noopener">RXL Logic</a>. Independent of WDFW, ODFW, CDFW, NOAA, and USGS.</div>
+      <div class="foot-links">
+        <a href="/ramps/">Boat Ramps</a>
+        <a href="/rivers/">WA Rivers</a>
+        <a href="/piers/">Squid Piers</a>
+        <a href="/or/">Oregon</a>
+        <a href="/ca/">California</a>
+        <a href="https://www.reddit.com/r/CoastHook/" target="_blank" rel="noopener">r/CoastHook</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-app-bar" aria-label="Get CoastHook app">
+    <div class="mab-left">
+      <img src="/assets/coasthook-icon.png" alt="CoastHook" width="36" height="36" />
+      <div>
+        <div class="mab-title">CoastHook App</div>
+        <div class="mab-sub">Free 7-Day Ramps, Rivers &amp; Piers</div>
+      </div>
+    </div>
+    <a class="mab-btn" href="/download/?ct=web_or_ramps_or-charleston-coos_sticky">Get Free</a>
+  </div>
+  <script defer src="/assets/analytics.js"></script>
+</body>
+</html>

@@ -889,7 +889,7 @@ footer {
                 <h1>Steilacoom Pier (Clyde Davidson)</h1>
                 <p class="lede">Night tide height, dock orientation (Faces WNW), and wind exposure for squid jigging at Steilacoom Pier (Clyde Davidson) in Steilacoom (WDFW Area 13).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:19 AM PT<br/>Thu 12/31</div>
+              <div class="stamp" id="live-updated">Snapshot Dec 31, 5:30 AM PT<br/>Thu 12/31</div>
             </section>
             <div class="why-banner"><strong>Why 91 PRIME:</strong> 2 mph ESE (Calm Wind), evening high +9.4 ft at .</div>
             
@@ -1038,15 +1038,14 @@ footer {
         var s = data.days[0].spots.find(function(x) { return x.id === "steilacoom-pier"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        
         set("live-window", (s.bestWindow || "").replace("->", "→"));
         set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
         var tideVal = "";
         if ("squid" === "squid") {
           tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else if ("squid" === "salmon") {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
         } else {
-          tideVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
         }
         set("live-tide", tideVal);
         set("live-status", s.ratingBadge || s.windowSubLabel);

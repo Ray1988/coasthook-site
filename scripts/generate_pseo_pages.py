@@ -885,8 +885,11 @@ def haversine_miles(lat1, lon1, lat2, lon2):
     return 2 * r * math.asin(math.sqrt(a))
 
 
-def fetch_fishery(fishery):
-    url = f"{API_BASE}/planner/7day?fishery={fishery}"
+def fetch_fishery(fishery, region_id=None):
+    if region_id:
+        url = f"{API_BASE}/planner/7day?regionId={urllib.parse.quote(region_id)}&fishery={fishery}"
+    else:
+        url = f"{API_BASE}/planner/7day?fishery={fishery}"
     raw = subprocess.check_output(["curl", "-sS", url]).decode("utf-8")
     return json.loads(raw)
 
@@ -1241,11 +1244,31 @@ def app_callout_block(heading, copy, campaign="web_cta", medium="pseo_cta"):
     """
 
 
-def live_hydration_script(fishery, spot_id):
+def live_hydration_script(fishery, spot_id, region_id=None):
+    q = f"regionId={region_id}&fishery={fishery}" if region_id else f"fishery={fishery}"
+    is_river = fishery in ("rivers", "steelhead")
+    if is_river:
+        body_js = """
+        var cfsVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
+        set("live-window", cfsVal);
+        set("live-wind", s.trendLabel || s.windKtDisplay || s.windDisplay);
+        set("live-status", s.ratingBadge || s.windowSubLabel);"""
+    else:
+        body_js = f"""
+        set("live-window", (s.bestWindow || "").replace("->", "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
+        var tideVal = "";
+        if ("{fishery}" === "squid") {{
+          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
+        }} else {{
+          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
+        }}
+        set("live-tide", tideVal);
+        set("live-status", s.ratingBadge || s.windowSubLabel);"""
     return f"""
     <script>
     (function() {{
-      var api = "{API_BASE}/planner/7day?fishery={fishery}";
+      var api = "{API_BASE}/planner/7day?{q}";
       fetch(api, {{ mode: "cors" }}).then(function(r) {{
         return r.ok ? r.json() : null;
       }}).then(function(data) {{
@@ -1253,18 +1276,7 @@ def live_hydration_script(fishery, spot_id):
         var s = data.days[0].spots.find(function(x) {{ return x.id === "{spot_id}"; }});
         if (!s) return;
         var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("{fishery}" === "squid") {{
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        }} else if ("{fishery}" === "salmon") {{
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }} else {{
-          tideVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
-        }}
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
+        {body_js}
         var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }}).catch(function() {{}});
@@ -1327,7 +1339,183 @@ def build_7day_rows(days, spot_id, fishery):
     return "".join(rows)
 
 
-def build_west_coast_directories(lastmod_iso):
+def build_oregon_spot_pages(pt_stamp, lastmod_iso):
+    """Fetch live Oregon Coast & Columbia (regionId=or-coast) spots and render individual pSEO pages."""
+    or_configs = [
+        ("salmon", "ramps", "Oregon Boat Launches", "Oregon Coast Boat Ramps"),
+        ("steelhead", "rivers", "Oregon Steelhead Rivers", "Oregon Coastal Steelhead Rivers"),
+        ("squid", "piers", "Oregon Public Piers", "Oregon Public Piers & Crab Docks"),
+    ]
+    or_urls = []
+    or_spots_by_folder = {}
+    for fishery, folder, hub_short, hub_title in or_configs:
+        try:
+            data = fetch_fishery(fishery, region_id="or-coast")
+        except Exception as exc:
+            print(f"WARN: skipping OR {fishery} fetch: {exc}")
+            or_spots_by_folder[folder] = []
+            continue
+        days = data.get("days") or []
+        spots = (days[0].get("spots") if days else None) or []
+        or_spots_by_folder[folder] = spots
+        day_label = clean_text((days[0].get("fullLabel") if days else None) or "Today")
+
+        for s in spots:
+            sid = s.get("id") or s.get("spotId")
+            if not sid:
+                continue
+            name = clean_text(s.get("name") or sid)
+            region = clean_text(s.get("regionLabel") or "Oregon Coast")
+            sub = clean_text(s.get("subRegion") or "Oregon")
+            badge_txt = clean_text(s.get("ratingBadge") or s.get("windowSubLabel") or "Live")
+            badge_cls = pill_class(badge_txt)
+            spot_url = f"{BASE_URL}/or/{folder}/{sid}/"
+            or_urls.append(spot_url)
+
+            short_name = name.split("—")[0].split("(")[0].strip()
+            if fishery == "salmon":
+                page_title = f"{short_name} Tides & Wind | CoastHook OR"[:60]
+                page_desc = (
+                    f"Live NOAA tides, wind chop & 7-day launch windows for {short_name} ({region}, OR). "
+                    f"Today: {badge_txt}."
+                )[:155]
+                stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), "Launch & slack timing", False)
+                stat2 = ("Marine Wind", clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "Live NWS"), "NWS coastal forecast", False)
+                stat3 = ("Tide Swing", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("peakTimeDisplay") or "Official NOAA CO-OPS"), False)
+                stat4 = ("Region", region, f"{sub}, OR", True)
+                lede = f"Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for {name} in {region}, Oregon."
+                svg_html = render_tide_svg(s.get("tideCurve") or [], mode="salmon")
+                chart_title = "Today's NOAA Tide Curve"
+                app_h = f"Get {short_name} Calm-Launch Alerts in CoastHook"
+                app_p = f"Track 7-day launch windows, wind chop, and ocean bar conditions for {name} in the free CoastHook iOS & Android app."
+                faqs = [
+                    (f"What are today's launch conditions at {short_name}?", f"Current status is {badge_txt} with {stat2[1]} wind and {stat3[1]} tide swing."),
+                    (f"Where does CoastHook get {short_name} tide and wind data?", "All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts."),
+                ]
+            elif fishery == "steelhead":
+                cfs = s.get("currentObservedCfs")
+                cfs_str = f"{int(round(cfs)):,} CFS" if isinstance(cfs, (int, float)) and cfs > 0 else "Live USGS"
+                trend = clean_text(s.get("trendLabel") or "Observed")
+                band = clean_text(s.get("fishableBandLabel") or s.get("primeBandLabel") or "USGS Gage")
+                page_title = f"{short_name} Flow (CFS) & Steelhead | CoastHook OR"[:60]
+                page_desc = (
+                    f"Live 15-min USGS river flow ({cfs_str}, {trend}) and 7-day rain-flow forecast for {short_name}, Oregon."
+                )[:155]
+                stat1 = ("Current Flow", cfs_str, "15-min USGS gage", False)
+                stat2 = ("Flow Trend", trend, "48h hydrograph trend", False)
+                stat3 = ("Fishable Band", band, "Target steelhead window", True)
+                stat4 = ("Basin", region, f"{sub}, OR", True)
+                lede = f"Live 15-minute USGS stream discharge ({cfs_str}), 48-hour recession trend, and 7-day weather & rain-flow outlook for {name} in Oregon."
+                svg_html = render_river_svg(
+                    s.get("history48h"),
+                    s.get("forecast7d"),
+                    s.get("fishableMinCfs"),
+                    s.get("fishableMaxCfs"),
+                    s.get("blownOutCfs"),
+                )
+                chart_title = "48-Hour USGS Flow Hydrograph"
+                app_h = f"Get {short_name} River-Drop Push Alerts"
+                app_p = f"Never miss a prime post-rain drop on the {short_name}. Set free USGS river-drop alerts in the CoastHook app."
+                faqs = [
+                    (f"What is the {short_name} flowing at right now?", f"The latest USGS reading is {cfs_str} ({trend}), currently rated {badge_txt}."),
+                    (f"When is the best time to fish the {short_name} for winter steelhead?", "Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse."),
+                ]
+            else:
+                page_title = f"{short_name} Tides & Wind | CoastHook OR"[:60]
+                page_desc = (
+                    f"Live NOAA tides, wind & 7-day pier fishing/crabbing windows for {short_name} ({region}, OR). "
+                    f"Today: {badge_txt}."
+                )[:155]
+                stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), "High-slack window", False)
+                stat2 = ("Pier Wind", clean_text(s.get("windDisplay") or s.get("windKtDisplay") or "Live NWS"), "NWS coastal wind", False)
+                stat3 = ("High Tide", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("peakTimeDisplay") or "Official NOAA CO-OPS"), False)
+                stat4 = ("Region", region, f"{sub}, OR", True)
+                lede = f"Live NOAA tide windows, coastal wind forecast, and 7-day outlook for {name} in {region}, Oregon."
+                svg_html = render_tide_svg(s.get("tideCurve") or [], mode="squid")
+                chart_title = "Today's NOAA Tide Curve"
+                app_h = f"Get {short_name} Prime-Tide Alerts in CoastHook"
+                app_p = f"Check 7-day tide windows and set free push alerts for {name} in the CoastHook iOS & Android app."
+                faqs = [
+                    (f"When is the best tide window at {short_name} today?", f"Today's highlighted window is {stat1[1]} ({badge_txt}) with high tide {stat3[1]}."),
+                    (f"Is {short_name} covered in the CoastHook mobile app?", "Yes — CoastHook v1.2.0 includes full 7-day Oregon Coast & Columbia forecasts for ramps, piers, and steelhead rivers."),
+                ]
+
+            rows_7d = build_7day_rows(days, sid, "rivers" if fishery == "steelhead" else fishery)
+            seven_day_html = (
+                f"""<section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
+                <tbody>{''.join(rows_7d)}</tbody></table></div></section>"""
+                if rows_7d
+                else ""
+            )
+            chart_section = (
+                f'<section class="panel"><div class="panel-head"><h2>{esc(chart_title)}</h2><span class="panel-note">Official NOAA / USGS</span></div>{svg_html}</section>'
+                if svg_html
+                else ""
+            )
+
+            other_or = [x for x in spots if (x.get("id") or x.get("spotId")) != sid][:6]
+            nearby_html = "".join(
+                f'<a class="near-card" href="/or/{folder}/{esc(x.get("id") or x.get("spotId"))}/">'
+                f'<div class="near-top"><span class="near-name">{esc(clean_text(x.get("name") or ""))}</span>'
+                f'<span class="{pill_class(clean_text(x.get("ratingBadge") or "Live"))}">{esc(clean_text(x.get("ratingBadge") or "Live"))}</span></div>'
+                f'<div class="near-sub">{esc(clean_text(x.get("regionLabel") or "Oregon Coast"))}</div></a>'
+                for x in other_or
+            )
+            faq_html = "".join(f'<div class="qa-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faqs)
+            json_ld = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    make_breadcrumb_ld([
+                        ("CoastHook", f"{BASE_URL}/"),
+                        ("Oregon", f"{BASE_URL}/or/"),
+                        (hub_short, f"{BASE_URL}/or/{folder}/"),
+                        (short_name, spot_url),
+                    ]),
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                            for q, a in faqs
+                        ],
+                    },
+                ],
+            }
+
+            spot_body = f"""
+            <div class="crumb"><a href="/">CoastHook</a> / <a href="/or/">Oregon</a> / <a href="/or/{folder}/">{esc(hub_short)}</a> / {esc(short_name)}</div>
+            <section class="spot-head">
+              <div class="spot-head-main">
+                <div class="eyebrow-row">
+                  <span class="{badge_cls}" id="live-status">{esc(badge_txt)}</span>
+                  <span class="meta-loc">{esc(region)} &middot; {esc(sub)}, OR</span>
+                </div>
+                <h1>{esc(name)}</h1>
+                <p class="lede">{esc(lede)}</p>
+              </div>
+              <div class="stamp" id="live-updated">Snapshot {esc(pt_stamp)}<br/>{esc(day_label)}</div>
+            </section>
+            <section class="inst-grid" aria-label="Current conditions">
+              <div class="inst"><div class="inst-k">{esc(stat1[0])}</div><div class="inst-v {'text-val' if stat1[3] else ''}" id="live-window">{esc(stat1[1])}</div><div class="inst-s">{esc(stat1[2])}</div></div>
+              <div class="inst"><div class="inst-k">{esc(stat2[0])}</div><div class="inst-v {'text-val' if stat2[3] else ''}" id="live-wind">{esc(stat2[1])}</div><div class="inst-s">{esc(stat2[2])}</div></div>
+              <div class="inst"><div class="inst-k">{esc(stat3[0])}</div><div class="inst-v {'text-val' if stat3[3] else ''}" id="live-tide">{esc(stat3[1])}</div><div class="inst-s">{esc(stat3[2])}</div></div>
+              <div class="inst"><div class="inst-k">{esc(stat4[0])}</div><div class="inst-v {'text-val' if stat4[3] else ''}">{esc(stat4[1])}</div><div class="inst-s">{esc(stat4[2])}</div></div>
+            </section>
+            {chart_section}
+            {seven_day_html}
+            {app_callout_block(app_h, app_p, campaign=f"web_or_{folder}_{sid}", medium="spot_cta")}
+            <section class="panel"><div class="panel-head"><h2>Common Questions for {esc(short_name)}</h2></div>{faq_html}</section>
+            <section class="panel"><div class="panel-head"><h2>More {esc(hub_title)}</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid">{nearby_html}</div></section>
+            {live_hydration_script(fishery, sid, region_id="or-coast")}
+            """
+            write_page(
+                f"or/{folder}/{sid}/index.html",
+                render_layout(page_title, page_desc, spot_url, "or", spot_body, json_ld=json_ld, nav_campaign=f"web_or_{folder}_{sid}"),
+            )
+    return or_urls, or_spots_by_folder
+
+
+def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
     """Build state-scoped /or/ and /ca/ SEO directories with BreadcrumbList + FAQPage JSON-LD."""
     generated_urls = []
 
@@ -1751,6 +1939,30 @@ def build_west_coast_directories(lastmod_iso):
                 ],
             }
 
+            live_or_grid = ""
+            if code == "or" and or_spots_by_folder and or_spots_by_folder.get(sec["slug"]):
+                or_cards = []
+                for osp in or_spots_by_folder[sec["slug"]]:
+                    osid = osp.get("id") or osp.get("spotId")
+                    if not osid:
+                        continue
+                    oname = clean_text(osp.get("name") or osid)
+                    obadge = clean_text(osp.get("ratingBadge") or osp.get("windowSubLabel") or "Live")
+                    oreg = clean_text(osp.get("regionLabel") or "Oregon Coast")
+                    or_cards.append(
+                        f'<a class="near-card" href="/or/{sec["slug"]}/{esc(osid)}/">'
+                        f'<div class="near-top"><span class="near-name">{esc(oname)}</span>'
+                        f'<span class="{pill_class(obadge)}">{esc(obadge)}</span></div>'
+                        f'<div class="near-sub">{esc(oreg)} &middot; Live 7-Day Forecast &rarr;</div></a>'
+                    )
+                if or_cards:
+                    live_or_grid = (
+                        f'<section class="panel"><div class="panel-head">'
+                        f'<h2>Live Oregon {esc(sec["nav_label"])} ({len(or_cards)})</h2>'
+                        f'<span class="panel-note">Live NOAA / USGS / NWS</span></div>'
+                        f'<div class="nearby-grid">{"".join(or_cards)}</div></section>'
+                    )
+
             sec_body = f"""
             <div class="crumb"><a href="/">CoastHook</a> / <a href="/{code}/">{esc(st_name)}</a> / {esc(sec['nav_label'])}</div>
             <section class="spot-head">
@@ -1764,6 +1976,7 @@ def build_west_coast_directories(lastmod_iso):
               </div>
               <div class="stamp">West Coast Directory<br/>Updated {esc(lastmod_iso)}</div>
             </section>
+            {live_or_grid}
 
             <section class="panel">
               <div class="panel-head">
@@ -2705,8 +2918,13 @@ def build_all():
                 render_layout(page_title, page_desc, spot_url, folder, spot_body, json_ld=json_ld, nav_campaign=f"web_{folder}_{sid}"),
             )
 
+    # Build Live Oregon Coast & Columbia Spot Pages (/or/ramps/*, /or/rivers/*, /or/piers/*)
+    or_spot_urls, or_spots_by_folder = build_oregon_spot_pages(pt_stamp, lastmod_iso)
+    for or_url in or_spot_urls:
+        sitemap_items.append((or_url, lastmod_iso, "daily"))
+
     # Build State-Scoped West Coast Expansion Directories (/or/ and /ca/)
-    wc_pages = build_west_coast_directories(WC_EXPANSION_LASTMOD)
+    wc_pages = build_west_coast_directories(WC_EXPANSION_LASTMOD, or_spots_by_folder=or_spots_by_folder)
     for wc_url in wc_pages:
         sitemap_items.append((wc_url, WC_EXPANSION_LASTMOD, "weekly"))
 
@@ -2975,8 +3193,8 @@ def build_all():
 
     print(
         f"GENERATED_PSEO_OK: piers={counts['piers']}, ramps={counts['ramps']}, "
-        f"rivers={counts['rivers']}, wc_expansion={len(wc_pages)}, "
-        f"total_pages={sum(counts.values()) + 3 + len(wc_pages)}, sitemap_urls={len(sitemap_items)}"
+        f"rivers={counts['rivers']}, or_spots={len(or_spot_urls)}, wc_expansion={len(wc_pages)}, "
+        f"total_pages={sum(counts.values()) + 3 + len(or_spot_urls) + len(wc_pages)}, sitemap_urls={len(sitemap_items)}"
     )
 
 

@@ -28,19 +28,19 @@ jobs:
         run: python3 scripts/generate_pseo_pages.py
 
       - name: Run local SEO quality gate before publish
-        run: python3 scripts/seo_monitor.py --mode local --fail-on-error --markdown-out local-seo.md
+        run: python3 scripts/seo_monitor.py --mode local --fail-on-error --markdown-out /tmp/local-seo.md
 
       - name: Append local SEO check to job summary
         if: always()
-        run: cat local-seo.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat /tmp/local-seo.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Commit and push updated forecasts if changed
         id: commit
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          git add index.html sitemap.xml robots.txt llms.txt ramps/ rivers/ piers/ or/ ca/ download/
+          if ! git diff --cached --quiet; then
             git config user.name "coasthook-seo-bot"
             git config user.email "support@coasthook.com"
-            git add index.html sitemap.xml robots.txt llms.txt ramps/ rivers/ piers/ or/ ca/ download/
             git commit -m "chore(forecasts): daily NOAA/NWS/USGS forecast & SEO refresh"
             git push origin HEAD:main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
@@ -67,11 +67,11 @@ jobs:
         id: audit
         run: |
           set +e
-          python3 scripts/seo_monitor.py --mode live --ping-indexnow --fail-on-error --markdown-out live-seo.md
+          python3 scripts/seo_monitor.py --mode live --ping-indexnow --fail-on-error --markdown-out /tmp/live-seo.md
           code=$?
-          cat live-seo.md >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/live-seo.md >> "$GITHUB_STEP_SUMMARY"
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          if grep -qE "Blocking Errors|Actionable Warnings" live-seo.md; then
+          if grep -qE "Blocking Errors|Actionable Warnings" /tmp/live-seo.md; then
             echo "has_findings=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_findings=false" >> "$GITHUB_OUTPUT"
@@ -86,9 +86,9 @@ jobs:
           EXISTING=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
           if [ "${{ steps.audit.outputs.has_findings }}" = "true" ]; then
             if [ -n "$EXISTING" ]; then
-              gh issue edit "$EXISTING" --body-file live-seo.md
+              gh issue edit "$EXISTING" --body-file /tmp/live-seo.md
             else
-              gh issue create --title "$ISSUE_TITLE" --body-file live-seo.md
+              gh issue create --title "$ISSUE_TITLE" --body-file /tmp/live-seo.md
             fi
           else
             if [ -n "$EXISTING" ]; then

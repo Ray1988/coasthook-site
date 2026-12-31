@@ -24,7 +24,7 @@ API_BASE = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app"
 IOS_APP_ID = "6785412778"
 IOS_BASE_URL = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778"
 ANDROID_BASE_URL = "https://play.google.com/store/apps/details?id=com.onwatermarine.app"
-APPLE_PROVIDER_TOKEN = os.environ.get("COASTHOOK_APPLE_PT", "").strip()
+APPLE_PROVIDER_TOKEN = os.environ.get("COASTHOOK_APPLE_PT", "129099785").strip()
 PRIVACY_LASTMOD = "2026-12-29"
 TERMS_LASTMOD = "2026-12-13"
 DOWNLOAD_LASTMOD = "2026-12-29"
@@ -2889,7 +2889,7 @@ def build_all():
                 dl_txt = re.sub(r'var APPLE_PT = "[^"]*";', f'var APPLE_PT = "{APPLE_PROVIDER_TOKEN}";', dl_txt)
                 pt_q = urllib.parse.quote(APPLE_PROVIDER_TOKEN)
                 dl_txt = re.sub(
-                    r'(https://apps\.apple\.com/us/app/coasthook-puget-sound-fishing/id6785412778\?)(?:pt=[^&"]*&amp;|pt=[^&"]*&)?',
+                    r'(href="https://apps\.apple\.com/us/app/coasthook-puget-sound-fishing/id6785412778\?)(?:pt=[^&"]*&amp;|pt=[^&"]*&)?',
                     rf'\1pt={pt_q}&amp;',
                     dl_txt,
                 )

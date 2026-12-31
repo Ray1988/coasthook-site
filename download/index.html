@@ -118,7 +118,7 @@
     <div class="sub-tag">Ramp, River &amp; Pier &middot; Puget Sound Tides &amp; Currents</div>
     <p id="status">Free Puget Sound &amp; Washington NOAA tides, currents, boat ramp chop, 15-min USGS river CFS hydrographs, and squid pier windows. No login required.</p>
     <div class="row">
-      <a id="cta-ios" class="btn ios" data-store-cta="ios" data-campaign="web_download" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?ct=web_download&amp;mt=8">App Store (iOS)</a>
+      <a id="cta-ios" class="btn ios" data-store-cta="ios" data-campaign="web_download" href="https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?pt=129099785&amp;ct=web_download&amp;mt=8">App Store (iOS)</a>
       <a id="cta-android" class="btn android" data-store-cta="android" data-campaign="web_download" href="https://play.google.com/store/apps/details?id=com.onwatermarine.app&amp;referrer=utm_source%3Dcoasthook_web%26utm_medium%3Ddownload_page%26utm_campaign%3Dweb_download">Google Play</a>
     </div>
     <a class="home" href="https://coasthook.com/">&larr; Browse live forecasts on coasthook.com</a>
@@ -127,7 +127,7 @@
   <script>
     (function () {
       /* Auto-populated by generate_pseo_pages.py when COASTHOOK_APPLE_PT is set */
-      var APPLE_PT = "";
+      var APPLE_PT = "129099785";
       var params = new URLSearchParams(window.location.search || "");
       var rawCt = (params.get("ct") || params.get("utm_campaign") || params.get("src") || "web_download").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "web_download";
       var rawMed = (params.get("utm_medium") || "smart_redirect").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32) || "smart_redirect";
@@ -136,7 +136,7 @@
       if (APPLE_PT) iosParams.push("pt=" + encodeURIComponent(APPLE_PT));
       iosParams.push("ct=" + encodeURIComponent(rawCt));
       iosParams.push("mt=8");
-      var iosUrl = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?" + iosParams.join("&");
+      var iosUrl = "https://apps.apple.com/us/app/coasthook-puget-sound-fishing/id6785412778?pt=129099785&amp;" + iosParams.join("&");
 
       var playRef = "utm_source=coasthook_web&utm_medium=" + rawMed + "&utm_campaign=" + rawCt;
       var androidUrl = "https://play.google.com/store/apps/details?id=com.onwatermarine.app&referrer=" + encodeURIComponent(playRef);

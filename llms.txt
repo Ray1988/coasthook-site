@@ -15,9 +15,11 @@
 - Reddit Community: https://www.reddit.com/r/CoastHook/
 
 ## Coverage Status (Honest Scope)
-- **Live Full 7-Day Ranked Planners Today (Washington):** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring. Free to browse without an account.
+- **Live Full 7-Day Ranked Planners Today (Washington & Oregon Coast — v1.2.0):**
+  - **Washington:** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring.
+  - **Oregon Coast:** 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 NWPS-modeled coastal steelhead & salmon rivers with 15-minute USGS CFS hydrographs, and 10 public crabbing docks/piers. Free to browse without an account.
 - **Coastwide Today:** Live NOAA tide station predictions across WA, OR, and CA, major NOAA current stations (including Puget Sound, Yaquina Bay, Humboldt Bay, and San Francisco Bay), GPS Troll HUD surface drift check, and Private Catch Logbook.
-- **Planned February 2027 Expansion:** Dedicated 7-day ranked Oregon and California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
+- **Upcoming California Expansion:** Dedicated 7-day ranked California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
 
 ## Primary Hubs
 - [Puget Sound & Strait Boat Ramps (32 Launches)](https://coasthook.com/ramps/)
@@ -69,11 +71,11 @@
 - [Port Townsend Boat Haven Ramp](https://coasthook.com/ramps/port-townsend-haven/) (Area 9, Port Townsend)
 
 ## Washington Steelhead & Salmon Rivers (10)
+- [Skagit River](https://coasthook.com/rivers/skagit-mtvernon/) (Mount Vernon, Prime 8k–22k CFS)
 - [Green River](https://coasthook.com/rivers/green-auburn/) (Auburn, Prime 600–2.5k CFS)
 - [Cowlitz River](https://coasthook.com/rivers/cowlitz-castlerock/) (Castle Rock, Prime 4k–10k CFS)
 - [Calawah River](https://coasthook.com/rivers/calawah-forks/) (Forks, Prime 500–2.2k CFS)
 - [Bogachiel River](https://coasthook.com/rivers/bogachiel-forks/) (Forks, Prime 800–3.2k CFS)
-- [Skagit River](https://coasthook.com/rivers/skagit-mtvernon/) (Mount Vernon, Prime 8k–22k CFS)
 - [Snohomish River](https://coasthook.com/rivers/snohomish-monroe/) (Monroe, Prime 3k–12k CFS)
 - [Hoh River](https://coasthook.com/rivers/hoh-hwy101/) (Hwy 101, Prime 1.2k–4k CFS)
 - [Skykomish River](https://coasthook.com/rivers/skykomish-goldbar/) (Gold Bar, Prime 1.5k–5.5k CFS)

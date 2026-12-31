@@ -1109,7 +1109,43 @@ def render_river_svg(hist, fcst, min_cfs, max_cfs, blown_cfs):
     """
 
 
+def shorten_spot_name(name):
+    """Strip parenthetical notes and secondary slash/middle-dot aliases for concise <title> tags."""
+    s = re.sub(r"\s*\([^)]*\)", "", str(name or "")).strip()
+    if " / " in s:
+        s = s.split(" / ", 1)[0].strip()
+    if " · " in s:
+        s = s.split(" · ", 1)[0].strip()
+    s = re.sub(r"^Port of\s+", "", s).strip()
+    return s
+
+
+def fit_seo_title(candidates, brand="CoastHook", max_len=60):
+    """Return the first candidate + ' | CoastHook' that fits within max_len characters."""
+    suffix = f" | {brand}"
+    for cand in candidates:
+        full = f"{cand.strip()}{suffix}"
+        if len(full) <= max_len:
+            return full
+    base = candidates[-1].strip()
+    limit = max_len - len(suffix)
+    if len(base) <= limit:
+        return f"{base}{suffix}"
+    trimmed = base[:limit].rsplit(" ", 1)[0].rstrip(":,-· ")
+    return f"{trimmed}{suffix}"
+
+
+def clamp_meta_desc(text, max_len=155):
+    """Clamp meta description cleanly at word/sentence boundaries within max_len."""
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[: max_len - 1].rsplit(" ", 1)[0].rstrip(",;:- ")
+    return f"{cut}."
+
+
 def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, nav_campaign="web_nav"):
+    desc = clamp_meta_desc(desc, 155)
     ld_tag = ""
     if json_ld:
         ld_tag = f'<script type="application/ld+json">\n{json.dumps(json_ld, indent=2)}\n</script>'
@@ -1126,12 +1162,15 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{esc(canonical)}" />
+  <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="{BASE_URL}/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
   <meta name="twitter:image" content="{BASE_URL}/assets/don-armeni-5am-launch.jpg" />
   {ld_tag}
   <style>{CSS}</style>
@@ -1297,8 +1336,8 @@ def build_west_coast_directories(lastmod_iso):
             "code": "or",
             "name": "Oregon",
             "agency": "ODFW",
-            "title": "Oregon Coast Boat Launches, Rivers, Crabbing & Piers | CoastHook",
-            "desc": "Oregon Coast fishing and launch directory: bar-crossing NOAA tide stations, coastal steelhead USGS river gages, bay crabbing slack windows, and public piers.",
+            "title": "Oregon Coast Launches, Rivers & Crabbing | CoastHook",
+            "desc": "Oregon Coast fishing directory: bar-crossing NOAA tide stations, steelhead USGS river gages, bay crabbing slack windows, and public piers.",
             "lede": "Bar-crossing tide stations, coastal river USGS gages, bay crabbing slack windows, and public fishing docks from Astoria and Tillamook down to Coos Bay and Brookings.",
             "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Puget Sound and Washington, plus coastwide NOAA tide predictions, major current stations (including Yaquina Bay), GPS Troll HUD, and Catch Logbook. Dedicated Oregon 7-day river hydrographs, bay crabbing scores, and bar-crossing cards arrive in February 2027.",
             "faqs": [
@@ -1320,8 +1359,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "ramps",
                     "nav_label": "Boat Launches",
                     "h1": "Oregon Coast Boat Launches & Bar-Crossing Tides",
-                    "title": "Oregon Coast Boat Launches: Bar-Crossing Tides & NOAA Stations | CoastHook",
-                    "desc": "Key Oregon Coast saltwater launches from Hammond (Buoy 10) and Garibaldi to Newport, Winchester Bay, and Charleston with NOAA tide stations and bar-crossing notes.",
+                    "title": "Oregon Coast Boat Launches & Bar Tides | CoastHook",
+                    "desc": "Oregon Coast saltwater launches from Buoy 10 and Garibaldi to Newport, Winchester Bay, and Charleston with NOAA tide stations and bar notes.",
                     "lede": "Primary Oregon Coast trailer launches paired with their reference NOAA tide stations, bar-crossing timing notes, and bay shelter context.",
                     "badge": "6 Coastal Ports",
                     "rows": [
@@ -1347,8 +1386,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "rivers",
                     "nav_label": "Coastal Rivers",
                     "h1": "Oregon Coastal Steelhead & Salmon Rivers (USGS Gages)",
-                    "title": "Oregon Coastal Steelhead Rivers: USGS CFS Gages & Drop Timing | CoastHook",
-                    "desc": "Reference USGS river flow gages for Oregon winter steelhead and fall salmon rivers including Wilson, Trask, Nestucca, Siletz, Alsea, North Umpqua, Rogue, and Chetco.",
+                    "title": "Oregon Steelhead River Flows (USGS CFS) | CoastHook",
+                    "desc": "USGS river flow gages for Oregon winter steelhead and salmon rivers: Wilson, Trask, Nestucca, Siletz, Alsea, North Umpqua, Rogue, and Chetco.",
                     "lede": "North, central, and south coast Oregon steelhead and salmon watersheds mapped to their primary USGS discharge gages.",
                     "badge": "8 Coastal Rivers",
                     "rows": [
@@ -1376,8 +1415,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "crabbing",
                     "nav_label": "Bay Crabbing",
                     "h1": "Oregon Bay Crabbing: High-Slack Windows & Salinity Timing",
-                    "title": "Oregon Bay Crabbing Tides: Tillamook, Yaquina & Coos Bay | CoastHook",
-                    "desc": "Oregon Dungeness crabbing tide timing across Tillamook, Netarts, Yaquina, Alsea, Siuslaw, and Coos Bay plus freshwater runoff and ODFW biotoxin reminders.",
+                    "title": "Oregon Bay Crabbing Tides & Slack Windows | CoastHook",
+                    "desc": "Oregon Dungeness crabbing tide timing across Tillamook, Netarts, Yaquina, Alsea, Siuslaw, and Coos Bay with runoff and ODFW reminders.",
                     "lede": "High-slack soak windows, rain-runoff salinity checks, and public bay crabbing access across Oregon's six top Dungeness estuaries.",
                     "badge": "6 Crabbing Bays",
                     "rows": [
@@ -1403,8 +1442,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "piers",
                     "nav_label": "Public Piers",
                     "h1": "Oregon Coast Public Fishing & Crabbing Piers",
-                    "title": "Oregon Coast Fishing & Crabbing Piers: Tides & Shelter | CoastHook",
-                    "desc": "Public Oregon Coast docks and piers for crabbing, perch, rockfish, and jetty fishing in Newport, Garibaldi, Waldport, Charleston, and Bandon.",
+                    "title": "Oregon Coast Fishing & Crabbing Piers | CoastHook",
+                    "desc": "Public Oregon Coast docks and piers for crabbing, perch, and jetty fishing in Newport, Garibaldi, Waldport, Charleston, and Bandon.",
                     "lede": "Shoreline and bay public piers across Oregon with tide-current timing, wind shelter notes, and family-friendly rail access.",
                     "badge": "5 Public Docks",
                     "rows": [
@@ -1431,8 +1470,8 @@ def build_west_coast_directories(lastmod_iso):
             "code": "ca",
             "name": "California",
             "agency": "CDFW",
-            "title": "California Boat Launches, Rivers, Crabbing & Ocean Piers | CoastHook",
-            "desc": "California coastal fishing directory: harbor boat launches, CDFW low-flow steelhead river gages, Dungeness crabbing snare tides, and public ocean piers.",
+            "title": "California Launches, Rivers & Ocean Piers | CoastHook",
+            "desc": "California coastal fishing directory: harbor launches, CDFW low-flow steelhead river gages, Dungeness crabbing tides, and ocean piers.",
             "lede": "Harbor launch NOAA stations, CDFW low-flow steelhead river thresholds, Dungeness crabbing tide windows, and public ocean piers from Crescent City to Southern California.",
             "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Puget Sound and Washington, plus coastwide NOAA tide predictions, major current stations (including Humboldt Bay and San Francisco Bay), GPS Troll HUD, and Catch Logbook. Dedicated California 7-day USGS low-flow cards and swell-period launch scores arrive in February 2027.",
             "faqs": [
@@ -1454,8 +1493,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "ramps",
                     "nav_label": "Boat Launches",
                     "h1": "California Coastal Boat Launches & Harbor Tides",
-                    "title": "California Coastal Boat Launches: Harbor Tides & Swell | CoastHook",
-                    "desc": "Key California saltwater launches from Crescent City, Humboldt Bay, Bodega Bay, and Half Moon Bay to Santa Cruz, Monterey, Ventura, and Dana Point.",
+                    "title": "California Boat Launches: Harbor Tides & Swell | CoastHook",
+                    "desc": "California saltwater launches from Crescent City, Humboldt Bay, Bodega Bay, and Half Moon Bay to Santa Cruz, Monterey, Ventura, and Dana Point.",
                     "lede": "Major Northern, Central, and Southern California public saltwater ramps mapped to their nearest NOAA tide stations and afternoon wind patterns.",
                     "badge": "8 Harbor Launches",
                     "rows": [
@@ -1483,8 +1522,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "rivers",
                     "nav_label": "Coastal Rivers",
                     "h1": "California Coastal Steelhead Rivers & CDFW Low-Flow Gages",
-                    "title": "California Steelhead Rivers: USGS Gages & CDFW Low-Flow CFS | CoastHook",
-                    "desc": "Primary USGS stream gages and CDFW September to April low-flow closure CFS benchmarks for the Smith, Eel, Mad, Russian, San Lorenzo, and Soquel rivers.",
+                    "title": "California Steelhead Rivers & Low-Flow CFS | CoastHook",
+                    "desc": "USGS stream gages and CDFW low-flow closure CFS minimums for the Smith, Eel, Mad, Russian, San Lorenzo, and Soquel steelhead rivers.",
                     "lede": "Key California coastal steelhead rivers paired with their official USGS stream gages and CDFW Sept 1 to Apr 30 low-flow closure CFS thresholds.",
                     "badge": "6 Steelhead Gages",
                     "rows": [
@@ -1510,8 +1549,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "crabbing",
                     "nav_label": "Crabbing Zones",
                     "h1": "California Dungeness & Rock Crabbing: Tides & Rules Check",
-                    "title": "California Crabbing Tides: Pacifica, Half Moon Bay & Bodega | CoastHook",
-                    "desc": "California recreational crabbing locations and tide windows for Pacifica Pier, Half Moon Bay, Bodega Bay, Ocean Beach, and Monterey Bay plus CDFW trap/snare notes.",
+                    "title": "California Crabbing Tides: Pacifica to Bodega | CoastHook",
+                    "desc": "California recreational crabbing tide windows for Pacifica Pier, Half Moon Bay, Bodega Bay, Ocean Beach, and Monterey Bay plus CDFW notes.",
                     "lede": "Incoming tide windows, swell safety, and CDFW trap-vs-snare regulation checkpoints across Northern and Central California's top crabbing zones.",
                     "badge": "5 Crabbing Zones",
                     "rows": [
@@ -1536,8 +1575,8 @@ def build_west_coast_directories(lastmod_iso):
                     "slug": "piers",
                     "nav_label": "Ocean Piers",
                     "h1": "California Public Ocean Piers & Swell Conditions",
-                    "title": "California Public Fishing Piers: Tides, Wind & Swell | CoastHook",
-                    "desc": "Public California ocean piers including Pacifica, Half Moon Bay, Santa Cruz Wharf, Capitola, Monterey Wharf #2, Ventura, and Santa Monica with tide and swell notes.",
+                    "title": "California Fishing Piers: Tides & Swell | CoastHook",
+                    "desc": "Public California ocean piers including Pacifica, Half Moon Bay, Santa Cruz Wharf, Capitola, Monterey, Ventura, and Santa Monica tide notes.",
                     "lede": "Iconic California public fishing piers paired with their nearest NOAA tide stations, wind exposure, and Pacific swell safety notes.",
                     "badge": "7 Public Piers",
                     "rows": [
@@ -1791,21 +1830,21 @@ def build_all():
             "salmon",
             "ramps",
             "Puget Sound & Strait Boat Ramps",
-            "Puget Sound & Strait Boat Ramps: Live Launch Wind, Chop & Slack Tides | CoastHook",
-            "Morning launch wind (kt), wind-against-current chop checks, launch-to-haul ramp tide heights, and slack-water salmon windows across 32 Washington launches from Neah Bay to Olympia.",
+            "Puget Sound Boat Ramps: Tides, Wind & Chop | CoastHook",
+            "Live marine launch wind (kt), wind-against-current chop, ramp tide depth, and salmon slack windows across 32 WA launches from Neah Bay to Olympia.",
         ),
         (
             "rivers",
             "rivers",
             "Washington Steelhead & Salmon Rivers",
-            "Washington Steelhead & Salmon Rivers: Live USGS CFS Flows & Hydrographs | CoastHook",
+            "WA Steelhead & Salmon River Flows (CFS) | CoastHook",
             "15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA rain-flow projections, and WDFW access points on 10 Washington rivers.",
         ),
         (
             "squid",
             "piers",
             "Puget Sound Squid Piers",
-            "Puget Sound Squid Piers: Live Night Tides, Bluff Wind Shelter & Windows | CoastHook",
+            "Puget Sound Squid Piers: Tides & Wind | CoastHook",
             "Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks.",
         ),
     ]
@@ -2186,12 +2225,17 @@ def build_all():
             coord_str = f"{abs(lat):.4f}°N, {abs(lon):.4f}°W" if (lat and lon) else "Washington"
             seven_day_rows = build_7day_rows(days, sid, fishery)
 
+            short_name = shorten_spot_name(name)
             if fishery == "squid":
-                page_title = f"{name} Squid Tide, Wind Shelter & Tonight's Window | CoastHook"
-                page_desc = (
-                    f"Live tonight squid jigging window, shoreline bluff wind shelter, dock lighting notes, "
-                    f"and 7-day NOAA evening tide chart for {name} in {sub}, WA ({region})."
-                )
+                page_title = fit_seo_title([
+                    f"{short_name}: Squid Tide & Wind Shelter",
+                    f"{short_name}: Squid Tide & Wind",
+                    f"{short_name} Squid Tides",
+                ])
+                raw_desc = f"Tonight's squid jigging window, bluff wind shelter, dock lights, and 7-day NOAA evening tide chart for {name} in {sub}, WA ({region})."
+                if len(raw_desc) > 155:
+                    raw_desc = f"Tonight's squid window, bluff wind shelter, dock lights, and 7-day NOAA night tide chart for {short_name} in {sub}, WA ({region})."
+                page_desc = clamp_meta_desc(raw_desc)
                 lede = (
                     f"Night tide height, dock orientation ({clean_text(s.get('windSubLabel','Puget Sound shoreline'))}), "
                     f"and wind exposure for squid jigging at {name} in {sub} (WDFW {region})."
@@ -2247,14 +2291,17 @@ def build_all():
                 app_p = "When wind shifts across Puget Sound, one shore blows out while the opposite bluff stays glass calm. Open CoastHook on iOS or Android to rank sheltered piers for tonight."
 
             elif fishery == "salmon":
-                if "launch" in name.lower():
-                    page_title = f"{name}: Wind, Tide & Slack Forecast ({region}) | CoastHook"
-                else:
-                    page_title = f"{name}: Launch Wind, Tide & Slack Forecast ({region}) | CoastHook"
-                page_desc = (
-                    f"Live marine launch wind (kt), wind-against-current chop check, launch-to-haul tide curve, "
-                    f"and 7-day NOAA slack-water salmon windows for {name} in {sub}, WA ({region})."
-                )
+                page_title = fit_seo_title([
+                    f"{short_name}: Tide, Wind & Chop ({region})",
+                    f"{short_name}: Tide, Wind & Chop",
+                    f"{short_name}: Tide & Wind",
+                ])
+                raw_desc = f"Live launch wind (kt), wind-vs-current chop, ramp tide curve, and 7-day NOAA slack salmon windows for {name} in {sub}, WA ({region})."
+                if len(raw_desc) > 155:
+                    raw_desc = f"Live launch wind (kt), wind-vs-current chop, ramp tide curve, and 7-day NOAA slack windows for {short_name} in {sub}, WA ({region})."
+                if len(raw_desc) > 155:
+                    raw_desc = f"Live launch wind, wind-vs-current chop, ramp tide curve, and 7-day NOAA slack windows for {short_name} ({region}), WA."
+                page_desc = clamp_meta_desc(raw_desc)
                 lede = (
                     f"Morning launch wind, wind-against-current chop check, and ramp tide stages for {name} "
                     f"in {sub} (WDFW {region})."
@@ -2312,10 +2359,13 @@ def build_all():
                 cfs_val = f"{int(round(s.get('currentObservedCfs') or 0)):,} CFS" if s.get("currentObservedCfs") else "USGS Live"
                 chg = s.get("change24hPct")
                 chg_str = f" ({chg:+.0f}% in 24h)" if isinstance(chg, (int, float)) else ""
-                page_title = f"{name} Flow (CFS), Hydrograph & Steelhead Level ({sub}) | CoastHook"
-                page_desc = (
-                    f"Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, 7-day NOAA rain-flow forecast, "
-                    f"and WDFW public access points for the {name} near {sub}, WA."
+                page_title = fit_seo_title([
+                    f"{short_name} Flow (CFS) & Level ({sub})",
+                    f"{short_name} Flow (CFS) & Steelhead Level",
+                    f"{short_name} Flow (CFS) & Level",
+                ])
+                page_desc = clamp_meta_desc(
+                    f"Live 15-min USGS discharge (CFS), 48h hydrograph, 7-day NOAA rain-flow forecast, and WDFW access points for the {name} near {sub}, WA."
                 )
                 lede = (
                     f"Live USGS discharge and river stage near {sub} ({clean_text(s.get('accessSubLabel'))}), "

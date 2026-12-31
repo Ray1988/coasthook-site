@@ -1,0 +1,102 @@
+name: Daily Forecast Refresh & SEO Monitor
+
+on:
+  schedule:
+    # Runs daily at 14:00 UTC (6:00 AM PST / 7:00 AM PDT)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate daily NOAA/NWS/USGS forecasts & pSEO pages
+        env:
+          COASTHOOK_APPLE_PT: ${{ vars.COASTHOOK_APPLE_PT || secrets.COASTHOOK_APPLE_PT }}
+        run: python3 scripts/generate_pseo_pages.py
+
+      - name: Run local SEO quality gate before publish
+        run: python3 scripts/seo_monitor.py --mode local --fail-on-error --markdown-out local-seo.md
+
+      - name: Append local SEO check to job summary
+        if: always()
+        run: cat local-seo.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit and push updated forecasts if changed
+        id: commit
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "coasthook-seo-bot"
+            git config user.email "support@coasthook.com"
+            git add index.html sitemap.xml robots.txt llms.txt ramps/ rivers/ piers/ or/ ca/ download/
+            git commit -m "chore(forecasts): daily NOAA/NWS/USGS forecast & SEO refresh"
+            git push origin HEAD:main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  live-seo-monitor:
+    needs: refresh-and-verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wait for GitHub Pages deploy propagation
+        run: sleep 45
+
+      - name: Crawl live coasthook.com & ping IndexNow
+        id: audit
+        run: |
+          set +e
+          python3 scripts/seo_monitor.py --mode live --ping-indexnow --fail-on-error --markdown-out live-seo.md
+          code=$?
+          cat live-seo.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if grep -qE "Blocking Errors|Actionable Warnings" live-seo.md; then
+            echo "has_findings=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_findings=false" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+
+      - name: Update rolling Daily SEO Monitor GitHub Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ISSUE_TITLE="[Daily SEO Monitor] coasthook.com Health & Action Items"
+          EXISTING=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "${{ steps.audit.outputs.has_findings }}" = "true" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file live-seo.md
+            else
+              gh issue create --title "$ISSUE_TITLE" --body-file live-seo.md
+            fi
+          else
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "All daily SEO checks are now passing. Closing issue."
+              gh issue close "$EXISTING"
+            fi
+          fi
+
+      - name: Fail workflow if blocking live SEO errors were found
+        if: steps.audit.outputs.exit_code != '0'
+        run: exit 1

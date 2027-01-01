@@ -111,12 +111,14 @@ def audit_pages(mode="live"):
     bad_canonical = []
     missing_h1 = []
     missing_jsonld = []
+    invalid_jsonld = []
     missing_smart_banner = []
     missing_analytics = []
     apple_total = apple_ct = apple_pt = 0
     play_total = play_ref = 0
     og_images = set()
     titles_seen = {}
+    inbound_counts = {u: 0 for u in locs}
 
     for url, status, _, html in pages:
         if status != 200:
@@ -165,13 +167,31 @@ def audit_pages(mode="live"):
         if not re.search(r"<h1[^>]*>.*?</h1>", html, re.S | re.I):
             missing_h1.append(url)
 
+        jlds = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.S | re.I)
+        for jtxt in jlds:
+            try:
+                json.loads(jtxt)
+            except Exception as exc:
+                invalid_jsonld.append((url, str(exc)[:60]))
+
         if not is_legal:
-            if not re.search(r"application/ld\+json", html, re.I):
+            if not jlds:
                 missing_jsonld.append(url)
             if not re.search(r"apple-itunes-app", html, re.I):
                 missing_smart_banner.append(url)
             if not re.search(r"/assets/analytics\.js|gtag|plausible|cloudflareinsights", html, re.I):
                 missing_analytics.append(url)
+
+        seen_targets = set()
+        for href in re.findall(r'href=["\']([^"\']+)["\']', html):
+            clean_h = href.split("#")[0].split("?")[0]
+            if clean_h.startswith(BASE_URL):
+                clean_h = clean_h[len(BASE_URL):]
+            if clean_h.startswith("/"):
+                tgt = BASE_URL + clean_h
+                if tgt in inbound_counts and tgt != url and tgt not in seen_targets:
+                    inbound_counts[tgt] += 1
+                    seen_targets.add(tgt)
 
         for s in re.findall(r'href=["\'](https?://apps\.apple\.com[^"\']+)["\']', html, re.I):
             apple_total += 1
@@ -198,6 +218,8 @@ def audit_pages(mode="live"):
             if ist != 200:
                 og_broken.append((img, ist))
 
+    orphans = [u for u, cnt in inbound_counts.items() if cnt == 0 and u != f"{BASE_URL}/"]
+
     if not robots_ok:
         errors.append("`robots.txt` is missing or non-200.")
     if not llms_ok:
@@ -218,8 +240,13 @@ def audit_pages(mode="live"):
         errors.append(f"Canonical issues: missing={len(missing_canonical)}, mismatched={len(bad_canonical)}")
     if missing_h1:
         errors.append(f"{len(missing_h1)} page(s) missing `<h1>`: {missing_h1[:5]}")
+    if invalid_jsonld:
+        errors.append(f"{len(invalid_jsonld)} page(s) have invalid JSON-LD: {invalid_jsonld[:3]}")
     if og_broken:
         errors.append(f"Broken `og:image` URL(s): {og_broken}")
+
+    if orphans:
+        warnings.append(f"{len(orphans)} orphan sitemap page(s) with 0 inbound links: {orphans[:5]}")
 
     if long_titles:
         warnings.append(f"{len(long_titles)} page(s) have `<title>` > 60 chars (longest: {max(x[1] for x in long_titles)} chars).")

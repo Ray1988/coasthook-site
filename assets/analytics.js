@@ -49,6 +49,9 @@
   else if (/^\/ramps\/?$/.test(path)) { section = "wa_ramps_hub"; }
   else if (/^\/piers\/?$/.test(path)) { section = "wa_piers_hub"; }
   else if (/^\/rivers\/?$/.test(path)) { section = "wa_rivers_hub"; }
+  else if (/^\/(or|ca)\/ramps\/[^/]+\//.test(path)) { region = path.slice(1, 3); pageEvent = "salmon_ramp_opened"; section = region + "_ramp"; }
+  else if (/^\/(or|ca)\/piers\/[^/]+\//.test(path)) { region = path.slice(1, 3); pageEvent = "squid_pier_opened"; section = region + "_pier"; }
+  else if (/^\/(or|ca)\/rivers\/[^/]+\//.test(path)) { region = path.slice(1, 3); pageEvent = "river_detail_opened"; section = region + "_river"; }
   else if (/^\/or\//.test(path)) { region = "or"; section = "or_dir"; }
   else if (/^\/ca\//.test(path)) { region = "ca"; section = "ca_dir"; }
   else if (/^\/download\/?/.test(path)) { section = "download"; }

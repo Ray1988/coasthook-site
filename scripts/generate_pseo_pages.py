@@ -1339,51 +1339,96 @@ def build_7day_rows(days, spot_id, fishery):
     return "".join(rows)
 
 
-def build_oregon_spot_pages(pt_stamp, lastmod_iso):
-    """Fetch live Oregon Coast & Columbia (regionId=or-coast) spots and render individual pSEO pages."""
-    or_configs = [
-        ("salmon", "ramps", "Oregon Boat Launches", "Oregon Coast Boat Ramps"),
-        ("steelhead", "rivers", "Oregon Steelhead Rivers", "Oregon Coastal Steelhead Rivers"),
-        ("squid", "piers", "Oregon Public Piers", "Oregon Public Piers & Crab Docks"),
-    ]
-    or_urls = []
-    or_spots_by_folder = {}
-    for fishery, folder, hub_short, hub_title in or_configs:
+def clean_regional_slug(state_code, folder, spot_id):
+    """Turn API spot IDs like 'or-pier-garibaldi' or 'ca-berkeley-marina' into clean URL slugs."""
+    slug = str(spot_id or "").strip().lower()
+    prefix = f"{state_code.lower()}-"
+    if slug.startswith(prefix):
+        slug = slug[len(prefix):]
+    if folder == "piers" and slug.startswith("pier-"):
+        slug = slug[len("pier-"):]
+    return slug or str(spot_id or "").strip().lower()
+
+
+def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
+    """Fetch live regional spots (e.g. or-coast, ca-north) and render SEO-optimized individual pages."""
+    region_id = region_spec["region_id"]
+    state_code = region_spec["state_code"]
+    state_name = region_spec["state_name"]
+    state_abbr = region_spec["state_abbr"]
+    default_region = region_spec["default_region"]
+    subtitle = region_spec["subtitle"]
+    app_ver_note = region_spec["app_ver_note"]
+    configs = region_spec["configs"]
+
+    fetched = {}
+    spots_by_folder = {}
+    for fishery, folder, hub_short, hub_title in configs:
         try:
-            data = fetch_fishery(fishery, region_id="or-coast")
+            data = fetch_fishery(fishery, region_id=region_id)
         except Exception as exc:
-            print(f"WARN: skipping OR {fishery} fetch: {exc}")
-            or_spots_by_folder[folder] = []
+            print(f"WARN: skipping {state_abbr} {fishery} fetch: {exc}")
+            fetched[folder] = ([], [], "Today")
+            spots_by_folder[folder] = []
             continue
         days = data.get("days") or []
         spots = (days[0].get("spots") if days else None) or []
-        or_spots_by_folder[folder] = spots
+        for sp in spots:
+            sid = sp.get("id") or sp.get("spotId")
+            if sid:
+                sp["_slug"] = clean_regional_slug(state_code, folder, sid)
         day_label = clean_text((days[0].get("fullLabel") if days else None) or "Today")
+        fetched[folder] = (days, spots, day_label)
+        spots_by_folder[folder] = spots
 
+    def sort_by_distance(ref_spot, candidates, limit=6):
+        rlat, rlon = ref_spot.get("latitude"), ref_spot.get("longitude")
+        if rlat is not None and rlon is not None:
+            scored = []
+            for idx, c in enumerate(candidates):
+                clat, clon = c.get("latitude"), c.get("longitude")
+                d = haversine_miles(rlat, rlon, clat, clon) if (clat is not None and clon is not None) else 9999.0 + idx
+                scored.append((d, c))
+            scored.sort(key=lambda x: x[0])
+            return scored[:limit]
+        return [(None, c) for c in candidates[:limit]]
+
+    urls = []
+    for fishery, folder, hub_short, hub_title in configs:
+        days, spots, day_label = fetched[folder]
         for s in spots:
             sid = s.get("id") or s.get("spotId")
             if not sid:
                 continue
+            slug = s["_slug"]
             name = clean_text(s.get("name") or sid)
-            region = clean_text(s.get("regionLabel") or "Oregon Coast")
-            sub = clean_text(s.get("subRegion") or "Oregon")
+            region = clean_text(s.get("regionLabel") or default_region)
+            sub = clean_text(s.get("subRegion") or state_name)
             badge_txt = clean_text(s.get("ratingBadge") or s.get("windowSubLabel") or "Live")
             badge_cls = pill_class(badge_txt)
-            spot_url = f"{BASE_URL}/or/{folder}/{sid}/"
-            or_urls.append(spot_url)
+            lat, lon = s.get("latitude"), s.get("longitude")
+            spot_url = f"{BASE_URL}/{state_code}/{folder}/{slug}/"
+            urls.append(spot_url)
 
-            short_name = name.split("—")[0].split("(")[0].strip()
+            short_name = shorten_spot_name(name.split("—")[0].strip())
             if fishery == "salmon":
-                page_title = f"{short_name} Tides & Wind | CoastHook OR"[:60]
-                page_desc = (
-                    f"Live NOAA tides, wind chop & 7-day launch windows for {short_name} ({region}, OR). "
-                    f"Today: {badge_txt}."
-                )[:155]
+                page_title = fit_seo_title([
+                    f"{short_name}: Tide, Wind & Chop ({state_abbr})",
+                    f"{short_name}: Tides & Wind ({state_abbr})",
+                    f"{short_name} Tides & Wind",
+                ])
+                raw_desc = (
+                    f"Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for {name} "
+                    f"({region}, {state_abbr})."
+                )
+                if len(raw_desc) > 155:
+                    raw_desc = f"Live NOAA tides, marine wind chop, and 7-day boat launch windows for {short_name} ({region}, {state_abbr})."
+                page_desc = clamp_meta_desc(raw_desc)
                 stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), "Launch & slack timing", False)
                 stat2 = ("Marine Wind", clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "Live NWS"), "NWS coastal forecast", False)
                 stat3 = ("Tide Swing", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("peakTimeDisplay") or "Official NOAA CO-OPS"), False)
-                stat4 = ("Region", region, f"{sub}, OR", True)
-                lede = f"Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for {name} in {region}, Oregon."
+                stat4 = ("Region", region, f"{sub}, {state_abbr}", True)
+                lede = f"Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for {name} in {region}, {state_name}."
                 svg_html = render_tide_svg(s.get("tideCurve") or [], mode="salmon")
                 chart_title = "Today's NOAA Tide Curve"
                 app_h = f"Get {short_name} Calm-Launch Alerts in CoastHook"
@@ -1397,15 +1442,21 @@ def build_oregon_spot_pages(pt_stamp, lastmod_iso):
                 cfs_str = f"{int(round(cfs)):,} CFS" if isinstance(cfs, (int, float)) and cfs > 0 else "Live USGS"
                 trend = clean_text(s.get("trendLabel") or "Observed")
                 band = clean_text(s.get("fishableBandLabel") or s.get("primeBandLabel") or "USGS Gage")
-                page_title = f"{short_name} Flow (CFS) & Steelhead | CoastHook OR"[:60]
-                page_desc = (
-                    f"Live 15-min USGS river flow ({cfs_str}, {trend}) and 7-day rain-flow forecast for {short_name}, Oregon."
-                )[:155]
+                page_title = fit_seo_title([
+                    f"{short_name} Flow (CFS) & Steelhead ({state_abbr})",
+                    f"{short_name} Flow (CFS) & Level",
+                    f"{short_name} River Flow (CFS)",
+                ])
+                raw_desc = (
+                    f"Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast "
+                    f"for the {short_name} in {state_name}."
+                )
+                page_desc = clamp_meta_desc(raw_desc)
                 stat1 = ("Current Flow", cfs_str, "15-min USGS gage", False)
                 stat2 = ("Flow Trend", trend, "48h hydrograph trend", False)
                 stat3 = ("Fishable Band", band, "Target steelhead window", True)
-                stat4 = ("Basin", region, f"{sub}, OR", True)
-                lede = f"Live 15-minute USGS stream discharge ({cfs_str}), 48-hour recession trend, and 7-day weather & rain-flow outlook for {name} in Oregon."
+                stat4 = ("Basin", region, f"{sub}, {state_abbr}", True)
+                lede = f"Live 15-minute USGS stream discharge ({cfs_str}), 48-hour recession trend, and 7-day weather & rain-flow outlook for {name} in {state_name}."
                 svg_html = render_river_svg(
                     s.get("history48h"),
                     s.get("forecast7d"),
@@ -1418,26 +1469,33 @@ def build_oregon_spot_pages(pt_stamp, lastmod_iso):
                 app_p = f"Never miss a prime post-rain drop on the {short_name}. Set free USGS river-drop alerts in the CoastHook app."
                 faqs = [
                     (f"What is the {short_name} flowing at right now?", f"The latest USGS reading is {cfs_str} ({trend}), currently rated {badge_txt}."),
-                    (f"When is the best time to fish the {short_name} for winter steelhead?", "Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse."),
+                    (f"When is the best time to fish the {short_name} for winter steelhead?", f"Most {state_name} coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse."),
                 ]
             else:
-                page_title = f"{short_name} Tides & Wind | CoastHook OR"[:60]
-                page_desc = (
-                    f"Live NOAA tides, wind & 7-day pier fishing/crabbing windows for {short_name} ({region}, OR). "
-                    f"Today: {badge_txt}."
-                )[:155]
+                page_title = fit_seo_title([
+                    f"{short_name}: Tide & Wind ({state_abbr})",
+                    f"{short_name}: Tides & Crabbing",
+                    f"{short_name} Tides & Wind",
+                ])
+                raw_desc = (
+                    f"Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for {name} "
+                    f"({region}, {state_abbr})."
+                )
+                if len(raw_desc) > 155:
+                    raw_desc = f"Live NOAA tides, coastal wind, and 7-day fishing & crabbing windows for {short_name} ({region}, {state_abbr})."
+                page_desc = clamp_meta_desc(raw_desc)
                 stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), "High-slack window", False)
                 stat2 = ("Pier Wind", clean_text(s.get("windDisplay") or s.get("windKtDisplay") or "Live NWS"), "NWS coastal wind", False)
                 stat3 = ("High Tide", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("peakTimeDisplay") or "Official NOAA CO-OPS"), False)
-                stat4 = ("Region", region, f"{sub}, OR", True)
-                lede = f"Live NOAA tide windows, coastal wind forecast, and 7-day outlook for {name} in {region}, Oregon."
+                stat4 = ("Region", region, f"{sub}, {state_abbr}", True)
+                lede = f"Live NOAA tide windows, coastal wind forecast, and 7-day outlook for {name} in {region}, {state_name}."
                 svg_html = render_tide_svg(s.get("tideCurve") or [], mode="squid")
                 chart_title = "Today's NOAA Tide Curve"
                 app_h = f"Get {short_name} Prime-Tide Alerts in CoastHook"
                 app_p = f"Check 7-day tide windows and set free push alerts for {name} in the CoastHook iOS & Android app."
                 faqs = [
                     (f"When is the best tide window at {short_name} today?", f"Today's highlighted window is {stat1[1]} ({badge_txt}) with high tide {stat3[1]}."),
-                    (f"Is {short_name} covered in the CoastHook mobile app?", "Yes — CoastHook v1.2.0 includes full 7-day Oregon Coast & Columbia forecasts for ramps, piers, and steelhead rivers."),
+                    (f"Is {short_name} covered in the CoastHook mobile app?", app_ver_note),
                 ]
 
             rows_7d = build_7day_rows(days, sid, "rivers" if fishery == "steelhead" else fishery)
@@ -1454,24 +1512,71 @@ def build_oregon_spot_pages(pt_stamp, lastmod_iso):
                 else ""
             )
 
-            other_or = [x for x in spots if (x.get("id") or x.get("spotId")) != sid][:6]
+            same_candidates = [x for x in spots if (x.get("id") or x.get("spotId")) != sid]
+            nearest_same = sort_by_distance(s, same_candidates, limit=6)
             nearby_html = "".join(
-                f'<a class="near-card" href="/or/{folder}/{esc(x.get("id") or x.get("spotId"))}/">'
+                f'<a class="near-card" href="/{state_code}/{folder}/{esc(x["_slug"])}/">'
                 f'<div class="near-top"><span class="near-name">{esc(clean_text(x.get("name") or ""))}</span>'
-                f'<span class="{pill_class(clean_text(x.get("ratingBadge") or "Live"))}">{esc(clean_text(x.get("ratingBadge") or "Live"))}</span></div>'
-                f'<div class="near-sub">{esc(clean_text(x.get("regionLabel") or "Oregon Coast"))}</div></a>'
-                for x in other_or
+                f'<span class="near-dist">{f"{dist:.1f} mi" if dist is not None else esc(clean_text(x.get("ratingBadge") or "Live"))}</span></div>'
+                f'<div class="near-sub">{esc(clean_text(x.get("regionLabel") or default_region))} &middot; {esc(clean_text(x.get("ratingBadge") or "Live"))}</div></a>'
+                for dist, x in nearest_same
             )
+
+            # Cross-pillar nearest spots (e.g. Ramp <-> Pier <-> River in the same state)
+            cross_pool = []
+            for _, other_folder, other_short, _ in configs:
+                if other_folder == folder:
+                    continue
+                for ox in spots_by_folder.get(other_folder) or []:
+                    cross_pool.append((other_folder, other_short, ox))
+            cross_scored = []
+            for ofolder, oshort, ox in cross_pool:
+                olat, olon = ox.get("latitude"), ox.get("longitude")
+                d = haversine_miles(lat, lon, olat, olon) if (lat is not None and lon is not None and olat is not None and olon is not None) else 9999.0
+                cross_scored.append((d, ofolder, oshort, ox))
+            cross_scored.sort(key=lambda x: x[0])
+            cross_cards = "".join(
+                f'<a class="near-card" href="/{state_code}/{ofolder}/{esc(ox["_slug"])}/">'
+                f'<div class="near-top"><span class="near-name">{esc(clean_text(ox.get("name") or ""))}</span>'
+                f'<span class="near-dist">{f"{d:.1f} mi" if d < 9000 else esc(oshort)}</span></div>'
+                f'<div class="near-sub">{esc(oshort)} &middot; {esc(clean_text(ox.get("ratingBadge") or "Live"))}</div></a>'
+                for d, ofolder, oshort, ox in cross_scored[:3]
+            )
+            cross_section = (
+                f'<section class="panel"><div class="panel-head"><h2>Nearby {esc(state_name)} Waters</h2>'
+                f'<span class="panel-note">Ramps, Rivers &amp; Piers</span></div>'
+                f'<div class="nearby-grid">{cross_cards}</div></section>'
+                if cross_cards
+                else ""
+            )
+
             faq_html = "".join(f'<div class="qa-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faqs)
+            place_ld = {
+                "@type": "Place",
+                "name": name,
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": sub,
+                    "addressRegion": state_abbr,
+                    "addressCountry": "US",
+                },
+            }
+            if lat is not None and lon is not None:
+                place_ld["geo"] = {
+                    "@type": "GeoCoordinates",
+                    "latitude": round(float(lat), 5),
+                    "longitude": round(float(lon), 5),
+                }
             json_ld = {
                 "@context": "https://schema.org",
                 "@graph": [
                     make_breadcrumb_ld([
                         ("CoastHook", f"{BASE_URL}/"),
-                        ("Oregon", f"{BASE_URL}/or/"),
-                        (hub_short, f"{BASE_URL}/or/{folder}/"),
+                        (state_name, f"{BASE_URL}/{state_code}/"),
+                        (hub_short, f"{BASE_URL}/{state_code}/{folder}/"),
                         (short_name, spot_url),
                     ]),
+                    place_ld,
                     {
                         "@type": "FAQPage",
                         "mainEntity": [
@@ -1483,12 +1588,12 @@ def build_oregon_spot_pages(pt_stamp, lastmod_iso):
             }
 
             spot_body = f"""
-            <div class="crumb"><a href="/">CoastHook</a> / <a href="/or/">Oregon</a> / <a href="/or/{folder}/">{esc(hub_short)}</a> / {esc(short_name)}</div>
+            <div class="crumb"><a href="/">CoastHook</a> / <a href="/{state_code}/">{esc(state_name)}</a> / <a href="/{state_code}/{folder}/">{esc(hub_short)}</a> / {esc(short_name)}</div>
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
                   <span class="{badge_cls}" id="live-status">{esc(badge_txt)}</span>
-                  <span class="meta-loc">{esc(region)} &middot; {esc(sub)}, OR</span>
+                  <span class="meta-loc">{esc(region)} &middot; {esc(sub)}, {esc(state_abbr)}</span>
                 </div>
                 <h1>{esc(name)}</h1>
                 <p class="lede">{esc(lede)}</p>
@@ -1503,20 +1608,22 @@ def build_oregon_spot_pages(pt_stamp, lastmod_iso):
             </section>
             {chart_section}
             {seven_day_html}
-            {app_callout_block(app_h, app_p, campaign=f"web_or_{folder}_{sid}", medium="spot_cta")}
+            {app_callout_block(app_h, app_p, campaign=f"web_{state_code}_{folder}_{slug}", medium="spot_cta")}
             <section class="panel"><div class="panel-head"><h2>Common Questions for {esc(short_name)}</h2></div>{faq_html}</section>
-            <section class="panel"><div class="panel-head"><h2>More {esc(hub_title)}</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid">{nearby_html}</div></section>
-            {live_hydration_script(fishery, sid, region_id="or-coast")}
+            <section class="panel"><div class="panel-head"><h2>Closest {esc(hub_title)}</h2><span class="panel-note">{esc(subtitle)}</span></div><div class="nearby-grid">{nearby_html}</div></section>
+            {cross_section}
+            {live_hydration_script(fishery, sid, region_id=region_id)}
             """
             write_page(
-                f"or/{folder}/{sid}/index.html",
-                render_layout(page_title, page_desc, spot_url, "or", spot_body, json_ld=json_ld, nav_campaign=f"web_or_{folder}_{sid}"),
+                f"{state_code}/{folder}/{slug}/index.html",
+                render_layout(page_title, page_desc, spot_url, state_code, spot_body, json_ld=json_ld, nav_campaign=f"web_{state_code}_{folder}_{slug}"),
             )
-    return or_urls, or_spots_by_folder
+    return urls, spots_by_folder
 
 
-def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
+def build_west_coast_directories(lastmod_iso, regional_spots_by_state=None):
     """Build state-scoped /or/ and /ca/ SEO directories with BreadcrumbList + FAQPage JSON-LD."""
+    regional_spots_by_state = regional_spots_by_state or {}
     generated_urls = []
 
     states = [
@@ -1667,17 +1774,17 @@ def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
             "title": "California Launches, Rivers & Ocean Piers | CoastHook",
             "desc": "California coastal fishing directory: harbor launches, CDFW low-flow steelhead river gages, Dungeness crabbing tides, and ocean piers.",
             "lede": "Harbor launch NOAA stations, CDFW low-flow steelhead river thresholds, Dungeness crabbing tide windows, and public ocean piers from Crescent City to Southern California.",
-            "live_note": "Live in CoastHook today: full 7-day ranked ramp, river, and pier planners cover Washington and Oregon Coast, plus coastwide NOAA tide predictions, major current stations (including Humboldt Bay and San Francisco Bay), GPS Troll HUD, and Catch Logbook. Dedicated California 7-day USGS low-flow cards and swell-period launch scores are next.",
-            "status_eyebrow": "NOAA Tides & Currents Live Today · Regional Cards Upcoming",
-            "status_panel_note": "Coastwide NOAA Today · Regional Scoring Upcoming",
-            "hub_cta_h": "Browse live WA & OR planners & California NOAA tides today",
-            "hub_cta_p": "CoastHook's 7-day ranked planners currently cover Washington and Oregon Coast, while NOAA tide stations and GPS Troll HUD work along the California coast today. Dedicated California 7-day regional cards are next.",
-            "dir_cta_h": "Preview CoastHook today (California 7-day cards upcoming)",
-            "dir_cta_p": "Today's app features full 7-day ranked planners for Washington and Oregon Coast plus NOAA tide lookups and GPS Troll HUD along California. Dedicated California 7-day river, harbor, and crabbing planners are next.",
+            "live_note": "Live in CoastHook v1.3.0 today: full 7-day ranked Northern California & SF Bay planners covering 12 harbor boat launches, 10 coastal steelhead rivers with 15-minute USGS CFS & 5-day CNRFC rain-flow forecasts, and 11 public ocean/bay piers — plus coastwide NOAA tides/currents, GPS Troll HUD, and Catch Logbook. Central & Southern California 7-day ranked cards are next.",
+            "status_eyebrow": "Northern California Live Now (v1.3.0) · SoCal Next",
+            "status_panel_note": "NorCal Live in CoastHook v1.3.0",
+            "hub_cta_h": "Open live 7-day Northern California planners in CoastHook",
+            "hub_cta_p": "CoastHook v1.3.0 includes full 7-day ranked Northern California & SF Bay planners: 12 harbor launches, 10 coastal steelhead rivers with 15-min USGS CFS, and 11 public piers — plus coastwide NOAA tides. Free, no account required.",
+            "dir_cta_h": "Open live 7-day Northern California planners in CoastHook",
+            "dir_cta_p": "CoastHook v1.3.0 includes full 7-day ranked Northern California & SF Bay planners: 12 harbor launches, 10 coastal steelhead rivers with 15-min USGS CFS, and 11 public piers — plus coastwide NOAA tides. Free, no account required.",
             "faqs": [
                 (
-                    "Does CoastHook cover California tides and currents today?",
-                    "CoastHook's mobile app already includes NOAA tide station lookups along California and major current stations such as Humboldt Bay and San Francisco Bay, plus the GPS Troll HUD and Catch Logbook. Full 7-day ranked California river low-flow cards, harbors, and pier swell scores are next (today's 7-day planners cover Washington and Oregon Coast).",
+                    "Does CoastHook cover California tides, rivers, and piers today?",
+                    "Yes — CoastHook v1.3.0 includes full 7-day ranked Northern California & SF Bay planners (12 boat launches from Crescent City to Monterey, 10 coastal steelhead rivers with 15-minute USGS CFS, and 11 public ocean/bay piers), plus coastwide NOAA tide & current lookups, GPS Troll HUD, and Catch Logbook. Central & Southern California ranked cards are next.",
                 ),
                 (
                     "What are CDFW coastal river low-flow closures?",
@@ -1849,6 +1956,31 @@ def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
                 },
             ],
         }
+        st_spots = regional_spots_by_state.get(code) or {}
+        featured_cards = []
+        for f_slug, f_label in [("ramps", "Boat Launch"), ("rivers", "Steelhead River"), ("piers", "Public Pier")]:
+            for sp in (st_spots.get(f_slug) or [])[:2]:
+                sp_slug = sp.get("_slug") or sp.get("id")
+                if not sp_slug:
+                    continue
+                sp_name = clean_text(sp.get("name") or sp_slug)
+                sp_badge = clean_text(sp.get("ratingBadge") or sp.get("windowSubLabel") or "Live")
+                sp_reg = clean_text(sp.get("regionLabel") or st_name)
+                featured_cards.append(
+                    f'<a class="near-card" href="/{code}/{f_slug}/{esc(sp_slug)}/">'
+                    f'<div class="near-top"><span class="near-name">{esc(sp_name)}</span>'
+                    f'<span class="{pill_class(sp_badge)}">{esc(sp_badge)}</span></div>'
+                    f'<div class="near-sub">{esc(f_label)} &middot; {esc(sp_reg)} &rarr;</div></a>'
+                )
+        featured_live_html = (
+            f'<section class="panel"><div class="panel-head">'
+            f'<h2>Live {esc(st_name)} Spot Forecasts</h2>'
+            f'<span class="panel-note">Updated Daily · NOAA / USGS / NWS</span></div>'
+            f'<div class="nearby-grid">{"".join(featured_cards)}</div></section>'
+            if featured_cards
+            else ""
+        )
+
         st_body = f"""
         <div class="crumb"><a href="/">CoastHook</a> / {esc(st_name)}</div>
         <section class="spot-head">
@@ -1874,6 +2006,7 @@ def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
         <section class="hub-grid">
           {''.join(sec_cards)}
         </section>
+        {featured_live_html}
 
         {app_callout_block(
             st["hub_cta_h"],
@@ -1892,7 +2025,7 @@ def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
             render_layout(st["title"], st["desc"], st_url, code, st_body, json_ld=st_ld, nav_campaign=f"web_{code}_hub"),
         )
 
-        # Build each category sub-directory page (/or/ramps/, /or/rivers/, etc.)
+        # Build each category sub-directory page (/or/ramps/, /or/rivers/, /ca/ramps/, etc.)
         for sec in st["sections"]:
             sec_url = f"{BASE_URL}/{code}/{sec['slug']}/"
             generated_urls.append(sec_url)
@@ -1939,28 +2072,51 @@ def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
                 ],
             }
 
-            live_or_grid = ""
-            if code == "or" and or_spots_by_folder and or_spots_by_folder.get(sec["slug"]):
-                or_cards = []
-                for osp in or_spots_by_folder[sec["slug"]]:
-                    osid = osp.get("id") or osp.get("spotId")
-                    if not osid:
+            live_state_grid = ""
+            if sec["slug"] == "crabbing":
+                crab_cards = []
+                for c_folder, c_tag in [("piers", "Crabbing Pier"), ("ramps", "Bay Launch")]:
+                    for osp in (st_spots.get(c_folder) or [])[:6]:
+                        oslug = osp.get("_slug") or osp.get("id")
+                        if not oslug:
+                            continue
+                        oname = clean_text(osp.get("name") or oslug)
+                        obadge = clean_text(osp.get("ratingBadge") or osp.get("windowSubLabel") or "Live")
+                        oreg = clean_text(osp.get("regionLabel") or st_name)
+                        crab_cards.append(
+                            f'<a class="near-card" href="/{code}/{c_folder}/{esc(oslug)}/">'
+                            f'<div class="near-top"><span class="near-name">{esc(oname)}</span>'
+                            f'<span class="{pill_class(obadge)}">{esc(obadge)}</span></div>'
+                            f'<div class="near-sub">{esc(c_tag)} &middot; {esc(oreg)} &rarr;</div></a>'
+                        )
+                if crab_cards:
+                    live_state_grid = (
+                        f'<section class="panel"><div class="panel-head">'
+                        f'<h2>Live {esc(st_name)} Crabbing Pier &amp; Bay Launch Forecasts ({len(crab_cards)})</h2>'
+                        f'<span class="panel-note">High-Slack &amp; Wind Checks</span></div>'
+                        f'<div class="nearby-grid">{"".join(crab_cards)}</div></section>'
+                    )
+            elif st_spots.get(sec["slug"]):
+                sec_cards_live = []
+                for osp in st_spots[sec["slug"]]:
+                    oslug = osp.get("_slug") or osp.get("id")
+                    if not oslug:
                         continue
-                    oname = clean_text(osp.get("name") or osid)
+                    oname = clean_text(osp.get("name") or oslug)
                     obadge = clean_text(osp.get("ratingBadge") or osp.get("windowSubLabel") or "Live")
-                    oreg = clean_text(osp.get("regionLabel") or "Oregon Coast")
-                    or_cards.append(
-                        f'<a class="near-card" href="/or/{sec["slug"]}/{esc(osid)}/">'
+                    oreg = clean_text(osp.get("regionLabel") or st_name)
+                    sec_cards_live.append(
+                        f'<a class="near-card" href="/{code}/{sec["slug"]}/{esc(oslug)}/">'
                         f'<div class="near-top"><span class="near-name">{esc(oname)}</span>'
                         f'<span class="{pill_class(obadge)}">{esc(obadge)}</span></div>'
                         f'<div class="near-sub">{esc(oreg)} &middot; Live 7-Day Forecast &rarr;</div></a>'
                     )
-                if or_cards:
-                    live_or_grid = (
+                if sec_cards_live:
+                    live_state_grid = (
                         f'<section class="panel"><div class="panel-head">'
-                        f'<h2>Live Oregon {esc(sec["nav_label"])} ({len(or_cards)})</h2>'
+                        f'<h2>Live {esc(st_name)} {esc(sec["nav_label"])} ({len(sec_cards_live)})</h2>'
                         f'<span class="panel-note">Live NOAA / USGS / NWS</span></div>'
-                        f'<div class="nearby-grid">{"".join(or_cards)}</div></section>'
+                        f'<div class="nearby-grid">{"".join(sec_cards_live)}</div></section>'
                     )
 
             sec_body = f"""
@@ -1976,7 +2132,7 @@ def build_west_coast_directories(lastmod_iso, or_spots_by_folder=None):
               </div>
               <div class="stamp">West Coast Directory<br/>Updated {esc(lastmod_iso)}</div>
             </section>
-            {live_or_grid}
+            {live_state_grid}
 
             <section class="panel">
               <div class="panel-head">
@@ -2918,15 +3074,50 @@ def build_all():
                 render_layout(page_title, page_desc, spot_url, folder, spot_body, json_ld=json_ld, nav_campaign=f"web_{folder}_{sid}"),
             )
 
-    # Build Live Oregon Coast & Columbia Spot Pages (/or/ramps/*, /or/rivers/*, /or/piers/*)
-    or_spot_urls, or_spots_by_folder = build_oregon_spot_pages(pt_stamp, lastmod_iso)
-    for or_url in or_spot_urls:
-        sitemap_items.append((or_url, lastmod_iso, "daily"))
+    # Build Live Regional Spot Pages: Oregon Coast (/or/*) & Northern California (/ca/*)
+    regional_specs = [
+        {
+            "region_id": "or-coast",
+            "state_code": "or",
+            "state_name": "Oregon",
+            "state_abbr": "OR",
+            "default_region": "Oregon Coast",
+            "subtitle": "Live Oregon Coast & Columbia",
+            "app_ver_note": "Yes — CoastHook v1.3.0 includes full 7-day Oregon Coast & Columbia forecasts for ramps, piers, and steelhead rivers.",
+            "configs": [
+                ("salmon", "ramps", "Oregon Boat Launches", "Oregon Coast Boat Ramps"),
+                ("steelhead", "rivers", "Oregon Steelhead Rivers", "Oregon Coastal Steelhead Rivers"),
+                ("squid", "piers", "Oregon Public Piers", "Oregon Public Piers & Crab Docks"),
+            ],
+        },
+        {
+            "region_id": "ca-north",
+            "state_code": "ca",
+            "state_name": "California",
+            "state_abbr": "CA",
+            "default_region": "Northern California",
+            "subtitle": "Live Northern California & SF Bay",
+            "app_ver_note": "Yes — CoastHook v1.3.0 includes full 7-day Northern California & SF Bay forecasts for launches, piers, and steelhead rivers.",
+            "configs": [
+                ("salmon", "ramps", "California Boat Launches", "Northern California Boat Launches"),
+                ("steelhead", "rivers", "California Steelhead Rivers", "California Coastal Steelhead Rivers"),
+                ("squid", "piers", "California Ocean Piers", "Northern California Ocean & Bay Piers"),
+            ],
+        },
+    ]
+    regional_spot_urls = []
+    regional_spots_by_state = {}
+    for rspec in regional_specs:
+        r_urls, r_spots = build_regional_spot_pages(pt_stamp, lastmod_iso, rspec)
+        regional_spot_urls.extend(r_urls)
+        regional_spots_by_state[rspec["state_code"]] = r_spots
+        for r_url in r_urls:
+            sitemap_items.append((r_url, lastmod_iso, "daily"))
 
-    # Build State-Scoped West Coast Expansion Directories (/or/ and /ca/)
-    wc_pages = build_west_coast_directories(WC_EXPANSION_LASTMOD, or_spots_by_folder=or_spots_by_folder)
+    # Build State-Scoped West Coast Directories (/or/ and /ca/)
+    wc_pages = build_west_coast_directories(lastmod_iso, regional_spots_by_state=regional_spots_by_state)
     for wc_url in wc_pages:
-        sitemap_items.append((wc_url, WC_EXPANSION_LASTMOD, "weekly"))
+        sitemap_items.append((wc_url, lastmod_iso, "daily"))
 
     # Update live 3-pillar app-styled planner widget inside docs/index.html if markers exist
     home_path = os.path.join(DOCS_DIR, "index.html")
@@ -3138,9 +3329,26 @@ def build_all():
         f"- [{clean_text(s['name'])}]({BASE_URL}/piers/{s['id']}/) ({clean_text(s.get('regionLabel',''))}, {clean_text(s.get('subRegion','WA'))})"
         for s in (all_spots.get("piers") or [])
     )
+
+    def regional_llms_lines(st_code, folder, default_sub):
+        spots = (regional_spots_by_state.get(st_code) or {}).get(folder) or []
+        return "\n".join(
+            f"- [{clean_text(s['name'])}]({BASE_URL}/{st_code}/{folder}/{s.get('_slug') or s['id']}/) ({clean_text(s.get('regionLabel') or default_sub)})"
+            for s in spots
+        )
+
+    or_ramps_llms = regional_llms_lines("or", "ramps", "Oregon Coast")
+    or_rivers_llms = regional_llms_lines("or", "rivers", "Oregon Coast")
+    or_piers_llms = regional_llms_lines("or", "piers", "Oregon Coast")
+    ca_ramps_llms = regional_llms_lines("ca", "ramps", "Northern California")
+    ca_rivers_llms = regional_llms_lines("ca", "rivers", "Northern California")
+    ca_piers_llms = regional_llms_lines("ca", "piers", "Northern California")
+    or_spot_count = sum(len(v) for v in (regional_spots_by_state.get("or") or {}).values())
+    ca_spot_count = sum(len(v) for v in (regional_spots_by_state.get("ca") or {}).values())
+
     llms_txt = f"""# CoastHook
 
-> CoastHook (Ramp, River & Pier) is a free fishing and boating conditions web directory and mobile app (iOS and Android) built in Washington by RXL Logic. It combines live NOAA CO-OPS tides and tidal currents, NWS 2.5km marine wind-against-current chop, 15-minute USGS river discharge (CFS) hydrographs, NOAA NWPS 7-day rain-flow projections, WDFW creel/access reference data, and an on-water GPS Troll HUD surface drift check.
+> CoastHook (Ramp, River & Pier) is a free West Coast fishing and boating conditions web directory and mobile app (iOS and Android) built in Washington by RXL Logic. It combines live NOAA CO-OPS tides and tidal currents, NWS 2.5km marine wind-against-current chop, NDBC buoy swell, 15-minute USGS river discharge (CFS) hydrographs, NOAA NWPS/CNRFC rain-flow projections, WDFW/ODFW/CDFW public access reference data, and an on-water GPS Troll HUD surface drift check.
 
 ## Official Links & Store Downloads
 - Website: {BASE_URL}/
@@ -3154,23 +3362,24 @@ def build_all():
 - Facebook: https://www.facebook.com/coasthook/
 - Reddit Community: https://www.reddit.com/r/CoastHook/
 
-## Coverage Status (Honest Scope)
-- **Live Full 7-Day Ranked Planners Today (Washington & Oregon Coast — v1.2.0):**
+## Coverage Status (Honest Scope — v1.3.0)
+- **Live Full 7-Day Ranked Planners Today (126 Spots Across WA, OR & Northern CA):**
   - **Washington:** 32 Puget Sound, Strait of Juan de Fuca & San Juan boat launches (WDFW Marine Areas 4-13), 10 Washington steelhead and salmon rivers with 15-minute USGS CFS hydrographs, and 16 Puget Sound public night squid piers with shoreline bluff wind-shelter scoring.
-  - **Oregon Coast:** 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 NWPS-modeled coastal steelhead & salmon rivers with 15-minute USGS CFS hydrographs, and 10 public crabbing docks/piers. Free to browse without an account.
+  - **Oregon Coast:** 13 boat launches with live NDBC ocean bar swell & USCG bar advisories, 12 NWPS-modeled coastal steelhead & salmon rivers with 15-minute USGS CFS hydrographs, and 10 public crabbing docks/piers.
+  - **Northern California & SF Bay:** 12 harbor boat launches (Crescent City to Monterey), 10 coastal steelhead rivers with 15-minute USGS CFS & 5-day CNRFC rain-flow forecasts, and 11 public ocean & bay piers. Free to browse without an account.
 - **Coastwide Today:** Live NOAA tide station predictions across WA, OR, and CA, major NOAA current stations (including Puget Sound, Yaquina Bay, Humboldt Bay, and San Francisco Bay), GPS Troll HUD surface drift check, and Private Catch Logbook.
-- **Upcoming California Expansion:** Dedicated 7-day ranked California coastal river hydrographs, CDFW low-flow closure status cards, bay crabbing, and boat launch chop planners.
+- **Next Expansion:** Central & Southern California 7-day ranked planners.
 
 ## Primary Hubs
 - [Puget Sound & Strait Boat Ramps (32 Launches)]({BASE_URL}/ramps/)
 - [Washington Steelhead & Salmon Rivers (10 USGS Gages)]({BASE_URL}/rivers/)
 - [Puget Sound Night Squid Piers (16 Public Piers)]({BASE_URL}/piers/)
-- [Oregon Coast Directory (Launches, Rivers, Crabbing, Piers)]({BASE_URL}/or/)
+- [Oregon Coast Directory (35 Live Spots)]({BASE_URL}/or/)
   - [Oregon Boat Launches & Bar-Crossing Tides]({BASE_URL}/or/ramps/)
   - [Oregon Coastal Steelhead Rivers (USGS Gages)]({BASE_URL}/or/rivers/)
   - [Oregon Bay Crabbing Tides]({BASE_URL}/or/crabbing/)
   - [Oregon Public Piers]({BASE_URL}/or/piers/)
-- [California Coast Directory (Harbors, Low-Flow Rivers, Crabbing, Piers)]({BASE_URL}/ca/)
+- [California Coast Directory (33 Live NorCal Spots)]({BASE_URL}/ca/)
   - [California Coastal Boat Launches]({BASE_URL}/ca/ramps/)
   - [California Coastal Steelhead Rivers & CDFW Low-Flow Gages]({BASE_URL}/ca/rivers/)
   - [California Dungeness & Rock Crabbing]({BASE_URL}/ca/crabbing/)
@@ -3185,16 +3394,35 @@ def build_all():
 ## Puget Sound Public Squid Piers (16)
 {pier_lines}
 
+## Oregon Coast Boat Launches ({len((regional_spots_by_state.get('or') or {}).get('ramps') or [])})
+{or_ramps_llms}
+
+## Oregon Coastal Steelhead Rivers ({len((regional_spots_by_state.get('or') or {}).get('rivers') or [])})
+{or_rivers_llms}
+
+## Oregon Coast Crabbing & Public Piers ({len((regional_spots_by_state.get('or') or {}).get('piers') or [])})
+{or_piers_llms}
+
+## Northern California Boat Launches ({len((regional_spots_by_state.get('ca') or {}).get('ramps') or [])})
+{ca_ramps_llms}
+
+## Northern California Steelhead Rivers ({len((regional_spots_by_state.get('ca') or {}).get('rivers') or [])})
+{ca_rivers_llms}
+
+## Northern California Ocean & Bay Piers ({len((regional_spots_by_state.get('ca') or {}).get('piers') or [])})
+{ca_piers_llms}
+
 ## Data Sources & Independence
-- Official public data feeds: NOAA CO-OPS (tides & currents), NWS 2.5km NDFD (marine wind & weather), USGS Water Services (15-min stream discharge), NOAA NWPS (river rain-flow forecasts), and WDFW public access & creel records.
+- Official public data feeds: NOAA CO-OPS (tides & currents), NWS 2.5km NDFD (marine wind & weather), NDBC buoys (ocean swell), USGS Water Services (15-min stream discharge), NOAA NWPS/CNRFC (river rain-flow forecasts), and WDFW/ODFW/CDFW public access & creel records.
 - Independent tool built by RXL Logic. Not affiliated with WDFW, ODFW, CDFW, NOAA, or USGS.
 """
     write_page("llms.txt", llms_txt)
 
     print(
         f"GENERATED_PSEO_OK: piers={counts['piers']}, ramps={counts['ramps']}, "
-        f"rivers={counts['rivers']}, or_spots={len(or_spot_urls)}, wc_expansion={len(wc_pages)}, "
-        f"total_pages={sum(counts.values()) + 3 + len(or_spot_urls) + len(wc_pages)}, sitemap_urls={len(sitemap_items)}"
+        f"rivers={counts['rivers']}, or_spots={or_spot_count}, ca_spots={ca_spot_count}, "
+        f"wc_expansion={len(wc_pages)}, total_pages={sum(counts.values()) + 3 + len(regional_spot_urls) + len(wc_pages)}, "
+        f"sitemap_urls={len(sitemap_items)}"
     )
 
 

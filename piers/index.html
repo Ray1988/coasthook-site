@@ -482,6 +482,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -940,7 +989,7 @@ footer {
             <h1>Puget Sound Squid Piers</h1>
             <p class="lede">Night tide high-slack windows, shoreline bluff wind shelter, and pier lighting across 16 public Puget Sound squid docks.</p>
           </div>
-          <div class="stamp">Updated Jan 1, 8:07 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
+          <div class="stamp">Updated Jan 1, 4:57 PM PT<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
         
         
@@ -988,7 +1037,7 @@ footer {
                     <span class="pill">97 PRIME</span>
                   </div>
                   <div class="window-main mono">10:45p–12:00a</div>
-                  <div class="window-sub">2 mph SW · Calm Wind · High +7.7 ft</div>
+                  <div class="window-sub">2 mph N · Calm Wind · High +7.7 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1057,7 +1106,7 @@ footer {
                     <span class="pill">93 PRIME</span>
                   </div>
                   <div class="window-main mono">10:30p–12:00a</div>
-                  <div class="window-sub">1 mph WSW · Calm Wind · High +8.1 ft</div>
+                  <div class="window-sub">1 mph ENE · Calm Wind · High +8.1 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1126,7 +1175,7 @@ footer {
                     <span class="pill">91 PRIME</span>
                   </div>
                   <div class="window-main mono">10:30p–12:00a</div>
-                  <div class="window-sub">1 mph S · Calm Wind · High +8.0 ft</div>
+                  <div class="window-sub">1 mph NNW · Calm Wind · High +8.0 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1149,7 +1198,7 @@ footer {
                     <span class="pill">89 PRIME</span>
                   </div>
                   <div class="window-main mono">8:30–11:30p</div>
-                  <div class="window-sub">1 mph W · Calm Wind · High +7.3 ft</div>
+                  <div class="window-sub">1 mph N · Calm Wind · High +7.3 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1195,7 +1244,7 @@ footer {
                     <span class="pill">74 GOOD</span>
                   </div>
                   <div class="window-main mono">6:15–9:15p</div>
-                  <div class="window-sub">2 mph SSE · Calm Wind · High +3.3 ft</div>
+                  <div class="window-sub">2 mph NNW · Calm Wind · High +3.3 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1218,7 +1267,7 @@ footer {
                     <span class="pill">74 GOOD</span>
                   </div>
                   <div class="window-main mono">7:30–10:00p</div>
-                  <div class="window-sub">1 mph S · Calm Wind · High +4.7 ft</div>
+                  <div class="window-sub">2 mph N · Calm Wind · High +4.7 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1241,7 +1290,7 @@ footer {
                     <span class="pill">74 GOOD</span>
                   </div>
                   <div class="window-main mono">7:30–10:30p</div>
-                  <div class="window-sub">1 mph S · Calm Wind · High +5.6 ft</div>
+                  <div class="window-sub">2 mph N · Calm Wind · High +5.6 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1250,7 +1299,7 @@ footer {
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/illahee-pier/" data-group="central" data-search="illahee state park pier area 10 bremerton 78 good">
+            <a class="hub-card" href="/piers/illahee-pier/" data-group="central" data-search="illahee state park pier area 10 bremerton closes dusk">
               <div>
                 <div class="hub-card-top">
                   <div>
@@ -1261,10 +1310,10 @@ footer {
                 <div class="window-box">
                   <div class="window-box-top">
                     <span class="window-kicker">BEST &middot; NIGHT</span>
-                    <span class="pill">78 GOOD</span>
+                    <span class="pill pill-amber">CLOSES DUSK</span>
                   </div>
-                  <div class="window-main mono">10:00a–12:15p</div>
-                  <div class="window-sub">1 mph SSW · Calm Wind · High +12.0 ft</div>
+                  <div class="window-main mono">Closes Dusk</div>
+                  <div class="window-sub">0 mph VRB · Calm Wind · High +12.0 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1273,7 +1322,7 @@ footer {
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/point-defiance-pier/" data-group="south" data-search="point defiance boathouse pier area 11 tacoma 78 good">
+            <a class="hub-card" href="/piers/point-defiance-pier/" data-group="south" data-search="point defiance boathouse pier area 11 tacoma closes dusk">
               <div>
                 <div class="hub-card-top">
                   <div>
@@ -1284,10 +1333,10 @@ footer {
                 <div class="window-box">
                   <div class="window-box-top">
                     <span class="window-kicker">BEST &middot; NIGHT</span>
-                    <span class="pill">78 GOOD</span>
+                    <span class="pill pill-amber">CLOSES DUSK</span>
                   </div>
-                  <div class="window-main mono">10:15a–12:30p</div>
-                  <div class="window-sub">1 mph W · Calm Wind · High +12.1 ft</div>
+                  <div class="window-main mono">Closes Dusk</div>
+                  <div class="window-sub">2 mph NNW · Calm Wind · High +12.1 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1296,7 +1345,7 @@ footer {
               </div>
             </a>
             
-            <a class="hub-card" href="/piers/fox-island-pier/" data-group="south" data-search="fox island fishing pier area 13 fox island 78 good">
+            <a class="hub-card" href="/piers/fox-island-pier/" data-group="south" data-search="fox island fishing pier area 13 fox island closes dusk">
               <div>
                 <div class="hub-card-top">
                   <div>
@@ -1307,10 +1356,10 @@ footer {
                 <div class="window-box">
                   <div class="window-box-top">
                     <span class="window-kicker">BEST &middot; NIGHT</span>
-                    <span class="pill">78 GOOD</span>
+                    <span class="pill pill-amber">CLOSES DUSK</span>
                   </div>
-                  <div class="window-main mono">10:30a–12:45p</div>
-                  <div class="window-sub">2 mph NE · Calm Wind · High +13.0 ft</div>
+                  <div class="window-main mono">Closes Dusk</div>
+                  <div class="window-sub">2 mph N · Calm Wind · High +13.0 ft</div>
                 </div>
               </div>
               <div class="hub-metrics">

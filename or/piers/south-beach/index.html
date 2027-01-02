@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Newport: Tide &amp; Wind (OR) | CoastHook</title>
-  <meta name="description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Newport · South Beach Public Fishing Pier (Central Coast, OR)." />
+  <meta name="description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Newport · South Beach Public Fishing Pier (Central Coast, OR)." />
   <link rel="canonical" href="https://coasthook.com/or/piers/south-beach/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Newport: Tide &amp; Wind (OR) | CoastHook" />
-  <meta property="og:description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Newport · South Beach Public Fishing Pier (Central Coast, OR)." />
+  <meta property="og:description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Newport · South Beach Public Fishing Pier (Central Coast, OR)." />
   <meta property="og:url" content="https://coasthook.com/or/piers/south-beach/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Newport: Tide &amp; Wind (OR) | CoastHook" />
-  <meta name="twitter:description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Newport · South Beach Public Fishing Pier (Central Coast, OR)." />
+  <meta name="twitter:description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Newport · South Beach Public Fishing Pier (Central Coast, OR)." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,13 +932,15 @@ footer {
                   <span class="meta-loc">Central Coast &middot; Yaquina Bay, OR</span>
                 </div>
                 <h1>Newport · South Beach Public Fishing Pier</h1>
-                <p class="lede">Live NOAA tide windows, coastal wind forecast, and 7-day outlook for Newport · South Beach Public Fishing Pier in Central Coast, Oregon.</p>
+                <p class="lede">Live NOAA tide windows, coastal wind forecast, and outlook for Newport · South Beach Public Fishing Pier in Central Coast, Oregon.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            
+            
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">7:00–9:30p</div><div class="inst-s">High-slack window</div></div>
-              <div class="inst"><div class="inst-k">Pier Wind</div><div class="inst-v " id="live-wind">7 mph N</div><div class="inst-s">NWS coastal wind</div></div>
+              <div class="inst"><div class="inst-k">Pier Wind</div><div class="inst-v " id="live-wind">8–12 mph N</div><div class="inst-s">Exposed Wind</div></div>
               <div class="inst"><div class="inst-k">High Tide</div><div class="inst-v " id="live-tide">+5.8 ft</div><div class="inst-s">8:18p</div></div>
               <div class="inst"><div class="inst-k">Region</div><div class="inst-v text-val">Central Coast</div><div class="inst-s">Yaquina Bay, OR</div></div>
             </section>
@@ -910,9 +961,9 @@ footer {
       </svg>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">7:00–9:30p</td><td class="td-mono">+5.8 ft @ 8:18p</td><td>7 mph N · Exposed Wind</td><td><span class="pill">90 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">12:00–1:45a</td><td class="td-mono">+4.1 ft</td><td>5 mph NE · Calm Wind</td><td><span class="pill">92 PRIME</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">7:45–9:45a</td><td class="td-mono">+8.8 ft @ 8:30a</td><td>18–23 mph SSW · Likely Sheltered</td><td><span class="pill pill-red">41 SKIP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">10:30p–12:30a</td><td class="td-mono">+6.8 ft @ 11:36p</td><td>28–33 mph S · Windy</td><td><span class="pill pill-red">48 SKIP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">11:00p–1:15a</td><td class="td-mono">+7.1 ft @ 12:12a</td><td>43–53 mph SSW · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">10:00a–12:00p</td><td class="td-mono">+9.0 ft @ 10:42a</td><td>29–37 mph SSW · Extended Wind</td><td><span class="pill">STORM WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">12:00–2:00a</td><td class="td-mono">+7.3 ft @ 12:42a</td><td>33–40 mph S · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">7:00–9:30p</td><td class="td-mono">+5.8 ft @ 8:18p</td><td>8–12 mph N · Exposed Wind</td><td><span class="pill">90 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">12:00–1:45a</td><td class="td-mono">+4.1 ft</td><td>5 mph N · Calm Wind</td><td><span class="pill">92 PRIME</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_or_piers_south-beach_7d_gate" href="/download/?ct=web_or_piers_south-beach_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -926,31 +977,37 @@ footer {
     </section>
     
             <section class="panel"><div class="panel-head"><h2>Common Questions for Newport</h2></div><div class="qa-item"><h3>When is the best tide window at Newport today?</h3><p>Today&#x27;s highlighted window is 7:00–9:30p (90 PRIME) with high tide +5.8 ft.</p></div><div class="qa-item"><h3>Is Newport covered in the CoastHook mobile app?</h3><p>Yes — CoastHook v1.3.0 includes full 7-day Oregon Coast &amp; Columbia forecasts for ramps, piers, and steelhead rivers.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Oregon Public Piers &amp; Crab Docks</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/piers/waldport-dock/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Dock</span><span class="near-dist">13.0 mi</span></div><div class="near-sub">Central Coast &middot; 87 PRIME</div></a><a class="near-card" href="/or/piers/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw Crab Dock</span><span class="near-dist">45.3 mi</span></div><div class="near-sub">Central Coast &middot; 94 PRIME</div></a><a class="near-card" href="/or/piers/garibaldi/"><div class="near-top"><span class="near-name">Port of Garibaldi Public Pier</span><span class="near-dist">64.8 mi</span></div><div class="near-sub">North Coast &middot; 91 PRIME</div></a><a class="near-card" href="/or/piers/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor Crab Docks</span><span class="near-dist">65.3 mi</span></div><div class="near-sub">South Coast &middot; 93 PRIME</div></a><a class="near-card" href="/or/piers/nehalem-jetty/"><div class="near-top"><span class="near-name">Nehalem Bay · Jetty Fishery Dock</span><span class="near-dist">72.5 mi</span></div><div class="near-sub">North Coast &middot; 85 GOOD</div></a><a class="near-card" href="/or/piers/charleston/"><div class="near-top"><span class="near-name">Charleston Marina Crabbing Docks</span><span class="near-dist">89.2 mi</span></div><div class="near-sub">South Coast &middot; 68 FAIR</div></a></div></section>
-            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/south-beach-newport/"><div class="near-top"><span class="near-name">Newport · South Beach Marina (Yaquina)</span><span class="near-dist">0.3 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 98 GLASS LAUNCH</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="near-dist">10.5 mi</span></div><div class="near-sub">Oregon Steelhead Rivers &middot; 95 PRIME</div></a><a class="near-card" href="/or/ramps/depoe-bay/"><div class="near-top"><span class="near-name">Depoe Bay Harbor</span><span class="near-dist">13.0 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; CHECK USCG BAR · Heavy Swell</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Oregon Public Piers &amp; Crab Docks</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/piers/waldport-dock/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Dock</span><span class="near-dist">13.0 mi</span></div><div class="near-sub">Central Coast &middot; CLOSES DUSK</div></a><a class="near-card" href="/or/piers/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw Crab Dock</span><span class="near-dist">45.3 mi</span></div><div class="near-sub">Central Coast &middot; 96 PRIME</div></a><a class="near-card" href="/or/piers/garibaldi/"><div class="near-top"><span class="near-name">Port of Garibaldi Public Pier</span><span class="near-dist">64.8 mi</span></div><div class="near-sub">North Coast &middot; 91 PRIME</div></a><a class="near-card" href="/or/piers/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor Crab Docks</span><span class="near-dist">65.3 mi</span></div><div class="near-sub">South Coast &middot; 99 PRIME</div></a><a class="near-card" href="/or/piers/nehalem-jetty/"><div class="near-top"><span class="near-name">Nehalem Bay · Jetty Fishery Dock</span><span class="near-dist">72.5 mi</span></div><div class="near-sub">North Coast &middot; CLOSES DUSK</div></a><a class="near-card" href="/or/piers/charleston/"><div class="near-top"><span class="near-name">Charleston Marina Crabbing Docks</span><span class="near-dist">89.2 mi</span></div><div class="near-sub">South Coast &middot; 90 PRIME</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/south-beach-newport/"><div class="near-top"><span class="near-name">Newport · South Beach Marina (Yaquina)</span><span class="near-dist">0.3 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 88 GLASS LAUNCH</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="near-dist">10.5 mi</span></div><div class="near-sub">Oregon Steelhead Rivers &middot; 95 PRIME</div></a><a class="near-card" href="/or/ramps/depoe-bay/"><div class="near-top"><span class="near-name">Depoe Bay Harbor</span><span class="near-dist">13.0 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; CHECK USCG BAR · Heavy Swell</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=or-coast&fishery=squid";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "or-pier-south-beach"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "or-pier-south-beach"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("squid" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        var tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "";
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

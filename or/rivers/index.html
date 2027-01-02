@@ -406,6 +406,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -864,9 +913,9 @@ footer {
                 <h1>Oregon Coastal Steelhead &amp; Salmon Rivers (USGS Gages)</h1>
                 <p class="lede">North, central, and south coast Oregon steelhead and salmon watersheds mapped to their primary USGS discharge gages.</p>
               </div>
-              <div class="stamp">West Coast Directory<br/>Updated 2027-01-01</div>
+              <div class="stamp">West Coast Directory<br/>Updated 2027-01-02</div>
             </section>
-            <section class="panel"><div class="panel-head"><h2>Live Oregon Coastal Rivers (12)</h2><span class="panel-note">Live NOAA / USGS / NWS</span></div><div class="nearby-grid"><a class="near-card" href="/or/rivers/wilson-tillamook/"><div class="near-top"><span class="near-name">Wilson River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/sandy-marmot/"><div class="near-top"><span class="near-name">Sandy River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="pill">95 PRIME</span></div><div class="near-sub">Central Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/trask-tillamook/"><div class="near-top"><span class="near-name">Trask River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/nestucca-beaver/"><div class="near-top"><span class="near-name">Nestucca River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">South Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/rogue-agness/"><div class="near-top"><span class="near-name">Rogue River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">South Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/nehalem-foss/"><div class="near-top"><span class="near-name">Nehalem River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/alsea-tidewater/"><div class="near-top"><span class="near-name">Alsea River</span><span class="pill pill-amber">53 FAIR</span></div><div class="near-sub">Central Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/chetco-brookings/"><div class="near-top"><span class="near-name">Chetco River</span><span class="pill pill-red">35 SKIP</span></div><div class="near-sub">South Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/umpqua-elkton/"><div class="near-top"><span class="near-name">Umpqua River</span><span class="pill pill-red">35 SKIP</span></div><div class="near-sub">South Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/siuslaw-mapleton/"><div class="near-top"><span class="near-name">Siuslaw River</span><span class="pill pill-red">35 SKIP</span></div><div class="near-sub">Central Coast &middot; Live 7-Day Forecast &rarr;</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Live Oregon Coastal Rivers (12)</h2><span class="panel-note">Live NOAA / USGS / NWS</span></div><div class="nearby-grid"><a class="near-card" href="/or/rivers/wilson-tillamook/"><div class="near-top"><span class="near-name">Wilson River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/sandy-marmot/"><div class="near-top"><span class="near-name">Sandy River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="pill">95 PRIME</span></div><div class="near-sub">Central Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/trask-tillamook/"><div class="near-top"><span class="near-name">Trask River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/nestucca-beaver/"><div class="near-top"><span class="near-name">Nestucca River</span><span class="pill">95 PRIME</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/rogue-agness/"><div class="near-top"><span class="near-name">Rogue River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">South Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/siuslaw-mapleton/"><div class="near-top"><span class="near-name">Siuslaw River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">Central Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">South Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/alsea-tidewater/"><div class="near-top"><span class="near-name">Alsea River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">Central Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/nehalem-foss/"><div class="near-top"><span class="near-name">Nehalem River</span><span class="pill pill-amber">67 FAIR</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/umpqua-elkton/"><div class="near-top"><span class="near-name">Umpqua River</span><span class="pill pill-red">35 SKIP</span></div><div class="near-sub">South Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/or/rivers/chetco-brookings/"><div class="near-top"><span class="near-name">Chetco River</span><span class="pill pill-red">35 SKIP</span></div><div class="near-sub">South Coast &middot; Live Forecast &rarr;</div></a></div></section>
 
             <section class="panel">
               <div class="panel-head">

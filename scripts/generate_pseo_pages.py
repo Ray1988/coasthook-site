@@ -411,6 +411,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -865,13 +914,44 @@ def lower_first(s):
     return parts[0].lower() + (" " + parts[1] if len(parts) > 1 else "")
 
 
-def pill_class(badge_or_tier):
+def pill_class(badge_or_tier, tier=None):
     b = str(badge_or_tier or "").upper()
-    if any(k in b for k in ["BLOWN", "ROUGH", "CLOSED", "AVOID", "POOR", "SKIP", "MUDDY"]):
+    t = str(tier or "").upper()
+    if any(k in b for k in ["USCG", "BAR", "SWELL", "HEAVY", "DANGEROUS", "HAZARD", "BLOWN", "ROUGH", "STEEP", "CLOSED", "AVOID", "POOR", "SKIP", "MUDDY"]):
         return "pill pill-red"
-    if any(k in b for k in ["FAIR", "CHOP", "EXPOSED", "WIND", "HIGH", "RISING", "LOW", "SLOW", "WAIT"]):
+    if any(k in b for k in ["CLOSES", "LIVE GAUGE", "CAUTION", "ADVISORY", "FAIR", "CHOP", "EXPOSED", "WIND", "HIGH", "RISING", "LOW", "SLOW", "WAIT"]):
+        return "pill pill-amber"
+    if t in ("SKIP", "DANGEROUS", "AVOID", "BLOWN_OUT"):
+        return "pill pill-red"
+    if t in ("FAIR", "CAUTION", "MARGINAL"):
         return "pill pill-amber"
     return "pill"
+
+
+def pick_matching_salmon_window(spot):
+    """Select the salmonWindow matching spot.bestWindow (never blindly pick morning sws[0])."""
+    sws = spot.get("salmonWindows") or []
+    if not sws:
+        return {}
+    bw = clean_text(spot.get("bestWindow") or "")
+    if bw:
+        for w in sws:
+            if clean_text(w.get("dockWindow") or "") == bw:
+                return w
+    for w in sws:
+        if not w.get("passedToday"):
+            return w
+    return sws[0]
+
+
+def make_campaign_slug(prefix, sid="", suffix=""):
+    """Build <=40-char App Store Connect `ct` campaign slug without truncating suffix."""
+    s = str(sid or "").strip()
+    core = f"{prefix}_{s}" if s else str(prefix or "web").strip()
+    max_core = max(8, 40 - len(suffix))
+    if len(core) > max_core:
+        core = core[:max_core].rstrip("-_")
+    return f"{core}{suffix}"
 
 
 def haversine_miles(lat1, lon1, lat2, lon2):
@@ -1152,8 +1232,10 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
     ld_tag = ""
     if json_ld:
         ld_tag = f'<script type="application/ld+json">\n{json.dumps(json_ld, indent=2)}\n</script>'
-    nav_ios = ios_store_url(f"{nav_campaign}_nav")
-    nav_and = android_store_url(f"{nav_campaign}_nav", medium="top_nav")
+    nav_ct = make_campaign_slug(nav_campaign, "", "_nav")
+    sticky_ct = make_campaign_slug(nav_campaign, "", "_sticky")
+    nav_ios = ios_store_url(nav_ct)
+    nav_and = android_store_url(nav_ct, medium="top_nav")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1188,8 +1270,8 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
         <a href="/piers/" class="{'active' if active_nav=='piers' else ''}">Squid Piers</a>
         <a href="/or/" class="{'active' if active_nav=='or' else ''}">OR</a>
         <a href="/ca/" class="{'active' if active_nav=='ca' else ''}">CA</a>
-        <a class="nav-store nav-ios" data-store-cta="ios" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_ios)}" target="_blank" rel="noopener">iOS App</a>
-        <a class="nav-store" data-store-cta="android" data-campaign="{esc(nav_campaign)}_nav" href="{esc(nav_and)}" target="_blank" rel="noopener">Android</a>
+        <a class="nav-store nav-ios" data-store-cta="ios" data-campaign="{esc(nav_ct)}" href="{esc(nav_ios)}" target="_blank" rel="noopener">iOS App</a>
+        <a class="nav-store" data-store-cta="android" data-campaign="{esc(nav_ct)}" href="{esc(nav_and)}" target="_blank" rel="noopener">Android</a>
       </nav>
     </div>
   </header>
@@ -1219,7 +1301,7 @@ def render_layout(title, desc, canonical, active_nav, body_html, json_ld=None, n
         <div class="mab-sub">Free 7-Day Ramps, Rivers &amp; Piers</div>
       </div>
     </div>
-    <a class="mab-btn" href="/download/?ct={esc(nav_campaign)}_sticky">Get Free</a>
+    <a class="mab-btn" href="/download/?ct={esc(sticky_ct)}">Get Free</a>
   </div>
   <script defer src="/assets/analytics.js"></script>
 </body>
@@ -1244,40 +1326,58 @@ def app_callout_block(heading, copy, campaign="web_cta", medium="pseo_cta"):
     """
 
 
-def live_hydration_script(fishery, spot_id, region_id=None):
-    q = f"regionId={region_id}&fishery={fishery}" if region_id else f"fishery={fishery}"
+def live_hydration_script(fishery, spot_id, region_id=None, separate_tide_time=False):
+    api_fishery = "steelhead" if fishery in ("rivers", "steelhead") else fishery
+    q = f"regionId={region_id}&fishery={api_fishery}" if region_id else f"fishery={api_fishery}"
     is_river = fishery in ("rivers", "steelhead")
     if is_river:
         body_js = """
         var cfsVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
         set("live-window", cfsVal);
-        set("live-wind", s.trendLabel || s.windKtDisplay || s.windDisplay);
-        set("live-status", s.ratingBadge || s.windowSubLabel);"""
-    else:
+        set("live-wind", s.trendLabel || "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);"""
+    elif fishery == "squid":
+        tide_js = (
+            'var tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "";'
+            if separate_tide_time
+            else 'var tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace(/->/g, "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";'
+        )
         body_js = f"""
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("{fishery}" === "squid") {{
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        }} else {{
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }}
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        {tide_js}
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);"""
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);"""
+    else:
+        body_js = """
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);"""
     return f"""
     <script>
     (function() {{
       var api = "{API_BASE}/planner/7day?{q}";
+      function pillClass(txt, tier) {{
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }}
       fetch(api, {{ mode: "cors" }}).then(function(r) {{
         return r.ok ? r.json() : null;
       }}).then(function(data) {{
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) {{ return x.id === "{spot_id}"; }});
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) {{ return (x.id || x.spotId) === "{spot_id}"; }});
         if (!s) return;
         var set = function(id, v) {{ var el = document.getElementById(id); if (el && v) el.textContent = v; }};
+        var setStatus = function(v, tier) {{ var el = document.getElementById("live-status"); if (el && v) {{ el.textContent = v; el.className = pillClass(v, tier); }} }};
         {body_js}
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today\\)/i, "");
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\\s*\\(Today(?:\\s+Live)?\\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }}).catch(function() {{}});
     }})();
@@ -1296,14 +1396,19 @@ def write_page(rel_path, content):
             f.write(content)
 
 
-def build_7day_rows(days, spot_id, fishery):
+def build_7day_rows(days, spot_id, fishery, free_days=2, app_campaign=None):
     rows = []
-    for d in days[:7]:
+    locked_labels = []
+    for idx, d in enumerate(days[:7]):
         day_lbl = clean_text(d.get("fullLabel") or f"{d.get('dayShortLabel','')} {d.get('dateMdLabel','')}")
         if d.get("dayOffset") == 0 and "Today" not in day_lbl:
             day_lbl = f"{day_lbl} · Today"
-        match = next((x for x in (d.get("spots") or []) if x.get("id") == spot_id), None)
+        day_spots = (d.get("spots") or []) + (d.get("observedOnlySpots") or [])
+        match = next((x for x in day_spots if (x.get("id") or x.get("spotId")) == spot_id), None)
         if not match:
+            continue
+        if free_days is not None and idx >= free_days:
+            locked_labels.append(clean_text(d.get("dayShortLabel") or day_lbl.split(" ")[0]))
             continue
         win = clean_text(match.get("bestWindow") or "Check app")
         win_sub = ""
@@ -1311,21 +1416,28 @@ def build_7day_rows(days, spot_id, fishery):
             tide_col = f"{clean_text(match.get('peakHighDisplay',''))} @ {clean_text(match.get('peakTimeDisplay',''))}".strip(" @")
             wind_col = f"{clean_text(match.get('windDisplay',''))} · {clean_text(match.get('shelterBadge',''))}".strip(" ·")
         elif fishery == "salmon":
-            sws = match.get("salmonWindows") or []
-            if sws and sws[0].get("biteWindow"):
-                bw = clean_text(sws[0].get("biteWindow"))
-                sl = clean_text(sws[0].get("slackClock") or "")
-                win_sub = f"Bite {bw}" + (f" · Slack {sl}" if sl else "")
-            elif match.get("windowSubLabel"):
+            matched_w = pick_matching_salmon_window(match)
+            if match.get("windowSubLabel"):
                 win_sub = clean_text(match.get("windowSubLabel"))
+            elif matched_w and matched_w.get("biteWindow"):
+                bw = clean_text(matched_w.get("biteWindow"))
+                sl = clean_text(matched_w.get("slackClock") or "")
+                win_sub = f"Bite {bw}" + (f" · Slack {sl}" if sl else "")
             tide_col = clean_text(match.get("peakHighDisplay") or match.get("currentFlowLabel") or "")
             wind_col = f"{clean_text(match.get('windKtDisplay') or match.get('windDisplay') or '')} · {clean_text(match.get('shelterBadge',''))}".strip(" ·")
         else:
-            cfs_n = match.get("projectedCfs") or match.get("currentObservedCfs")
-            tide_col = f"{int(round(cfs_n)):,} CFS" if cfs_n else "USGS Live"
+            day_off = d.get("dayOffset") if d.get("dayOffset") is not None else idx
+            proj_cfs = match.get("projectedCfs")
+            obs_cfs = match.get("currentObservedCfs")
+            if proj_cfs:
+                tide_col = f"{int(round(proj_cfs)):,} CFS"
+            elif day_off == 0 and obs_cfs:
+                tide_col = f"{int(round(obs_cfs)):,} CFS"
+            else:
+                tide_col = "Live Gauge Only"
             wind_col = clean_text(match.get("rainDisplay") or match.get("trendLabel") or "")
         badge = clean_text(match.get("ratingBadge") or match.get("windowSubLabel") or "")
-        pcls = pill_class(badge)
+        pcls = pill_class(badge, match.get("ratingTier"))
         win_cell = f'{esc(win)}<span class="td-sub">{esc(win_sub)}</span>' if win_sub else esc(win)
         rows.append(
             f"<tr>"
@@ -1335,6 +1447,20 @@ def build_7day_rows(days, spot_id, fishery):
             f"<td>{esc(wind_col)}</td>"
             f'<td><span class="{pcls}">{esc(badge)}</span></td>'
             f"</tr>"
+        )
+    if locked_labels:
+        gate_campaign = make_campaign_slug(app_campaign or f"web_{fishery}_{spot_id}", "", "_7d_gate")
+        ct = urllib.parse.quote(gate_campaign)
+        span_txt = f"{locked_labels[0]}–{locked_labels[-1]}" if len(locked_labels) > 1 else locked_labels[0]
+        rows.append(
+            f'<tr class="outlook-gate-row"><td colspan="5">'
+            f'<div class="outlook-gate-box">'
+            f'<div class="outlook-gate-copy">'
+            f'<strong>Days 3&ndash;7 ({esc(span_txt)}) + Free Prime-Window Push Alerts</strong>'
+            f'<span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span>'
+            f'</div>'
+            f'<a class="outlook-gate-btn" data-store-cta="smart" data-campaign="{esc(gate_campaign)}" href="/download/?ct={ct}">Unlock 7-Day in App &rarr;</a>'
+            f'</div></td></tr>'
         )
     return "".join(rows)
 
@@ -1405,12 +1531,15 @@ def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
             region = clean_text(s.get("regionLabel") or default_region)
             sub = clean_text(s.get("subRegion") or state_name)
             badge_txt = clean_text(s.get("ratingBadge") or s.get("windowSubLabel") or "Live")
-            badge_cls = pill_class(badge_txt)
+            badge_cls = pill_class(badge_txt, s.get("ratingTier"))
             lat, lon = s.get("latitude"), s.get("longitude")
             spot_url = f"{BASE_URL}/{state_code}/{folder}/{slug}/"
             urls.append(spot_url)
 
             short_name = shorten_spot_name(name.split("—")[0].strip())
+            base_campaign = make_campaign_slug(f"web_{state_code}_{folder}", slug)
+            bar_alert_html = ""
+            river_notes_html = ""
             if fishery == "salmon":
                 page_title = fit_seo_title([
                     f"{short_name}: Tide, Wind & Chop ({state_abbr})",
@@ -1418,45 +1547,59 @@ def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
                     f"{short_name} Tides & Wind",
                 ])
                 raw_desc = (
-                    f"Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for {name} "
+                    f"Live NOAA tides, marine wind chop, bar conditions, and launch windows for {name} "
                     f"({region}, {state_abbr})."
                 )
                 if len(raw_desc) > 155:
-                    raw_desc = f"Live NOAA tides, marine wind chop, and 7-day boat launch windows for {short_name} ({region}, {state_abbr})."
+                    raw_desc = f"Live NOAA tides, marine wind chop, and boat launch windows for {short_name} ({region}, {state_abbr})."
                 page_desc = clamp_meta_desc(raw_desc)
-                stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), "Launch & slack timing", False)
-                stat2 = ("Marine Wind", clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "Live NWS"), "NWS coastal forecast", False)
-                stat3 = ("Tide Swing", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("peakTimeDisplay") or "Official NOAA CO-OPS"), False)
+                bar_adv = clean_text(s.get("barAdvisory") or s.get("launchHazardNote") or "")
+                buoy_h = s.get("buoyWaveHeightFt")
+                buoy_p = s.get("buoyPeriodSec")
+                swell_extra = f" (NDBC buoy {buoy_h:.1f} ft @ {int(round(buoy_p))}s)" if (isinstance(buoy_h, (int, float)) and buoy_h > 0 and isinstance(buoy_p, (int, float)) and buoy_p > 0) else ""
+                if bar_adv:
+                    bar_alert_html = f'<div class="bar-alert-banner"><strong>Ocean Bar &amp; Swell Safety:</strong> {esc(bar_adv)}{esc(swell_extra)}. Always verify official USCG bar restrictions and NWS marine advisories before crossing.</div>'
+                stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), clean_text(s.get("windowSubLabel") or "Launch & slack timing"), False)
+                stat2 = ("Marine Wind", clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "Live NWS"), clean_text(s.get("shelterBadge") or "NWS coastal forecast"), False)
+                stat3 = ("Launch → Haul-Out Tide", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("currentFlowLabel") or "Official NOAA CO-OPS"), False)
                 stat4 = ("Region", region, f"{sub}, {state_abbr}", True)
-                lede = f"Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for {name} in {region}, {state_name}."
+                lede = f"Live NOAA CO-OPS tides, NWS marine wind, and bar/launch windows for {name} in {region}, {state_name}."
                 svg_html = render_tide_svg(s.get("tideCurve") or [], mode="salmon")
                 chart_title = "Today's NOAA Tide Curve"
                 app_h = f"Get {short_name} Calm-Launch Alerts in CoastHook"
                 app_p = f"Track 7-day launch windows, wind chop, and ocean bar conditions for {name} in the free CoastHook iOS & Android app."
+                bar_faq_note = f" Bar/swell advisory: {bar_adv}{swell_extra}." if bar_adv else ""
                 faqs = [
-                    (f"What are today's launch conditions at {short_name}?", f"Current status is {badge_txt} with {stat2[1]} wind and {stat3[1]} tide swing."),
-                    (f"Where does CoastHook get {short_name} tide and wind data?", "All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts."),
+                    (f"What are today's launch conditions at {short_name}?", f"Current status is {badge_txt} with {stat2[1]} wind and {stat3[1]} tide swing.{bar_faq_note}"),
+                    (f"Where does CoastHook get {short_name} tide and wind data?", "All tides come from official NOAA CO-OPS stations, offshore swell from NDBC buoys, and marine wind from NWS 2.5km NDFD forecasts."),
                 ]
             elif fishery == "steelhead":
                 cfs = s.get("currentObservedCfs")
                 cfs_str = f"{int(round(cfs)):,} CFS" if isinstance(cfs, (int, float)) and cfs > 0 else "Live USGS"
                 trend = clean_text(s.get("trendLabel") or "Observed")
                 band = clean_text(s.get("fishableBandLabel") or s.get("primeBandLabel") or "USGS Gage")
+                gage_ft = s.get("gageHeightFt")
+                stage_sub = f"Stage {gage_ft:.2f} ft · 15-min USGS" if isinstance(gage_ft, (int, float)) and gage_ft > 0 else "15-min USGS gage"
+                blown_cfs = s.get("blownOutCfs")
+                reg_note = clean_text(s.get("wdfwNote") or "")
                 page_title = fit_seo_title([
                     f"{short_name} Flow (CFS) & Steelhead ({state_abbr})",
                     f"{short_name} Flow (CFS) & Level",
                     f"{short_name} River Flow (CFS)",
                 ])
                 raw_desc = (
-                    f"Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast "
+                    f"Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast "
                     f"for the {short_name} in {state_name}."
                 )
                 page_desc = clamp_meta_desc(raw_desc)
-                stat1 = ("Current Flow", cfs_str, "15-min USGS gage", False)
-                stat2 = ("Flow Trend", trend, "48h hydrograph trend", False)
-                stat3 = ("Fishable Band", band, "Target steelhead window", True)
+                stat1 = ("Current Flow", cfs_str, stage_sub, False)
+                stat2 = ("Flow Trend", trend, clean_text(s.get("windowSubLabel") or "48h hydrograph trend"), False)
+                stat3 = ("Fishable Band", band, (f"High/muddy >{int(round(blown_cfs)):,} CFS" if isinstance(blown_cfs, (int, float)) and blown_cfs > 0 else "Target steelhead window"), True)
                 stat4 = ("Basin", region, f"{sub}, {state_abbr}", True)
-                lede = f"Live 15-minute USGS stream discharge ({cfs_str}), 48-hour recession trend, and 7-day weather & rain-flow outlook for {name} in {state_name}."
+                lede = f"Live 15-minute USGS stream discharge ({cfs_str}), 48-hour recession trend, and weather & rain-flow outlook for {name} in {state_name}."
+                if reg_note:
+                    agency_lbl = "CDFW Low-Flow & Regulation Note" if state_code == "ca" else "ODFW Regulation Note"
+                    river_notes_html = f'<div class="why-banner"><strong>{agency_lbl}:</strong> {esc(reg_note)}</div>'
                 svg_html = render_river_svg(
                     s.get("history48h"),
                     s.get("forecast7d"),
@@ -1467,9 +1610,10 @@ def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
                 chart_title = "48-Hour USGS Flow Hydrograph"
                 app_h = f"Get {short_name} River-Drop Push Alerts"
                 app_p = f"Never miss a prime post-rain drop on the {short_name}. Set free USGS river-drop alerts in the CoastHook app."
+                extra_reg = f" {reg_note}" if reg_note else ""
                 faqs = [
                     (f"What is the {short_name} flowing at right now?", f"The latest USGS reading is {cfs_str} ({trend}), currently rated {badge_txt}."),
-                    (f"When is the best time to fish the {short_name} for winter steelhead?", f"Most {state_name} coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse."),
+                    (f"When is the best time to fish the {short_name} for winter steelhead?", f"Most {state_name} coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band ({band}) after a rain pulse.{extra_reg}"),
                 ]
             else:
                 page_title = fit_seo_title([
@@ -1478,31 +1622,36 @@ def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
                     f"{short_name} Tides & Wind",
                 ])
                 raw_desc = (
-                    f"Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for {name} "
+                    f"Live NOAA tide windows, coastal wind shelter, and fishing & crabbing forecast for {name} "
                     f"({region}, {state_abbr})."
                 )
                 if len(raw_desc) > 155:
-                    raw_desc = f"Live NOAA tides, coastal wind, and 7-day fishing & crabbing windows for {short_name} ({region}, {state_abbr})."
+                    raw_desc = f"Live NOAA tides, coastal wind, and fishing & crabbing windows for {short_name} ({region}, {state_abbr})."
                 page_desc = clamp_meta_desc(raw_desc)
-                stat1 = ("Best Window", clean_text(s.get("bestWindow") or "Check 7-Day"), "High-slack window", False)
-                stat2 = ("Pier Wind", clean_text(s.get("windDisplay") or s.get("windKtDisplay") or "Live NWS"), "NWS coastal wind", False)
+                best_win = clean_text(s.get("bestWindow") or "Check 7-Day")
+                stat1 = ("Best Window", best_win, "Daylight access only" if "dusk" in best_win.lower() else "High-slack window", False)
+                stat2 = ("Pier Wind", clean_text(s.get("windDisplay") or s.get("windKtDisplay") or "Live NWS"), clean_text(s.get("shelterBadge") or "NWS coastal wind"), False)
                 stat3 = ("High Tide", clean_text(s.get("peakHighDisplay") or "NOAA MLLW"), clean_text(s.get("peakTimeDisplay") or "Official NOAA CO-OPS"), False)
                 stat4 = ("Region", region, f"{sub}, {state_abbr}", True)
-                lede = f"Live NOAA tide windows, coastal wind forecast, and 7-day outlook for {name} in {region}, {state_name}."
+                lede = f"Live NOAA tide windows, coastal wind forecast, and outlook for {name} in {region}, {state_name}."
                 svg_html = render_tide_svg(s.get("tideCurve") or [], mode="squid")
                 chart_title = "Today's NOAA Tide Curve"
                 app_h = f"Get {short_name} Prime-Tide Alerts in CoastHook"
                 app_p = f"Check 7-day tide windows and set free push alerts for {name} in the CoastHook iOS & Android app."
+                if "closes dusk" in best_win.lower():
+                    faq_win_ans = f"{short_name} is a daylight-only pier that closes at dusk. High tide is {stat3[1]} ({stat3[2]}); check the CoastHook app for tomorrow's daylight tide windows."
+                else:
+                    faq_win_ans = f"Today's highlighted window is {best_win} ({badge_txt}) with high tide {stat3[1]}."
                 faqs = [
-                    (f"When is the best tide window at {short_name} today?", f"Today's highlighted window is {stat1[1]} ({badge_txt}) with high tide {stat3[1]}."),
+                    (f"When is the best tide window at {short_name} today?", faq_win_ans),
                     (f"Is {short_name} covered in the CoastHook mobile app?", app_ver_note),
                 ]
 
-            rows_7d = build_7day_rows(days, sid, "rivers" if fishery == "steelhead" else fishery)
+            rows_7d = build_7day_rows(days, sid, "rivers" if fishery == "steelhead" else fishery, free_days=2, app_campaign=base_campaign)
             seven_day_html = (
-                f"""<section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody>{''.join(rows_7d)}</tbody></table></div></section>"""
+                f"""<section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody>{rows_7d}</tbody></table></div></section>"""
                 if rows_7d
                 else ""
             )
@@ -1600,6 +1749,8 @@ def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
               </div>
               <div class="stamp" id="live-updated">Snapshot {esc(pt_stamp)}<br/>{esc(day_label)}</div>
             </section>
+            {bar_alert_html}
+            {river_notes_html}
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst"><div class="inst-k">{esc(stat1[0])}</div><div class="inst-v {'text-val' if stat1[3] else ''}" id="live-window">{esc(stat1[1])}</div><div class="inst-s">{esc(stat1[2])}</div></div>
               <div class="inst"><div class="inst-k">{esc(stat2[0])}</div><div class="inst-v {'text-val' if stat2[3] else ''}" id="live-wind">{esc(stat2[1])}</div><div class="inst-s">{esc(stat2[2])}</div></div>
@@ -1608,15 +1759,15 @@ def build_regional_spot_pages(pt_stamp, lastmod_iso, region_spec):
             </section>
             {chart_section}
             {seven_day_html}
-            {app_callout_block(app_h, app_p, campaign=f"web_{state_code}_{folder}_{slug}", medium="spot_cta")}
+            {app_callout_block(app_h, app_p, campaign=base_campaign, medium="spot_cta")}
             <section class="panel"><div class="panel-head"><h2>Common Questions for {esc(short_name)}</h2></div>{faq_html}</section>
             <section class="panel"><div class="panel-head"><h2>Closest {esc(hub_title)}</h2><span class="panel-note">{esc(subtitle)}</span></div><div class="nearby-grid">{nearby_html}</div></section>
             {cross_section}
-            {live_hydration_script(fishery, sid, region_id=region_id)}
+            {live_hydration_script(fishery, sid, region_id=region_id, separate_tide_time=(fishery == "squid"))}
             """
             write_page(
                 f"{state_code}/{folder}/{slug}/index.html",
-                render_layout(page_title, page_desc, spot_url, state_code, spot_body, json_ld=json_ld, nav_campaign=f"web_{state_code}_{folder}_{slug}"),
+                render_layout(page_title, page_desc, spot_url, state_code, spot_body, json_ld=json_ld, nav_campaign=base_campaign),
             )
     return urls, spots_by_folder
 
@@ -2086,7 +2237,7 @@ def build_west_coast_directories(lastmod_iso, regional_spots_by_state=None):
                         crab_cards.append(
                             f'<a class="near-card" href="/{code}/{c_folder}/{esc(oslug)}/">'
                             f'<div class="near-top"><span class="near-name">{esc(oname)}</span>'
-                            f'<span class="{pill_class(obadge)}">{esc(obadge)}</span></div>'
+                            f'<span class="{pill_class(obadge, osp.get("ratingTier"))}">{esc(obadge)}</span></div>'
                             f'<div class="near-sub">{esc(c_tag)} &middot; {esc(oreg)} &rarr;</div></a>'
                         )
                 if crab_cards:
@@ -2108,8 +2259,8 @@ def build_west_coast_directories(lastmod_iso, regional_spots_by_state=None):
                     sec_cards_live.append(
                         f'<a class="near-card" href="/{code}/{sec["slug"]}/{esc(oslug)}/">'
                         f'<div class="near-top"><span class="near-name">{esc(oname)}</span>'
-                        f'<span class="{pill_class(obadge)}">{esc(obadge)}</span></div>'
-                        f'<div class="near-sub">{esc(oreg)} &middot; Live 7-Day Forecast &rarr;</div></a>'
+                        f'<span class="{pill_class(obadge, osp.get("ratingTier"))}">{esc(obadge)}</span></div>'
+                        f'<div class="near-sub">{esc(oreg)} &middot; Live Forecast &rarr;</div></a>'
                     )
                 if sec_cards_live:
                     live_state_grid = (
@@ -2343,17 +2494,16 @@ def build_all():
             elif fishery == "salmon":
                 ma_code = clean_text(s.get("regionLabel") or "")
                 ma_chip = f'<span class="ma-chip">{esc(ma_code.replace("Marine Area ", "MA "))}</span>' if ma_code else ""
-                sws = s.get("salmonWindows") or []
-                w0 = sws[0] if sws else {}
-                period_lbl = clean_text(w0.get("shortChipLabel") or "Morning").upper()
+                w0 = pick_matching_salmon_window(s)
+                period_lbl = clean_text(w0.get("shortChipLabel") or "Launch").upper()
                 win = clean_text(s.get("bestWindow") or w0.get("dockWindow") or "Check Window")
                 bite_str = ""
-                if w0.get("biteWindow"):
+                if s.get("windowSubLabel"):
+                    bite_str = clean_text(s.get("windowSubLabel"))
+                elif w0.get("biteWindow"):
                     bite_str = f"Bite {clean_text(w0.get('biteWindow'))}"
                     if w0.get("slackClock"):
                         bite_str += f" · Slack {clean_text(w0.get('slackClock'))}"
-                elif s.get("windowSubLabel"):
-                    bite_str = clean_text(s.get("windowSubLabel"))
                 tide_rng = clean_text(s.get("peakHighDisplay") or w0.get("tideRangeDisplay") or "")
                 wind = clean_text(s.get("windKtDisplay") or s.get("windDisplay") or "")
                 shelter = clean_text(s.get("shelterBadge") or "")
@@ -2604,7 +2754,7 @@ def build_all():
 
             maps_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}" if (lat and lon) else ""
             coord_str = f"{abs(lat):.4f}°N, {abs(lon):.4f}°W" if (lat and lon) else "Washington"
-            seven_day_rows = build_7day_rows(days, sid, fishery)
+            seven_day_rows = build_7day_rows(days, sid, fishery, free_days=2, app_campaign=make_campaign_slug(f"web_{folder}", sid))
 
             short_name = shorten_spot_name(name)
             if fishery == "squid":
@@ -2869,7 +3019,7 @@ def build_all():
             )
 
             badge_txt = clean_text(s.get("ratingBadge") or s.get("windowSubLabel") or "Live Forecast")
-            badge_cls = pill_class(badge_txt)
+            badge_cls = pill_class(badge_txt, s.get("ratingTier"))
 
             chart_section = ""
             if chart_html:
@@ -2934,7 +3084,8 @@ def build_all():
                             c_extra = " is-warn"
                             w_pcls = "pill pill-amber"
                         p_lbl = clean_text(w.get("periodLabel") or ("Morning Window" if idx == 0 else "Afternoon Window"))
-                        kicker_txt = f"BEST BITE · {p_lbl.upper()}" if idx == 0 else p_lbl.upper()
+                        is_best_win = clean_text(w.get("dockWindow") or "") == clean_text(s.get("bestWindow") or "")
+                        kicker_txt = f"BEST BITE · {p_lbl.upper()}" if is_best_win else p_lbl.upper()
                         b_win = clean_text(w.get("biteWindow") or "")
                         d_win = clean_text(w.get("dockWindow") or "")
                         sl_lbl = clean_text(w.get("slackTurnLabel") or (f"Slack {w.get('slackClock')}" if w.get("slackClock") else ""))
@@ -2983,7 +3134,7 @@ def build_all():
 
             # App-matched "Why <Badge>" condition summary banner
             if fishery == "salmon":
-                sw0 = (s.get("salmonWindows") or [{}])[0]
+                sw0 = pick_matching_salmon_window(s)
                 why_detail = clean_text(
                     (sw0.get("weatherBreakdown") or {}).get("whyExplanation")
                     or s.get("windVsCurrentSummary")
@@ -2991,11 +3142,14 @@ def build_all():
                 )
             elif fishery == "rivers":
                 why_detail = clean_text(
-                    f"USGS {cfs_val} ({clean_text(s.get('trendLabel'))}{chg_str}) against the {clean_text(s.get('fishableBandLabel'))} prime flow band. {clean_text(s.get('windowDetailLabel'))}"
+                    f"USGS {cfs_val} ({clean_text(s.get('trendLabel'))}) against the {clean_text(s.get('fishableBandLabel'))} prime flow band. {clean_text(s.get('windowDetailLabel'))}"
                 )
             else:
+                pk_hi = clean_text(s.get("peakHighDisplay"))
+                pk_tm = clean_text(s.get("peakTimeDisplay"))
+                hi_part = f"evening high {pk_hi} at {pk_tm}" if (pk_hi and pk_tm) else (f"evening high {pk_hi}" if pk_hi else "official NOAA evening tide")
                 why_detail = clean_text(
-                    f"{clean_text(s.get('windDisplay'))} ({clean_text(s.get('shelterBadge'))}), evening high {clean_text(s.get('peakHighDisplay'))} at {clean_text(s.get('peakTimeDisplay'))}."
+                    f"{clean_text(s.get('windDisplay'))} ({clean_text(s.get('shelterBadge'))}), {hi_part}."
                 )
             why_banner_html = (
                 f'<div class="why-banner"><strong>Why {esc(badge_txt)}:</strong> {esc(why_detail)}</div>'
@@ -3146,16 +3300,15 @@ def build_all():
             def render_home_ramp_card(r):
                 ma_short = clean_text(r.get("regionLabel") or "").replace("Marine Area ", "MA ")
                 badge = clean_text(r.get("ratingBadge") or "Live")
-                sws = r.get("salmonWindows") or []
-                w0 = sws[0] if sws else {}
-                period_lbl = clean_text(w0.get("shortChipLabel") or "Morning").upper()
+                w0 = pick_matching_salmon_window(r)
+                period_lbl = clean_text(w0.get("shortChipLabel") or "Launch").upper()
                 bite_str = ""
-                if w0.get("biteWindow"):
+                if r.get("windowSubLabel"):
+                    bite_str = clean_text(r.get("windowSubLabel"))
+                elif w0.get("biteWindow"):
                     bite_str = f"Bite {clean_text(w0.get('biteWindow'))}"
                     if w0.get("slackClock"):
                         bite_str += f" · Slack {clean_text(w0.get('slackClock'))}"
-                elif r.get("windowSubLabel"):
-                    bite_str = clean_text(r.get("windowSubLabel"))
                 tide_rng = clean_text(r.get("peakHighDisplay") or w0.get("tideRangeDisplay") or "")
                 wline = " · ".join(
                     x for x in [

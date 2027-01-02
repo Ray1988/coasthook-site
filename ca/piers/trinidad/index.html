@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Trinidad Pier: Tide &amp; Wind (CA) | CoastHook</title>
-  <meta name="description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Trinidad Pier (Rancheria) (North Coast, CA)." />
+  <meta name="description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Trinidad Pier (Rancheria) (North Coast, CA)." />
   <link rel="canonical" href="https://coasthook.com/ca/piers/trinidad/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Trinidad Pier: Tide &amp; Wind (CA) | CoastHook" />
-  <meta property="og:description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Trinidad Pier (Rancheria) (North Coast, CA)." />
+  <meta property="og:description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Trinidad Pier (Rancheria) (North Coast, CA)." />
   <meta property="og:url" content="https://coasthook.com/ca/piers/trinidad/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Trinidad Pier: Tide &amp; Wind (CA) | CoastHook" />
-  <meta name="twitter:description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Trinidad Pier (Rancheria) (North Coast, CA)." />
+  <meta name="twitter:description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Trinidad Pier (Rancheria) (North Coast, CA)." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,13 +932,15 @@ footer {
                   <span class="meta-loc">North Coast &middot; Trinidad Head, CA</span>
                 </div>
                 <h1>Trinidad Pier (Rancheria)</h1>
-                <p class="lede">Live NOAA tide windows, coastal wind forecast, and 7-day outlook for Trinidad Pier (Rancheria) in North Coast, California.</p>
+                <p class="lede">Live NOAA tide windows, coastal wind forecast, and outlook for Trinidad Pier (Rancheria) in North Coast, California.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            
+            
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">4:00–5:29p</div><div class="inst-s">High-slack window</div></div>
-              <div class="inst"><div class="inst-k">Pier Wind</div><div class="inst-v " id="live-wind">21–26 mph N</div><div class="inst-s">NWS coastal wind</div></div>
+              <div class="inst"><div class="inst-k">Pier Wind</div><div class="inst-v " id="live-wind">23–28 mph N</div><div class="inst-s">Windy</div></div>
               <div class="inst"><div class="inst-k">High Tide</div><div class="inst-v " id="live-tide">+3.5 ft</div><div class="inst-s">5:24p</div></div>
               <div class="inst"><div class="inst-k">Region</div><div class="inst-v text-val">North Coast</div><div class="inst-s">Trinidad Head, CA</div></div>
             </section>
@@ -910,9 +961,9 @@ footer {
       </svg>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">4:00–5:29p</td><td class="td-mono">+3.5 ft @ 5:24p</td><td>21–26 mph N · Windy</td><td><span class="pill pill-red">48 SKIP</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">7:00–8:00a</td><td class="td-mono">+7.1 ft @ 6:54a</td><td>6 mph N · Calm Wind</td><td><span class="pill">81 GOOD</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">7:00–8:45a</td><td class="td-mono">+7.1 ft @ 7:42a</td><td>15 mph SSW · Windy</td><td><span class="pill pill-red">46 SKIP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">7:00–9:30a</td><td class="td-mono">+7.1 ft @ 8:30a</td><td>29–36 mph SSE · Windy</td><td><span class="pill pill-red">46 SKIP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">7:45–10:15a</td><td class="td-mono">+7.1 ft @ 9:12a</td><td>35–48 mph SSE · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">8:30–11:00a</td><td class="td-mono">+7.2 ft @ 9:54a</td><td>36–40 mph S · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">9:15–11:30a</td><td class="td-mono">+7.2 ft @ 10:30a</td><td>36 mph SSW · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">4:00–5:29p</td><td class="td-mono">+3.5 ft @ 5:24p</td><td>23–28 mph N · Windy</td><td><span class="pill pill-red">48 SKIP</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">7:00–8:00a</td><td class="td-mono">+7.1 ft @ 6:54a</td><td>6 mph N · Calm Wind</td><td><span class="pill">81 GOOD</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ca_piers_trinidad_7d_gate" href="/download/?ct=web_ca_piers_trinidad_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -926,31 +977,37 @@ footer {
     </section>
     
             <section class="panel"><div class="panel-head"><h2>Common Questions for Trinidad Pier</h2></div><div class="qa-item"><h3>When is the best tide window at Trinidad Pier today?</h3><p>Today&#x27;s highlighted window is 4:00–5:29p (48 SKIP) with high tide +3.5 ft.</p></div><div class="qa-item"><h3>Is Trinidad Pier covered in the CoastHook mobile app?</h3><p>Yes — CoastHook v1.3.0 includes full 7-day Northern California &amp; SF Bay forecasts for launches, piers, and steelhead rivers.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Northern California Ocean &amp; Bay Piers</h2><span class="panel-note">Live Northern California &amp; SF Bay</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/spud-point/"><div class="near-top"><span class="near-name">Spud Point Public Pier (Bodega)</span><span class="near-dist">197.1 mi</span></div><div class="near-sub">North Coast &middot; 48 SKIP</div></a><a class="near-card" href="/ca/piers/point-pinole/"><div class="near-top"><span class="near-name">Point Pinole Pier (San Pablo Bay)</span><span class="near-dist">230.6 mi</span></div><div class="near-sub">Bay Area &middot; 80 GOOD</div></a><a class="near-card" href="/ca/piers/fort-baker/"><div class="near-top"><span class="near-name">Fort Baker Pier (Golden Gate)</span><span class="near-dist">239.9 mi</span></div><div class="near-sub">Bay Area &middot; 63 FAIR</div></a><a class="near-card" href="/ca/piers/torpedo-wharf/"><div class="near-top"><span class="near-name">Torpedo Wharf (Crissy Field)</span><span class="near-dist">241.5 mi</span></div><div class="near-sub">Bay Area &middot; 51 FAIR</div></a><a class="near-card" href="/ca/piers/emeryville/"><div class="near-top"><span class="near-name">Emeryville Marina Public Pier</span><span class="near-dist">242.6 mi</span></div><div class="near-sub">Bay Area &middot; 91 PRIME</div></a><a class="near-card" href="/ca/piers/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Fishing Pier (South SF)</span><span class="near-dist">252.7 mi</span></div><div class="near-sub">Bay Area &middot; 90 PRIME</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Northern California Ocean &amp; Bay Piers</h2><span class="panel-note">Live Northern California &amp; SF Bay</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/spud-point/"><div class="near-top"><span class="near-name">Spud Point Public Pier (Bodega)</span><span class="near-dist">197.1 mi</span></div><div class="near-sub">North Coast &middot; 48 SKIP</div></a><a class="near-card" href="/ca/piers/point-pinole/"><div class="near-top"><span class="near-name">Point Pinole Pier (San Pablo Bay)</span><span class="near-dist">230.6 mi</span></div><div class="near-sub">Bay Area &middot; CLOSES DUSK</div></a><a class="near-card" href="/ca/piers/fort-baker/"><div class="near-top"><span class="near-name">Fort Baker Pier (Golden Gate)</span><span class="near-dist">239.9 mi</span></div><div class="near-sub">Bay Area &middot; 63 FAIR</div></a><a class="near-card" href="/ca/piers/torpedo-wharf/"><div class="near-top"><span class="near-name">Torpedo Wharf (Crissy Field)</span><span class="near-dist">241.5 mi</span></div><div class="near-sub">Bay Area &middot; 48 SKIP</div></a><a class="near-card" href="/ca/piers/emeryville/"><div class="near-top"><span class="near-name">Emeryville Marina Public Pier</span><span class="near-dist">242.6 mi</span></div><div class="near-sub">Bay Area &middot; 91 PRIME</div></a><a class="near-card" href="/ca/piers/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Fishing Pier (South SF)</span><span class="near-dist">252.7 mi</span></div><div class="near-sub">Bay Area &middot; 82 GOOD</div></a></div></section>
             <section class="panel"><div class="panel-head"><h2>Nearby California Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/ca/rivers/mad/"><div class="near-top"><span class="near-name">Mad River</span><span class="near-dist">11.0 mi</span></div><div class="near-sub">California Steelhead Rivers &middot; 35 SKIP</div></a><a class="near-card" href="/ca/ramps/humboldt-woodley/"><div class="near-top"><span class="near-name">Woodley Island / Humboldt Bay</span><span class="near-dist">17.2 mi</span></div><div class="near-sub">California Boat Launches &middot; CHECK USCG BAR · Heavy Swell</div></a><a class="near-card" href="/ca/rivers/trinity/"><div class="near-top"><span class="near-name">Trinity River</span><span class="near-dist">24.6 mi</span></div><div class="near-sub">California Steelhead Rivers &middot; 35 SKIP</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=ca-north&fishery=squid";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "ca-pier-trinidad"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "ca-pier-trinidad"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("squid" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        var tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "";
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

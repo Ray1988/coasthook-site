@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Don Armeni Boat Ramp today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Don Armeni Boat Ramp (West Seattle) is rated 98 GLASS LAUNCH with 2\u20135 kt S marine wind (Wind-Protected Ramp). Ramp sheltered from S wind \u00b7 calm water"
+            "text": "For Fri 1/1, Don Armeni Boat Ramp (West Seattle) is rated 96 GLASS LAUNCH with 2 kt NNW marine wind (Glass Water). Calm water \u00b7 no opposing rip"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,15 +932,15 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">98 GLASS LAUNCH</span>
+                  <span class="pill" id="live-status">96 GLASS LAUNCH</span>
                   <span class="meta-loc">Area 10 &middot; West Seattle, WA</span>
                 </div>
                 <h1>Don Armeni Boat Ramp</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Don Armeni Boat Ramp in West Seattle (WDFW Area 10).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Shoreline blocks 2 kt S (5 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+            <div class="why-banner"><strong>Why 96 GLASS LAUNCH:</strong> Light 2 kt NNW breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
             
             <figure class="field-photo">
               <img src="/assets/don-armeni-5am-launch.jpg" alt="Pre-dawn salmon boat trailers lined up at Don Armeni Boat Ramp in West Seattle with the Seattle skyline across Elliott Bay" width="1440" height="1080" />
@@ -905,12 +954,12 @@ footer {
               <div class="inst">
                 <div class="inst-k">Slack &amp; Launch Window</div>
                 <div class="inst-v " id="live-window">9:54a–1:24p</div>
-                <div class="inst-s">Bite 10:09a–1:09p · Slack 11:39a</div>
+                <div class="inst-s">Window Passed · Bite 10:09a–1:09p · Slack 11:39a</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">2–5 kt S</div>
-                <div class="inst-s">Wind-Protected Ramp</div>
+                <div class="inst-v " id="live-wind">2 kt NNW</div>
+                <div class="inst-s">Glass Water</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Launch → Haul-Out Tide</div>
@@ -934,12 +983,12 @@ footer {
                         <div class="bite-card">
                           <div class="bite-card-top">
                             <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
-                            <span class="pill">98 GLASS LAUNCH</span>
+                            <span class="pill">96 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 10:09a–1:09p</div>
                           <div class="bite-card-slack">Slack 11:39a (Flood → Ebb)</div>
-                          <div class="bite-card-meta">Launch–Haul 9:54a–1:24p · Tide +11.0 → +9.9 ft · 2–5 kt S · Window max 0.2 kt Flood · Day max 0.6 kt</div>
-                          <div class="bite-card-why">Shoreline blocks 2 kt S (5 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+                          <div class="bite-card-meta">Launch–Haul 9:54a–1:24p · Tide +11.0 → +9.9 ft · 2 kt NNW · Window max 0.2 kt Flood · Day max 0.6 kt</div>
+                          <div class="bite-card-why">Light 2 kt NNW breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
                         </div>
                         </div>
                     </section>
@@ -989,7 +1038,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:54a–1:24p<span class="td-sub">Bite 10:09a–1:09p · Slack 11:39a</span></td><td class="td-mono">+11.0 → +9.9 ft</td><td>2–5 kt S · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:36a–8:54a<span class="td-sub">Bite 6:51a–8:39a · Slack 7:09a</span></td><td class="td-mono">+7.7 → +8.9 ft</td><td>3–6 kt SSE · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">6:36a–9:51a<span class="td-sub">Bite 6:51a–9:36a · Slack 8:06a</span></td><td class="td-mono">+8.8 ft</td><td>7–11 kt SE · Partially Wind-Protected</td><td><span class="pill">84 CALM LAUNCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">7:06a–10:36a<span class="td-sub">Bite 7:21a–10:21a · Slack 8:51a</span></td><td class="td-mono">+9.6 → +8.8 ft</td><td>7–12 kt SE · Partially Wind-Protected</td><td><span class="pill">84 CALM LAUNCH</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">7:36a–11:06a<span class="td-sub">Bite 7:51a–10:51a · Slack 9:21a</span></td><td class="td-mono">+10.0 → +8.5 ft</td><td>6–10 kt ESE · Glass Water</td><td><span class="pill">EARLY · CALM OUTLOOK</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">7:54a–11:24a<span class="td-sub">Bite 8:09a–11:09a · Slack 9:39a</span></td><td class="td-mono">+10.4 → +8.2 ft</td><td>13–19 kt S · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">8:15a–11:45a<span class="td-sub">Bite 8:30a–11:30a · Slack 10:00a</span></td><td class="td-mono">+10.6 → +7.9 ft</td><td>13–19 kt S · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:54a–1:24p<span class="td-sub">Window Passed · Bite 10:09a–1:09p · Slack 11:39a</span></td><td class="td-mono">+11.0 → +9.9 ft</td><td>2 kt NNW · Glass Water</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:36a–8:54a<span class="td-sub">Bite 6:51a–8:39a · Slack 7:09a</span></td><td class="td-mono">+7.7 → +8.9 ft</td><td>3–6 kt SSE · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_don-armeni-ramp_7d_gate" href="/download/?ct=web_ramps_don-armeni-ramp_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1012,7 +1061,7 @@ footer {
                 <div class="panel">
                   <div class="panel-head"><h2>Chop &amp; Regulations Check</h2></div>
                   <p style="font-size:13.8px;color:var(--muted);margin-bottom:10px;">
-                    <strong style="color:var(--text);">Wind vs. Current:</strong> Ramp sheltered from S wind · calm water
+                    <strong style="color:var(--text);">Wind vs. Current:</strong> Calm water · no opposing rip
                   </p>
                   <p style="font-size:13.8px;color:var(--muted);">
                     <strong style="color:var(--text);">Run &amp; Rules:</strong> Launch +11.0 ft · Haul-out +9.9 ft · ~15m run to fishing grounds. Chinook, Coho &amp; Pink seasons, hatchery rules, and sub-area quotas vary across MA 10 · verify current WDFW regulations for your target species before retaining.
@@ -1036,7 +1085,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Don Armeni Boat Ramp</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Don Armeni Boat Ramp today?</h3><p>For Fri 1/1, Don Armeni Boat Ramp (West Seattle) is rated 98 GLASS LAUNCH with 2–5 kt S marine wind (Wind-Protected Ramp). Ramp sheltered from S wind · calm water</p></div><div class="qa-item"><h3>What time is slack tide near Don Armeni Boat Ramp?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:54a–1:24p (Launch +11.0 ft · Haul-out +9.9 ft · ~15m run to fishing grounds), referenced to NOAA tide station Seattle (9447130) and current station Harbor Island West (PUG1507).</p></div><div class="qa-item"><h3>How many lanes does Don Armeni Boat Ramp have and what wind blows it out?</h3><p>Don Armeni Boat Ramp features 5-Lane Concrete Launch · 4a–11:30p. Local exposure note: East-shore lee in SE wind · Exposed in N/NW swell.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Don Armeni Boat Ramp today?</h3><p>For Fri 1/1, Don Armeni Boat Ramp (West Seattle) is rated 96 GLASS LAUNCH with 2 kt NNW marine wind (Glass Water). Calm water · no opposing rip</p></div><div class="qa-item"><h3>What time is slack tide near Don Armeni Boat Ramp?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:54a–1:24p (Launch +11.0 ft · Haul-out +9.9 ft · ~15m run to fishing grounds), referenced to NOAA tide station Seattle (9447130) and current station Harbor Island West (PUG1507).</p></div><div class="qa-item"><h3>How many lanes does Don Armeni Boat Ramp have and what wind blows it out?</h3><p>Don Armeni Boat Ramp features 5-Lane Concrete Launch · 4a–11:30p. Local exposure note: East-shore lee in SE wind · Exposed in N/NW swell.</p></div>
             </section>
 
             <section class="panel">
@@ -1044,7 +1093,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/shilshole-ramp/"><div class="near-top"><span class="near-name">Shilshole Ramp</span><span class="near-dist">6.4 mi</span></div><div class="near-sub">9:16a–12:56p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">7.6 mi</span></div><div class="near-sub">9:52a–1:22p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/brownsville-marina/"><div class="near-top"><span class="near-name">Brownsville Marina</span><span class="near-dist">11.5 mi</span></div><div class="near-sub">9:44a–1:24p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/des-moines-marina/"><div class="near-top"><span class="near-name">Des Moines Marina</span><span class="near-dist">13.5 mi</span></div><div class="near-sub">9:27a–12:57p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/kingston-marina/"><div class="near-top"><span class="near-name">Kingston Ramp</span><span class="near-dist">14.9 mi</span></div><div class="near-sub">6:38a–9:36a · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/edmonds-sling/"><div class="near-top"><span class="near-name">Edmonds Sling</span><span class="near-dist">15.0 mi</span></div><div class="near-sub">7:57a–11:27a · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/shilshole-ramp/"><div class="near-top"><span class="near-name">Shilshole Ramp</span><span class="near-dist">6.4 mi</span></div><div class="near-sub">9:16a–12:56p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">7.6 mi</span></div><div class="near-sub">9:52a–1:22p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/brownsville-marina/"><div class="near-top"><span class="near-name">Brownsville Marina</span><span class="near-dist">11.5 mi</span></div><div class="near-sub">9:44a–1:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/des-moines-marina/"><div class="near-top"><span class="near-name">Des Moines Marina</span><span class="near-dist">13.5 mi</span></div><div class="near-sub">9:27a–12:57p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/kingston-marina/"><div class="near-top"><span class="near-name">Kingston Ramp</span><span class="near-dist">14.9 mi</span></div><div class="near-sub">6:38a–9:36a · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/edmonds-sling/"><div class="near-top"><span class="near-name">Edmonds Sling</span><span class="near-dist">15.0 mi</span></div><div class="near-sub">7:57a–11:27a · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1059,25 +1108,30 @@ footer {
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "don-armeni-ramp"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "don-armeni-ramp"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Bandon Boat Launch: Tide, Wind &amp; Chop (OR) | CoastHook</title>
-  <meta name="description" content="Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for Bandon Boat Launch (Coquille) (South Coast, OR)." />
+  <meta name="description" content="Live NOAA tides, marine wind chop, bar conditions, and launch windows for Bandon Boat Launch (Coquille) (South Coast, OR)." />
   <link rel="canonical" href="https://coasthook.com/or/ramps/bandon-coquille/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Bandon Boat Launch: Tide, Wind &amp; Chop (OR) | CoastHook" />
-  <meta property="og:description" content="Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for Bandon Boat Launch (Coquille) (South Coast, OR)." />
+  <meta property="og:description" content="Live NOAA tides, marine wind chop, bar conditions, and launch windows for Bandon Boat Launch (Coquille) (South Coast, OR)." />
   <meta property="og:url" content="https://coasthook.com/or/ramps/bandon-coquille/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bandon Boat Launch: Tide, Wind &amp; Chop (OR) | CoastHook" />
-  <meta name="twitter:description" content="Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for Bandon Boat Launch (Coquille) (South Coast, OR)." />
+  <meta name="twitter:description" content="Live NOAA tides, marine wind chop, bar conditions, and launch windows for Bandon Boat Launch (Coquille) (South Coast, OR)." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -75,7 +75,7 @@
           "name": "What are today's launch conditions at Bandon Boat Launch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Current status is 92 GLASS LAUNCH with 6\u20139 kt E wind and +7.3 \u2192 +5.6 ft tide swing."
+            "text": "Current status is 92 GLASS LAUNCH with 7\u201312 kt N wind and +1.2 \u2192 +3.0 ft tide swing. Bar/swell advisory: CHECK USCG BAR \u00b7 Large offshore swell (12.5 ft) (NDBC buoy 12.5 ft @ 16s)."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "Where does CoastHook get Bandon Boat Launch tide and wind data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts."
+            "text": "All tides come from official NOAA CO-OPS stations, offshore swell from NDBC buoys, and marine wind from NWS 2.5km NDFD forecasts."
           }
         }
       ]
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,14 +932,16 @@ footer {
                   <span class="meta-loc">South Coast &middot; Coquille Bay, OR</span>
                 </div>
                 <h1>Bandon Boat Launch (Coquille)</h1>
-                <p class="lede">Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for Bandon Boat Launch (Coquille) in South Coast, Oregon.</p>
+                <p class="lede">Live NOAA CO-OPS tides, NWS marine wind, and bar/launch windows for Bandon Boat Launch (Coquille) in South Coast, Oregon.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            <div class="bar-alert-banner"><strong>Ocean Bar &amp; Swell Safety:</strong> CHECK USCG BAR · Large offshore swell (12.5 ft) (NDBC buoy 12.5 ft @ 16s). Always verify official USCG bar restrictions and NWS marine advisories before crossing.</div>
+            
             <section class="inst-grid" aria-label="Current conditions">
-              <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">6:35a–9:10a</div><div class="inst-s">Launch &amp; slack timing</div></div>
-              <div class="inst"><div class="inst-k">Marine Wind</div><div class="inst-v " id="live-wind">6–9 kt E</div><div class="inst-s">NWS coastal forecast</div></div>
-              <div class="inst"><div class="inst-k">Tide Swing</div><div class="inst-v " id="live-tide">+7.3 → +5.6 ft</div><div class="inst-s">7:17a</div></div>
+              <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">1:30p–4:54p</div><div class="inst-s">Bite 1:42p–4:42p · Slack 3:12p</div></div>
+              <div class="inst"><div class="inst-k">Marine Wind</div><div class="inst-v " id="live-wind">7–12 kt N</div><div class="inst-s">Glass Water</div></div>
+              <div class="inst"><div class="inst-k">Launch → Haul-Out Tide</div><div class="inst-v " id="live-tide">+1.2 → +3.0 ft</div><div class="inst-s">Window max 0.7 kt Ebb · Day max 1.3 kt</div></div>
               <div class="inst"><div class="inst-k">Region</div><div class="inst-v text-val">South Coast</div><div class="inst-s">Coquille Bay, OR</div></div>
             </section>
             <section class="panel"><div class="panel-head"><h2>Today&#x27;s NOAA Tide Curve</h2><span class="panel-note">Official NOAA / USGS</span></div>
@@ -910,9 +961,9 @@ footer {
       </svg>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">6:35a–9:10a<span class="td-sub">Bite 6:47a–8:58a · Slack 7:28a</span></td><td class="td-mono">+7.3 → +5.6 ft</td><td>6–9 kt E · Glass Water</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:36a–10:00a<span class="td-sub">Bite 6:48a–9:48a · Slack 8:18a</span></td><td class="td-mono">+7.1 → +5.6 ft</td><td>5–8 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">7:26a–10:50a<span class="td-sub">Bite 7:38a–10:38a · Slack 9:08a</span></td><td class="td-mono">+7.1 → +5.5 ft</td><td>7–17 kt SSW · Partially Wind-Protected</td><td><span class="pill">75 CALM LAUNCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">8:14a–11:38a<span class="td-sub">Bite 8:26a–11:26a · Slack 9:56a</span></td><td class="td-mono">+7.1 → +5.4 ft</td><td>16–32 kt S · Partially Wind-Protected</td><td><span class="pill pill-amber">48 STEEP CHOP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">8:59a–12:23p<span class="td-sub">Bite 9:11a–12:11p · Slack 10:41a</span></td><td class="td-mono">+7.2 → +5.3 ft</td><td>19–36 kt S · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">9:41a–1:05p<span class="td-sub">Bite 9:53a–12:53p · Slack 11:23a</span></td><td class="td-mono">+7.2 → +5.3 ft</td><td>15–31 kt S · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">10:20a–1:44p<span class="td-sub">Bite 10:32a–1:32p · Slack 12:02p</span></td><td class="td-mono">+7.3 → +5.2 ft</td><td>19–34 kt SSW · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">1:30p–4:54p<span class="td-sub">Bite 1:42p–4:42p · Slack 3:12p</span></td><td class="td-mono">+1.2 → +3.0 ft</td><td>7–12 kt N · Glass Water</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:36a–10:00a<span class="td-sub">Bite 6:48a–9:48a · Slack 8:18a</span></td><td class="td-mono">+7.1 → +5.6 ft</td><td>2–7 kt S · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_or_ramps_bandon-coquille_7d_gate" href="/download/?ct=web_or_ramps_bandon-coquille_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -925,32 +976,37 @@ footer {
       </div>
     </section>
     
-            <section class="panel"><div class="panel-head"><h2>Common Questions for Bandon Boat Launch</h2></div><div class="qa-item"><h3>What are today&#x27;s launch conditions at Bandon Boat Launch?</h3><p>Current status is 92 GLASS LAUNCH with 6–9 kt E wind and +7.3 → +5.6 ft tide swing.</p></div><div class="qa-item"><h3>Where does CoastHook get Bandon Boat Launch tide and wind data?</h3><p>All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Oregon Coast Boat Ramps</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/charleston-coos/"><div class="near-top"><span class="near-name">Charleston Marina (Coos Bay)</span><span class="near-dist">16.3 mi</span></div><div class="near-sub">South Coast &middot; 76 CALM LAUNCH</div></a><a class="near-card" href="/or/ramps/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor (Umpqua)</span><span class="near-dist">40.4 mi</span></div><div class="near-sub">South Coast &middot; 98 GLASS LAUNCH</div></a><a class="near-card" href="/or/ramps/gold-beach-rogue/"><div class="near-top"><span class="near-name">Gold Beach · Port of Gold Beach (Rogue)</span><span class="near-dist">48.2 mi</span></div><div class="near-sub">South Coast &middot; 88 GLASS LAUNCH</div></a><a class="near-card" href="/or/ramps/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw</span><span class="near-dist">60.6 mi</span></div><div class="near-sub">Central Coast &middot; 88 GLASS LAUNCH</div></a><a class="near-card" href="/or/ramps/brookings-chetco/"><div class="near-top"><span class="near-name">Brookings Harbor (Chetco)</span><span class="near-dist">74.6 mi</span></div><div class="near-sub">South Coast &middot; 67 MODERATE CHOP</div></a><a class="near-card" href="/or/ramps/waldport-alsea/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Ramp</span><span class="near-dist">92.0 mi</span></div><div class="near-sub">Central Coast &middot; 96 GLASS LAUNCH</div></a></div></section>
-            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/piers/bandon/"><div class="near-top"><span class="near-name">Port of Bandon Old Town Crab Dock</span><span class="near-dist">0.1 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 77 GOOD</div></a><a class="near-card" href="/or/piers/charleston/"><div class="near-top"><span class="near-name">Charleston Marina Crabbing Docks</span><span class="near-dist">16.1 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 68 FAIR</div></a><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="near-dist">23.5 mi</span></div><div class="near-sub">Oregon Steelhead Rivers &middot; 67 FAIR</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Common Questions for Bandon Boat Launch</h2></div><div class="qa-item"><h3>What are today&#x27;s launch conditions at Bandon Boat Launch?</h3><p>Current status is 92 GLASS LAUNCH with 7–12 kt N wind and +1.2 → +3.0 ft tide swing. Bar/swell advisory: CHECK USCG BAR · Large offshore swell (12.5 ft) (NDBC buoy 12.5 ft @ 16s).</p></div><div class="qa-item"><h3>Where does CoastHook get Bandon Boat Launch tide and wind data?</h3><p>All tides come from official NOAA CO-OPS stations, offshore swell from NDBC buoys, and marine wind from NWS 2.5km NDFD forecasts.</p></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Oregon Coast Boat Ramps</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/charleston-coos/"><div class="near-top"><span class="near-name">Charleston Marina (Coos Bay)</span><span class="near-dist">16.3 mi</span></div><div class="near-sub">South Coast &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/or/ramps/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor (Umpqua)</span><span class="near-dist">40.4 mi</span></div><div class="near-sub">South Coast &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/or/ramps/gold-beach-rogue/"><div class="near-top"><span class="near-name">Gold Beach · Port of Gold Beach (Rogue)</span><span class="near-dist">48.2 mi</span></div><div class="near-sub">South Coast &middot; 51 ROUGH WATER</div></a><a class="near-card" href="/or/ramps/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw</span><span class="near-dist">60.6 mi</span></div><div class="near-sub">Central Coast &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/or/ramps/brookings-chetco/"><div class="near-top"><span class="near-name">Brookings Harbor (Chetco)</span><span class="near-dist">74.6 mi</span></div><div class="near-sub">South Coast &middot; 84 CALM LAUNCH</div></a><a class="near-card" href="/or/ramps/waldport-alsea/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Ramp</span><span class="near-dist">92.0 mi</span></div><div class="near-sub">Central Coast &middot; 92 GLASS LAUNCH</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/piers/bandon/"><div class="near-top"><span class="near-name">Port of Bandon Old Town Crab Dock</span><span class="near-dist">0.1 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 88 PRIME</div></a><a class="near-card" href="/or/piers/charleston/"><div class="near-top"><span class="near-name">Charleston Marina Crabbing Docks</span><span class="near-dist">16.1 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 90 PRIME</div></a><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="near-dist">23.5 mi</span></div><div class="near-sub">Oregon Steelhead Rivers &middot; 67 FAIR</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=or-coast&fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "or-bandon-coquille"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "or-bandon-coquille"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

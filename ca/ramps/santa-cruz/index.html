@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Santa Cruz Harbor Launch: Tide, Wind &amp; Chop (CA) | CoastHook</title>
-  <meta name="description" content="Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for Santa Cruz Harbor Launch (Monterey Bay, CA)." />
+  <meta name="description" content="Live NOAA tides, marine wind chop, bar conditions, and launch windows for Santa Cruz Harbor Launch (Monterey Bay, CA)." />
   <link rel="canonical" href="https://coasthook.com/ca/ramps/santa-cruz/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Santa Cruz Harbor Launch: Tide, Wind &amp; Chop (CA) | CoastHook" />
-  <meta property="og:description" content="Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for Santa Cruz Harbor Launch (Monterey Bay, CA)." />
+  <meta property="og:description" content="Live NOAA tides, marine wind chop, bar conditions, and launch windows for Santa Cruz Harbor Launch (Monterey Bay, CA)." />
   <meta property="og:url" content="https://coasthook.com/ca/ramps/santa-cruz/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Santa Cruz Harbor Launch: Tide, Wind &amp; Chop (CA) | CoastHook" />
-  <meta name="twitter:description" content="Live NOAA tides, marine wind chop, bar conditions, and 7-day launch windows for Santa Cruz Harbor Launch (Monterey Bay, CA)." />
+  <meta name="twitter:description" content="Live NOAA tides, marine wind chop, bar conditions, and launch windows for Santa Cruz Harbor Launch (Monterey Bay, CA)." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -75,7 +75,7 @@
           "name": "What are today's launch conditions at Santa Cruz Harbor Launch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Current status is CHECK USCG BAR \u00b7 Heavy Swell with 5\u201312 kt NNE wind and +5.2 \u2192 +2.2 ft tide swing."
+            "text": "Current status is CHECK USCG BAR \u00b7 Heavy Swell with 3\u201311 kt NNW wind and +5.2 \u2192 +2.2 ft tide swing. Bar/swell advisory: CHECK USCG BAR \u00b7 Large offshore swell (16.1 ft) (NDBC buoy 16.1 ft @ 16s)."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "Where does CoastHook get Santa Cruz Harbor Launch tide and wind data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts."
+            "text": "All tides come from official NOAA CO-OPS stations, offshore swell from NDBC buoys, and marine wind from NWS 2.5km NDFD forecasts."
           }
         }
       ]
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -879,18 +928,20 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">CHECK USCG BAR · Heavy Swell</span>
+                  <span class="pill pill-red" id="live-status">CHECK USCG BAR · Heavy Swell</span>
                   <span class="meta-loc">Monterey Bay &middot; North Monterey Bay, CA</span>
                 </div>
                 <h1>Santa Cruz Harbor Launch</h1>
-                <p class="lede">Live NOAA CO-OPS tides, NWS marine wind, and 7-day bar/launch windows for Santa Cruz Harbor Launch in Monterey Bay, California.</p>
+                <p class="lede">Live NOAA CO-OPS tides, NWS marine wind, and bar/launch windows for Santa Cruz Harbor Launch in Monterey Bay, California.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            <div class="bar-alert-banner"><strong>Ocean Bar &amp; Swell Safety:</strong> CHECK USCG BAR · Large offshore swell (16.1 ft) (NDBC buoy 16.1 ft @ 16s). Always verify official USCG bar restrictions and NWS marine advisories before crossing.</div>
+            
             <section class="inst-grid" aria-label="Current conditions">
-              <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">6:07a–9:37a</div><div class="inst-s">Launch &amp; slack timing</div></div>
-              <div class="inst"><div class="inst-k">Marine Wind</div><div class="inst-v " id="live-wind">5–12 kt NNE</div><div class="inst-s">NWS coastal forecast</div></div>
-              <div class="inst"><div class="inst-k">Tide Swing</div><div class="inst-v " id="live-tide">+5.2 → +2.2 ft</div><div class="inst-s">6:52a</div></div>
+              <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">6:07a–9:37a</div><div class="inst-s">Window Passed · Bite 6:22a–9:22a</div></div>
+              <div class="inst"><div class="inst-k">Marine Wind</div><div class="inst-v " id="live-wind">3–11 kt NNW</div><div class="inst-s">Glass Water</div></div>
+              <div class="inst"><div class="inst-k">Launch → Haul-Out Tide</div><div class="inst-v " id="live-tide">+5.2 → +2.2 ft</div><div class="inst-s">Tide only · no current station</div></div>
               <div class="inst"><div class="inst-k">Region</div><div class="inst-v text-val">Monterey Bay</div><div class="inst-s">North Monterey Bay, CA</div></div>
             </section>
             <section class="panel"><div class="panel-head"><h2>Today&#x27;s NOAA Tide Curve</h2><span class="panel-note">Official NOAA / USGS</span></div>
@@ -910,9 +961,9 @@ footer {
       </svg>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+5.2 → +2.2 ft</td><td>5–12 kt NNE · Glass Water</td><td><span class="pill">CHECK USCG BAR · Heavy Swell</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+5.5 → +3.0 ft</td><td>9–23 kt NNW · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">48 STEEP CHOP</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+5.5 → +3.7 ft</td><td>11–25 kt S · Partially Wind-Protected</td><td><span class="pill pill-amber">47 STEEP CHOP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+5.3 → +4.4 ft</td><td>3–8 kt E · Glass Water</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+5.0 ft</td><td>7–18 kt SSE · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+4.6 → +5.4 ft</td><td>10–22 kt S · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+4.2 → +5.6 ft</td><td>11–25 kt SSW · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Window Passed · Bite 6:22a–9:22a</span></td><td class="td-mono">+5.2 → +2.2 ft</td><td>3–11 kt NNW · Glass Water</td><td><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:07a–9:37a<span class="td-sub">Bite 6:22a–9:22a</span></td><td class="td-mono">+5.5 → +3.0 ft</td><td>9–23 kt NNW · Wind-vs-Tide Chop</td><td><span class="pill pill-red">48 STEEP CHOP</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ca_ramps_santa-cruz_7d_gate" href="/download/?ct=web_ca_ramps_santa-cruz_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -925,32 +976,37 @@ footer {
       </div>
     </section>
     
-            <section class="panel"><div class="panel-head"><h2>Common Questions for Santa Cruz Harbor Launch</h2></div><div class="qa-item"><h3>What are today&#x27;s launch conditions at Santa Cruz Harbor Launch?</h3><p>Current status is CHECK USCG BAR · Heavy Swell with 5–12 kt NNE wind and +5.2 → +2.2 ft tide swing.</p></div><div class="qa-item"><h3>Where does CoastHook get Santa Cruz Harbor Launch tide and wind data?</h3><p>All tides come from official NOAA CO-OPS stations and marine wind comes from NWS 2.5km NDFD forecasts.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Northern California Boat Launches</h2><span class="panel-note">Live Northern California &amp; SF Bay</span></div><div class="nearby-grid"><a class="near-card" href="/ca/ramps/monterey-breakwater/"><div class="near-top"><span class="near-name">Monterey Breakwater / Coast Guard Ramp</span><span class="near-dist">25.3 mi</span></div><div class="near-sub">Monterey Bay &middot; 71 CALM LAUNCH</div></a><a class="near-card" href="/ca/ramps/pillar-point/"><div class="near-top"><span class="near-name">Pillar Point Harbor (Half Moon Bay)</span><span class="near-dist">45.7 mi</span></div><div class="near-sub">Bay Area &middot; CHECK USCG BAR · Heavy Swell</div></a><a class="near-card" href="/ca/ramps/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Marina (South SF)</span><span class="near-dist">52.6 mi</span></div><div class="near-sub">Bay Area &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/ca/ramps/emeryville-marina/"><div class="near-top"><span class="near-name">Emeryville Marina Launch</span><span class="near-dist">63.0 mi</span></div><div class="near-sub">Bay Area &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/ca/ramps/berkeley-marina/"><div class="near-top"><span class="near-name">Berkeley Marina Public Launch</span><span class="near-dist">64.6 mi</span></div><div class="near-sub">Bay Area &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="near-dist">65.6 mi</span></div><div class="near-sub">Bay Area &middot; 92 GLASS LAUNCH</div></a></div></section>
-            <section class="panel"><div class="panel-head"><h2>Nearby California Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/santa-cruz/"><div class="near-top"><span class="near-name">Santa Cruz Municipal Wharf</span><span class="near-dist">1.0 mi</span></div><div class="near-sub">California Ocean Piers &middot; 75 GOOD</div></a><a class="near-card" href="/ca/piers/capitola/"><div class="near-top"><span class="near-name">Capitola Wharf</span><span class="near-dist">2.7 mi</span></div><div class="near-sub">California Ocean Piers &middot; 86 PRIME</div></a><a class="near-card" href="/ca/rivers/san-lorenzo/"><div class="near-top"><span class="near-name">San Lorenzo River</span><span class="near-dist">6.8 mi</span></div><div class="near-sub">California Steelhead Rivers &middot; 55 FAIR</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Common Questions for Santa Cruz Harbor Launch</h2></div><div class="qa-item"><h3>What are today&#x27;s launch conditions at Santa Cruz Harbor Launch?</h3><p>Current status is CHECK USCG BAR · Heavy Swell with 3–11 kt NNW wind and +5.2 → +2.2 ft tide swing. Bar/swell advisory: CHECK USCG BAR · Large offshore swell (16.1 ft) (NDBC buoy 16.1 ft @ 16s).</p></div><div class="qa-item"><h3>Where does CoastHook get Santa Cruz Harbor Launch tide and wind data?</h3><p>All tides come from official NOAA CO-OPS stations, offshore swell from NDBC buoys, and marine wind from NWS 2.5km NDFD forecasts.</p></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Northern California Boat Launches</h2><span class="panel-note">Live Northern California &amp; SF Bay</span></div><div class="nearby-grid"><a class="near-card" href="/ca/ramps/monterey-breakwater/"><div class="near-top"><span class="near-name">Monterey Breakwater / Coast Guard Ramp</span><span class="near-dist">25.3 mi</span></div><div class="near-sub">Monterey Bay &middot; 84 CALM LAUNCH</div></a><a class="near-card" href="/ca/ramps/pillar-point/"><div class="near-top"><span class="near-name">Pillar Point Harbor (Half Moon Bay)</span><span class="near-dist">45.7 mi</span></div><div class="near-sub">Bay Area &middot; CHECK USCG BAR · Heavy Swell</div></a><a class="near-card" href="/ca/ramps/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Marina (South SF)</span><span class="near-dist">52.6 mi</span></div><div class="near-sub">Bay Area &middot; 96 GLASS LAUNCH</div></a><a class="near-card" href="/ca/ramps/emeryville-marina/"><div class="near-top"><span class="near-name">Emeryville Marina Launch</span><span class="near-dist">63.0 mi</span></div><div class="near-sub">Bay Area &middot; 96 GLASS LAUNCH</div></a><a class="near-card" href="/ca/ramps/berkeley-marina/"><div class="near-top"><span class="near-name">Berkeley Marina Public Launch</span><span class="near-dist">64.6 mi</span></div><div class="near-sub">Bay Area &middot; 96 GLASS LAUNCH</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="near-dist">65.6 mi</span></div><div class="near-sub">Bay Area &middot; 76 CALM LAUNCH</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Nearby California Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/santa-cruz/"><div class="near-top"><span class="near-name">Santa Cruz Municipal Wharf</span><span class="near-dist">1.0 mi</span></div><div class="near-sub">California Ocean Piers &middot; 86 PRIME</div></a><a class="near-card" href="/ca/piers/capitola/"><div class="near-top"><span class="near-name">Capitola Wharf</span><span class="near-dist">2.7 mi</span></div><div class="near-sub">California Ocean Piers &middot; 91 PRIME</div></a><a class="near-card" href="/ca/rivers/san-lorenzo/"><div class="near-top"><span class="near-name">San Lorenzo River</span><span class="near-dist">6.8 mi</span></div><div class="near-sub">California Steelhead Rivers &middot; 67 FAIR</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=ca-north&fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "ca-santa-cruz"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "ca-santa-cruz"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

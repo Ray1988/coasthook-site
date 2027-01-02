@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Ediz Hook Public Boat Launch today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Ediz Hook Public Boat Launch (Port Angeles) is rated 98 GLASS LAUNCH with 3 kt SE marine wind (Glass Water). Calm water \u00b7 light current"
+            "text": "For Fri 1/1, Ediz Hook Public Boat Launch (Port Angeles) is rated 96 GLASS LAUNCH with 2 kt E marine wind (Glass Water). Calm water \u00b7 light current"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,25 +932,25 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">98 GLASS LAUNCH</span>
+                  <span class="pill" id="live-status">96 GLASS LAUNCH</span>
                   <span class="meta-loc">Area 6 &middot; Port Angeles, WA</span>
                 </div>
                 <h1>Ediz Hook Public Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Ediz Hook Public Boat Launch in Port Angeles (WDFW Area 6).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Light 3 kt SE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
+            <div class="why-banner"><strong>Why 96 GLASS LAUNCH:</strong> Light 2 kt E breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Slack &amp; Launch Window</div>
                 <div class="inst-v " id="live-window">9:16a–12:56p</div>
-                <div class="inst-s">Bite 9:36a–12:36p · Slack 11:06a</div>
+                <div class="inst-s">Window Passed · Bite 9:36a–12:36p · Slack 11:06a</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">3 kt SE</div>
+                <div class="inst-v " id="live-wind">2 kt E</div>
                 <div class="inst-s">Glass Water</div>
               </div>
               <div class="inst">
@@ -926,12 +975,12 @@ footer {
                         <div class="bite-card">
                           <div class="bite-card-top">
                             <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
-                            <span class="pill">98 GLASS LAUNCH</span>
+                            <span class="pill">96 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 9:36a–12:36p</div>
                           <div class="bite-card-slack">Slack 11:06a (Flood → Ebb)</div>
-                          <div class="bite-card-meta">Launch–Haul 9:16a–12:56p · Tide +7.7 → +4.7 ft · 3 kt SE · Window max 1.0 kt Ebb · Day max 1.8 kt</div>
-                          <div class="bite-card-why">Light 3 kt SE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
+                          <div class="bite-card-meta">Launch–Haul 9:16a–12:56p · Tide +7.7 → +4.7 ft · 2 kt E · Window max 1.0 kt Ebb · Day max 1.8 kt</div>
+                          <div class="bite-card-why">Light 2 kt E breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
                         </div>
                         </div>
                     </section>
@@ -981,7 +1030,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:16a–12:56p<span class="td-sub">Bite 9:36a–12:36p · Slack 11:06a</span></td><td class="td-mono">+7.7 → +4.7 ft</td><td>3 kt SE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:37a–10:11a<span class="td-sub">Bite 6:57a–9:51a · Slack 8:21a</span></td><td class="td-mono">+6.7 → +7.7 ft</td><td>2–5 kt ESE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">7:36a–11:16a<span class="td-sub">Bite 7:56a–10:56a · Slack 9:26a</span></td><td class="td-mono">+7.1 → +7.4 ft</td><td>5–12 kt SE · Glass Water</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">8:28a–12:08p<span class="td-sub">Bite 8:48a–11:48a · Slack 10:18a</span></td><td class="td-mono">+7.2 ft</td><td>16–32 kt ESE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">37 STEEP CHOP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">9:10a–12:50p<span class="td-sub">Bite 9:30a–12:30p · Slack 11:00a</span></td><td class="td-mono">+7.3 ft</td><td>14–22 kt ESE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">9:49a–1:29p<span class="td-sub">Bite 10:09a–1:09p · Slack 11:39a</span></td><td class="td-mono">+7.2 ft</td><td>4–7 kt S · Glass Water</td><td><span class="pill">EARLY · CALM OUTLOOK</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">10:28a–2:08p<span class="td-sub">Bite 10:48a–1:48p · Slack 12:18p</span></td><td class="td-mono">+7.2 ft</td><td>13–19 kt ESE · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:16a–12:56p<span class="td-sub">Window Passed · Bite 9:36a–12:36p · Slack 11:06a</span></td><td class="td-mono">+7.7 → +4.7 ft</td><td>2 kt E · Glass Water</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:37a–10:11a<span class="td-sub">Bite 6:57a–9:51a · Slack 8:21a</span></td><td class="td-mono">+6.7 → +7.7 ft</td><td>2–5 kt S · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_ediz-hook-ramp_7d_gate" href="/download/?ct=web_ramps_ediz-hook-ramp_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1028,7 +1077,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Ediz Hook Public Boat Launch</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Ediz Hook Public Boat Launch today?</h3><p>For Fri 1/1, Ediz Hook Public Boat Launch (Port Angeles) is rated 98 GLASS LAUNCH with 3 kt SE marine wind (Glass Water). Calm water · light current</p></div><div class="qa-item"><h3>What time is slack tide near Ediz Hook Public Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:16a–12:56p (Launch +7.7 ft · Haul-out +4.7 ft · ~20m run to fishing grounds), referenced to NOAA tide station Port Angeles (9444090) and current station Ediz Hook Light, 1.2 miles N of (PUG1638).</p></div><div class="qa-item"><h3>How many lanes does Ediz Hook Public Boat Launch have and what wind blows it out?</h3><p>Ediz Hook Public Boat Launch features 4-Lane Harbor Launch · 24h. Local exposure note: Protected inside Ediz Hook Spit; open Strait swell outside.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Ediz Hook Public Boat Launch today?</h3><p>For Fri 1/1, Ediz Hook Public Boat Launch (Port Angeles) is rated 96 GLASS LAUNCH with 2 kt E marine wind (Glass Water). Calm water · light current</p></div><div class="qa-item"><h3>What time is slack tide near Ediz Hook Public Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:16a–12:56p (Launch +7.7 ft · Haul-out +4.7 ft · ~20m run to fishing grounds), referenced to NOAA tide station Port Angeles (9444090) and current station Ediz Hook Light, 1.2 miles N of (PUG1638).</p></div><div class="qa-item"><h3>How many lanes does Ediz Hook Public Boat Launch have and what wind blows it out?</h3><p>Ediz Hook Public Boat Launch features 4-Lane Harbor Launch · 24h. Local exposure note: Protected inside Ediz Hook Spit; open Strait swell outside.</p></div>
             </section>
 
             <section class="panel">
@@ -1036,7 +1085,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/port-angeles-boat-haven/"><div class="near-top"><span class="near-name">Port Angeles Haven</span><span class="near-dist">1.9 mi</span></div><div class="near-sub">9:16a–12:56p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/john-wayne-sequim/"><div class="near-top"><span class="near-name">John Wayne Marina</span><span class="near-dist">18.0 mi</span></div><div class="near-sub">8:33a–12:23p · 76 CALM LAUNCH</div></a><a class="near-card" href="/ramps/port-townsend-haven/"><div class="near-top"><span class="near-name">Port Townsend</span><span class="near-dist">29.6 mi</span></div><div class="near-sub">9:00a–12:40p · 42 STEEP CHOP</div></a><a class="near-card" href="/ramps/friday-harbor-ramp/"><div class="near-top"><span class="near-name">Friday Harbor</span><span class="near-dist">32.3 mi</span></div><div class="near-sub">9:19a–12:49p · 44 STEEP CHOP</div></a><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">34.3 mi</span></div><div class="near-sub">9:05a–12:35p · 42 STEEP CHOP</div></a><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">37.3 mi</span></div><div class="near-sub">10:44a–2:24p · 71 CALM LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/port-angeles-boat-haven/"><div class="near-top"><span class="near-name">Port Angeles Haven</span><span class="near-dist">1.9 mi</span></div><div class="near-sub">9:16a–12:56p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/john-wayne-sequim/"><div class="near-top"><span class="near-name">John Wayne Marina</span><span class="near-dist">18.0 mi</span></div><div class="near-sub">8:33a–12:23p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/port-townsend-haven/"><div class="near-top"><span class="near-name">Port Townsend</span><span class="near-dist">29.6 mi</span></div><div class="near-sub">9:00a–12:40p · 88 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/friday-harbor-ramp/"><div class="near-top"><span class="near-name">Friday Harbor</span><span class="near-dist">32.3 mi</span></div><div class="near-sub">9:19a–12:49p · 88 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">34.3 mi</span></div><div class="near-sub">9:05a–12:35p · 64 MODERATE CHOP</div></a><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">37.3 mi</span></div><div class="near-sub">10:44a–2:24p · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1044,32 +1093,37 @@ footer {
                 <h2>Nearby Piers &amp; Steelhead Rivers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">45.0 mi</span></div><div class="near-sub">Steelhead River · 3,100 CFS</div></a><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">46.7 mi</span></div><div class="near-sub">Steelhead River · 1,450 CFS</div></a><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">46.8 mi</span></div><div class="near-sub">Steelhead River · 1,780 CFS</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">45.0 mi</span></div><div class="near-sub">Steelhead River · 3,040 CFS</div></a><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">46.7 mi</span></div><div class="near-sub">Steelhead River · 1,490 CFS</div></a><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">46.8 mi</span></div><div class="near-sub">Steelhead River · 1,730 CFS</div></a></div>
             </section>
             
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "ediz-hook-ramp"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "ediz-hook-ramp"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Redondo Beach Boat Launch today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Redondo Beach Boat Launch (Redondo) is rated 91 GLASS LAUNCH with 2 kt ESE marine wind (Wind-Protected Ramp). Ramp sheltered from ESE wind \u00b7 calm water"
+            "text": "For Fri 1/1, Redondo Beach Boat Launch (Redondo) is rated 87 GLASS LAUNCH with 2 kt NNW marine wind (Glass Water). Calm water \u00b7 no opposing rip"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,26 +932,26 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">91 GLASS LAUNCH</span>
+                  <span class="pill" id="live-status">87 GLASS LAUNCH</span>
                   <span class="meta-loc">Area 11 &middot; Redondo, WA</span>
                 </div>
                 <h1>Redondo Beach Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Redondo Beach Boat Launch in Redondo (WDFW Area 11).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 91 GLASS LAUNCH:</strong> Shoreline blocks 2 kt ESE at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+            <div class="why-banner"><strong>Why 87 GLASS LAUNCH:</strong> Light 2 kt NNW breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Slack &amp; Launch Window</div>
                 <div class="inst-v " id="live-window">6:35a–10:05a</div>
-                <div class="inst-s">Bite 6:50a–9:50a</div>
+                <div class="inst-s">Window Passed · Bite 6:50a–9:50a</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">2 kt ESE</div>
-                <div class="inst-s">Wind-Protected Ramp</div>
+                <div class="inst-v " id="live-wind">2 kt NNW</div>
+                <div class="inst-s">Glass Water</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Launch → Haul-Out Tide</div>
@@ -926,12 +975,12 @@ footer {
                         <div class="bite-card">
                           <div class="bite-card-top">
                             <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
-                            <span class="pill">91 GLASS LAUNCH</span>
+                            <span class="pill">87 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 6:50a–9:50a</div>
                           <div class="bite-card-slack">Lowest Current</div>
-                          <div class="bite-card-meta">Launch–Haul 6:35a–10:05a · Tide +7.0 → +11.5 ft · 2 kt ESE · Window max 0.5 kt Flood</div>
-                          <div class="bite-card-why">Shoreline blocks 2 kt ESE at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+                          <div class="bite-card-meta">Launch–Haul 6:35a–10:05a · Tide +7.0 → +11.5 ft · 2 kt NNW · Window max 0.5 kt Flood</div>
+                          <div class="bite-card-why">Light 2 kt NNW breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
                         </div>
                         </div>
                     </section>
@@ -981,7 +1030,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">6:35a–10:05a<span class="td-sub">Bite 6:50a–9:50a</span></td><td class="td-mono">+7.0 → +11.5 ft</td><td>2 kt ESE · Wind-Protected Ramp</td><td><span class="pill">91 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:35a–10:05a<span class="td-sub">Bite 6:50a–9:50a</span></td><td class="td-mono">+7.7 → +10.3 ft</td><td>3 kt S · Glass Water</td><td><span class="pill">91 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">6:35a–8:51a<span class="td-sub">Bite 6:50a–8:36a · Slack 7:06a</span></td><td class="td-mono">+8.9 → +8.4 ft</td><td>6–9 kt ESE · Partially Wind-Protected</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:35a–9:45a<span class="td-sub">Bite 6:50a–9:30a · Slack 8:00a</span></td><td class="td-mono">+10.2 → +8.4 ft</td><td>6–9 kt ESE · Partially Wind-Protected</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">7:12a–10:42a<span class="td-sub">Bite 7:27a–10:27a · Slack 8:57a</span></td><td class="td-mono">+10.6 → +8.3 ft</td><td>8 kt ESE · Glass Water</td><td><span class="pill">EARLY · CALM OUTLOOK</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">8:03a–11:33a<span class="td-sub">Bite 8:18a–11:18a · Slack 9:48a</span></td><td class="td-mono">+10.3 → +8.2 ft</td><td>12–18 kt S · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">8:48a–12:18p<span class="td-sub">Bite 9:03a–12:03p · Slack 10:33a</span></td><td class="td-mono">+9.9 → +8.0 ft</td><td>13–19 kt SSE · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">6:35a–10:05a<span class="td-sub">Window Passed · Bite 6:50a–9:50a</span></td><td class="td-mono">+7.0 → +11.5 ft</td><td>2 kt NNW · Glass Water</td><td><span class="pill">87 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:35a–10:05a<span class="td-sub">Bite 6:50a–9:50a</span></td><td class="td-mono">+7.7 → +10.3 ft</td><td>3 kt S · Glass Water</td><td><span class="pill">91 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_redondo-ramp_7d_gate" href="/download/?ct=web_ramps_redondo-ramp_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1004,7 +1053,7 @@ footer {
                 <div class="panel">
                   <div class="panel-head"><h2>Chop &amp; Regulations Check</h2></div>
                   <p style="font-size:13.8px;color:var(--muted);margin-bottom:10px;">
-                    <strong style="color:var(--text);">Wind vs. Current:</strong> Ramp sheltered from ESE wind · calm water
+                    <strong style="color:var(--text);">Wind vs. Current:</strong> Calm water · no opposing rip
                   </p>
                   <p style="font-size:13.8px;color:var(--muted);">
                     <strong style="color:var(--text);">Run &amp; Rules:</strong> Launch +7.0 ft · Haul-out +11.5 ft · ~15m run to fishing grounds. Chinook, Coho &amp; Pink seasons, hatchery rules, and sub-area quotas vary across MA 11 · verify current WDFW regulations for your target species before retaining.
@@ -1028,7 +1077,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Redondo Beach Boat Launch</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Redondo Beach Boat Launch today?</h3><p>For Fri 1/1, Redondo Beach Boat Launch (Redondo) is rated 91 GLASS LAUNCH with 2 kt ESE marine wind (Wind-Protected Ramp). Ramp sheltered from ESE wind · calm water</p></div><div class="qa-item"><h3>What time is slack tide near Redondo Beach Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 6:35a–10:05a (Launch +7.0 ft · Haul-out +11.5 ft · ~15m run to fishing grounds), referenced to NOAA tide station Tacoma (9446484) and current station Browns Point, 1.6 miles North of (PUG1521).</p></div><div class="qa-item"><h3>How many lanes does Redondo Beach Boat Launch have and what wind blows it out?</h3><p>Redondo Beach Boat Launch features 2-Lane Concrete Launch · Dawn–10p. Local exposure note: Public trailer launch · Exposed in N/NW fetch.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Redondo Beach Boat Launch today?</h3><p>For Fri 1/1, Redondo Beach Boat Launch (Redondo) is rated 87 GLASS LAUNCH with 2 kt NNW marine wind (Glass Water). Calm water · no opposing rip</p></div><div class="qa-item"><h3>What time is slack tide near Redondo Beach Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 6:35a–10:05a (Launch +7.0 ft · Haul-out +11.5 ft · ~15m run to fishing grounds), referenced to NOAA tide station Tacoma (9446484) and current station Browns Point, 1.6 miles North of (PUG1521).</p></div><div class="qa-item"><h3>How many lanes does Redondo Beach Boat Launch have and what wind blows it out?</h3><p>Redondo Beach Boat Launch features 2-Lane Concrete Launch · Dawn–10p. Local exposure note: Public trailer launch · Exposed in N/NW fetch.</p></div>
             </section>
 
             <section class="panel">
@@ -1036,7 +1085,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/des-moines-marina/"><div class="near-top"><span class="near-name">Des Moines Marina</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">9:27a–12:57p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/point-defiance-ramp/"><div class="near-top"><span class="near-name">Pt. Defiance Ramp</span><span class="near-dist">9.2 mi</span></div><div class="near-sub">10:27a–1:57p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/narrows-marina-ramp/"><div class="near-top"><span class="near-name">Narrows Marina</span><span class="near-dist">12.1 mi</span></div><div class="near-sub">10:19a–1:49p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/don-armeni-ramp/"><div class="near-top"><span class="near-name">Don Armeni</span><span class="near-dist">17.2 mi</span></div><div class="near-sub">9:54a–1:24p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">18.9 mi</span></div><div class="near-sub">9:52a–1:22p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/solo-point-ramp/"><div class="near-top"><span class="near-name">Solo Point (JBLM)</span><span class="near-dist">20.2 mi</span></div><div class="near-sub">9:19a–12:59p · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/des-moines-marina/"><div class="near-top"><span class="near-name">Des Moines Marina</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">9:27a–12:57p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/point-defiance-ramp/"><div class="near-top"><span class="near-name">Pt. Defiance Ramp</span><span class="near-dist">9.2 mi</span></div><div class="near-sub">10:27a–1:57p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/narrows-marina-ramp/"><div class="near-top"><span class="near-name">Narrows Marina</span><span class="near-dist">12.1 mi</span></div><div class="near-sub">10:19a–1:49p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/don-armeni-ramp/"><div class="near-top"><span class="near-name">Don Armeni</span><span class="near-dist">17.2 mi</span></div><div class="near-sub">9:54a–1:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">18.9 mi</span></div><div class="near-sub">9:52a–1:22p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/solo-point-ramp/"><div class="near-top"><span class="near-name">Solo Point (JBLM)</span><span class="near-dist">20.2 mi</span></div><div class="near-sub">9:19a–12:59p · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1044,32 +1093,37 @@ footer {
                 <h2>Nearby Piers &amp; Steelhead Rivers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/piers/redondo-pier/"><div class="near-top"><span class="near-name">Redondo Pier</span><span class="near-dist">0.1 mi</span></div><div class="near-sub">Squid Pier · 93 PRIME</div></a><a class="near-card" href="/piers/des-moines-pier/"><div class="near-top"><span class="near-name">Des Moines Pier</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">Squid Pier · 93 PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">6.3 mi</span></div><div class="near-sub">Steelhead River · 904 CFS</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/piers/redondo-pier/"><div class="near-top"><span class="near-name">Redondo Pier</span><span class="near-dist">0.1 mi</span></div><div class="near-sub">Squid Pier · 93 PRIME</div></a><a class="near-card" href="/piers/des-moines-pier/"><div class="near-top"><span class="near-name">Des Moines Pier</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">Squid Pier · 93 PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">6.3 mi</span></div><div class="near-sub">Steelhead River · 892 CFS</div></a></div>
             </section>
             
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "redondo-ramp"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "redondo-ramp"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

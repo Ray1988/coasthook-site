@@ -79,7 +79,7 @@
           "name": "Is the Humptulips River dropping or rising today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latest 15-minute USGS reading is 2,090 CFS at 12.56 ft (-14% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 600\u20132.5k CFS."
+            "text": "Latest 15-minute USGS reading is 1,920 CFS at 12.4 ft (-15% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 600\u20132.5k CFS."
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,25 +932,25 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">83 GOOD</span>
+                  <span class="pill" id="live-status">95 PRIME</span>
                   <span class="meta-loc">SW WA &middot; Hwy 101, WA</span>
                 </div>
                 <h1>Humptulips River</h1>
                 <p class="lede">Live USGS discharge and river stage near Hwy 101 (USGS 12039005), benchmarked against the 600–2.5k CFS steelhead and salmon flow band.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 83 GOOD:</strong> USGS 2,090 CFS (-14% Drop (-14% in 24h)) against the 600–2.5k CFS prime flow band. Dropping on green recession inside 600–2.5k CFS</div>
+            <div class="why-banner"><strong>Why 95 PRIME:</strong> USGS 1,920 CFS (-15% Drop) against the 600–2.5k CFS prime flow band. Dropping on green recession inside 600–2.5k CFS</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Live USGS Discharge</div>
-                <div class="inst-v " id="live-window">2,090 CFS</div>
-                <div class="inst-s">Stage 12.56 ft (-14% in 24h)</div>
+                <div class="inst-v " id="live-window">1,920 CFS</div>
+                <div class="inst-s">Stage 12.4 ft (-15% in 24h)</div>
               </div>
               <div class="inst">
                 <div class="inst-k">24-Hour River Trend</div>
-                <div class="inst-v " id="live-wind">-14% Drop</div>
+                <div class="inst-v " id="live-wind">-15% Drop</div>
                 <div class="inst-s">DROPPING · PRIME</div>
               </div>
               <div class="inst">
@@ -927,13 +976,13 @@ footer {
                   
     <div class="chart-box">
       <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="USGS 48-hour observed and NOAA 7-day forecast river flow hydrograph">
-        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">218</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">1.7k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">3.2k</text>
-        <rect x="52" y="51.2" width="610" height="86.39999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="51.2" x2="662" y2="51.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
+        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">258</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">1.6k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">2.9k</text>
+        <rect x="52" y="41.2" width="610" height="96.39999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="41.2" x2="662" y2="41.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
         
-        <polyline points="52.0,41.2 90.1,41.2 128.2,50.3 166.4,53.5 204.5,57.6 242.6,56.2 280.8,55.3 318.9,53.5 357.0,59.0 395.1,54.9 433.2,61.2 471.4,61.7 509.5,65.8 547.6,65.3 585.8,69.9 623.9,69.4 662.0,69.9" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="52.0,43.8 90.1,45.8 128.2,46.8 166.4,46.3 204.5,44.8 242.6,48.3 280.8,49.3 318.9,51.9 357.0,52.4 395.1,55.9 433.2,58.5 471.4,59.0 509.5,61.5 547.6,62.0 585.8,67.1 623.9,69.6 662.0,70.7" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         
-        <line x1="662.0" y1="20" x2="662.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="662.0" cy="69.9" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="662.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
-        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text>
+        <line x1="662.0" y1="20" x2="662.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="662.0" cy="70.7" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="662.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text>
       </svg>
     </div>
     <div class="chart-legend">
@@ -963,7 +1012,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">2,090 CFS</td><td>52% Rain</td><td><span class="pill">83 GOOD</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">1,920 CFS</td><td>Dry</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">Watch Live Gauge</td><td class="td-mono">Live Gauge Only</td><td>48% Showers</td><td><span class="pill pill-amber">LIVE GAUGE ONLY</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_rivers_humptulips-hwy101_7d_gate" href="/download/?ct=web_rivers_humptulips-hwy101_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -976,7 +1025,7 @@ footer {
                   <div class="panel-head"><h2>Gage &amp; Watershed Benchmarks</h2></div>
                   <ul class="kv-list">
                     <li><span class="kv-k">USGS Gage Reference</span><span class="kv-v mono">USGS 12039005</span></li>
-                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">12.56 ft (2,090 CFS)</span></li>
+                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">12.4 ft (1,920 CFS)</span></li>
                     <li><span class="kv-k">Green Water Band</span><span class="kv-v mono">600–2.5k CFS</span></li>
                     <li><span class="kv-k">High / Muddy Threshold</span><span class="kv-v mono">4,000 CFS</span></li>
                     <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">358</span></li>
@@ -1008,7 +1057,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Humptulips River</h2></div>
-              <div class="qa-item"><h3>What CFS flow fishes best on the Humptulips River?</h3><p>On the Humptulips River at Hwy 101 (USGS 12039005), bank and drift-boat anglers typically look for flows inside 600–2.5k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 4,000 CFS.</p></div><div class="qa-item"><h3>Is the Humptulips River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 2,090 CFS at 12.56 ft (-14% Drop, DROPPING · PRIME). Dropping on green recession inside 600–2.5k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Humptulips River?</h3><p>Public launches and walk-ins include Humptulips Old 101, Reynvaan Bar, Thorberg, Morley. Check WDFW E-Rules · Clears quickly on the drop</p></div>
+              <div class="qa-item"><h3>What CFS flow fishes best on the Humptulips River?</h3><p>On the Humptulips River at Hwy 101 (USGS 12039005), bank and drift-boat anglers typically look for flows inside 600–2.5k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 4,000 CFS.</p></div><div class="qa-item"><h3>Is the Humptulips River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 1,920 CFS at 12.4 ft (-15% Drop, DROPPING · PRIME). Dropping on green recession inside 600–2.5k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Humptulips River?</h3><p>Public launches and walk-ins include Humptulips Old 101, Reynvaan Bar, Thorberg, Morley. Check WDFW E-Rules · Clears quickly on the drop</p></div>
             </section>
 
             <section class="panel">
@@ -1016,7 +1065,7 @@ footer {
                 <h2>Closest Washington Steelhead &amp; Salmon Rivers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">27.6 mi</span></div><div class="near-sub">2,410 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">41.8 mi</span></div><div class="near-sub">3,100 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">49.2 mi</span></div><div class="near-sub">1,450 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">54.0 mi</span></div><div class="near-sub">1,780 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/cowlitz-castlerock/"><div class="near-top"><span class="near-name">Cowlitz River</span><span class="near-dist">83.0 mi</span></div><div class="near-sub">7,080 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">83.2 mi</span></div><div class="near-sub">904 CFS · DROPPING · PRIME</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">27.6 mi</span></div><div class="near-sub">2,280 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">41.8 mi</span></div><div class="near-sub">3,040 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/bogachiel-forks/"><div class="near-top"><span class="near-name">Bogachiel River</span><span class="near-dist">49.2 mi</span></div><div class="near-sub">1,490 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">54.0 mi</span></div><div class="near-sub">1,730 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/cowlitz-castlerock/"><div class="near-top"><span class="near-name">Cowlitz River</span><span class="near-dist">83.0 mi</span></div><div class="near-sub">6,870 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">83.2 mi</span></div><div class="near-sub">892 CFS · DROPPING · PRIME</div></a></div>
             </section>
             
             <section class="panel">
@@ -1024,26 +1073,37 @@ footer {
                 <h2>Nearby Boat Ramps &amp; Squid Piers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/hoodsport-potlatch-ramp/"><div class="near-top"><span class="near-name">Potlatch / Hoodsport</span><span class="near-dist">40.2 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a><a class="near-card" href="/piers/boston-harbor-pier/"><div class="near-top"><span class="near-name">Boston Harbor Pier</span><span class="near-dist">50.6 mi</span></div><div class="near-sub">Squid Pier · 89 PRIME</div></a><a class="near-card" href="/ramps/boston-harbor-olympia/"><div class="near-top"><span class="near-name">Boston Harbor (Olympia)</span><span class="near-dist">50.7 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/hoodsport-potlatch-ramp/"><div class="near-top"><span class="near-name">Potlatch / Hoodsport</span><span class="near-dist">40.2 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/piers/boston-harbor-pier/"><div class="near-top"><span class="near-name">Boston Harbor Pier</span><span class="near-dist">50.6 mi</span></div><div class="near-sub">Squid Pier · 89 PRIME</div></a><a class="near-card" href="/ramps/boston-harbor-olympia/"><div class="near-top"><span class="near-name">Boston Harbor (Olympia)</span><span class="near-dist">50.7 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             
     <script>
     (function() {
-      var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=rivers";
+      var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=steelhead";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "humptulips-hwy101"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "humptulips-hwy101"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
         var cfsVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
         set("live-window", cfsVal);
-        set("live-wind", s.trendLabel || s.windKtDisplay || s.windDisplay);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-wind", s.trendLabel || "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

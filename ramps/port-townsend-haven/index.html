@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Port Townsend Boat Haven Ramp today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Port Townsend Boat Haven Ramp (Port Townsend) is rated 42 STEEP CHOP with 12\u201318 kt SSE marine wind (Wind-vs-Tide Chop). Wind Against Flood Chop \u00b7 steep opposing rip"
+            "text": "For Fri 1/1, Port Townsend Boat Haven Ramp (Port Townsend) is rated 88 GLASS LAUNCH with 6\u20139 kt SE marine wind (Glass Water). Calm water \u00b7 light current"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,26 +932,26 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill pill-amber" id="live-status">42 STEEP CHOP</span>
+                  <span class="pill" id="live-status">88 GLASS LAUNCH</span>
                   <span class="meta-loc">Area 9 &middot; Port Townsend, WA</span>
                 </div>
                 <h1>Port Townsend Boat Haven Ramp</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Port Townsend Boat Haven Ramp in Port Townsend (WDFW Area 9).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 42 STEEP CHOP:</strong> 12 kt SSE (18 kt gusts) blows directly against a 1.9 kt Flood tide, standing up steep square opposing chop.</div>
+            <div class="why-banner"><strong>Why 88 GLASS LAUNCH:</strong> Light 6 kt SE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Slack &amp; Launch Window</div>
                 <div class="inst-v " id="live-window">9:00a–12:40p</div>
-                <div class="inst-s">Bite 9:20a–12:20p · Slack 10:50a</div>
+                <div class="inst-s">Window Passed · Bite 9:20a–12:20p · Slack 10:50a</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">12–18 kt SSE</div>
-                <div class="inst-s">Wind-vs-Tide Chop</div>
+                <div class="inst-v " id="live-wind">6–9 kt SE</div>
+                <div class="inst-s">Glass Water</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Launch → Haul-Out Tide</div>
@@ -923,15 +972,15 @@ footer {
                         <span class="panel-note">1h Before &middot; Slack Turn &middot; 1h After</span>
                       </div>
                       <div class="bite-grid">
-                        <div class="bite-card is-bad">
+                        <div class="bite-card">
                           <div class="bite-card-top">
                             <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
-                            <span class="pill pill-red">42 STEEP CHOP</span>
+                            <span class="pill">88 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 9:20a–12:20p</div>
                           <div class="bite-card-slack">Slack 10:50a (Flood → Ebb)</div>
-                          <div class="bite-card-meta">Launch–Haul 9:00a–12:40p · Tide +8.6 → +7.5 ft · 12–18 kt SSE · Window max 2.1 kt Ebb · Day max 3.4 kt</div>
-                          <div class="bite-card-why">12 kt SSE (18 kt gusts) blows directly against a 1.9 kt Flood tide, standing up steep square opposing chop.</div>
+                          <div class="bite-card-meta">Launch–Haul 9:00a–12:40p · Tide +8.6 → +7.5 ft · 6–9 kt SE · Window max 2.1 kt Ebb · Day max 3.4 kt</div>
+                          <div class="bite-card-why">Light 6 kt SE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
                         </div>
                         </div>
                     </section>
@@ -981,7 +1030,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:00a–12:40p<span class="td-sub">Bite 9:20a–12:20p · Slack 10:50a</span></td><td class="td-mono">+8.6 → +7.5 ft</td><td>12–18 kt SSE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">42 STEEP CHOP</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">9:37a–1:17p<span class="td-sub">Bite 9:57a–12:57p · Slack 11:27a</span></td><td class="td-mono">+8.5 → +7.2 ft</td><td>9–16 kt SSE · Open Fetch</td><td><span class="pill pill-amber">68 MODERATE CHOP</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">10:24a–2:04p<span class="td-sub">Bite 6:55a–9:17a · Slack 7:47a</span></td><td class="td-mono">+8.4 → +6.8 ft</td><td>14–22 kt SSE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">38 STEEP CHOP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:58a–10:38a<span class="td-sub">Bite 7:18a–10:18a · Slack 8:48a</span></td><td class="td-mono">+7.8 → +8.1 ft</td><td>15–27 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">22 STEEP CHOP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">7:45a–11:25a<span class="td-sub">Bite 8:05a–11:05a · Slack 9:35a</span></td><td class="td-mono">+7.9 ft</td><td>13–23 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">8:27a–12:07p<span class="td-sub">Bite 8:47a–11:47a · Slack 10:17a</span></td><td class="td-mono">+7.9 ft</td><td>14–23 kt SSE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">9:10a–12:50p<span class="td-sub">Bite 9:30a–12:30p · Slack 11:00a</span></td><td class="td-mono">+7.6 ft</td><td>17–27 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:00a–12:40p<span class="td-sub">Window Passed · Bite 9:20a–12:20p · Slack 10:50a</span></td><td class="td-mono">+8.6 → +7.5 ft</td><td>6–9 kt SE · Glass Water</td><td><span class="pill">88 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">9:37a–1:17p<span class="td-sub">Bite 9:57a–12:57p · Slack 11:27a</span></td><td class="td-mono">+8.5 → +7.2 ft</td><td>9–16 kt SSE · Open Fetch</td><td><span class="pill pill-amber">68 MODERATE CHOP</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_port-townsend-haven_7d_gate" href="/download/?ct=web_ramps_port-townsend-haven_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1004,7 +1053,7 @@ footer {
                 <div class="panel">
                   <div class="panel-head"><h2>Chop &amp; Regulations Check</h2></div>
                   <p style="font-size:13.8px;color:var(--muted);margin-bottom:10px;">
-                    <strong style="color:var(--text);">Wind vs. Current:</strong> Wind Against Flood Chop · steep opposing rip
+                    <strong style="color:var(--text);">Wind vs. Current:</strong> Calm water · light current
                   </p>
                   <p style="font-size:13.8px;color:var(--muted);">
                     <strong style="color:var(--text);">Run &amp; Rules:</strong> Launch +8.6 ft · Haul-out +7.5 ft · ~20m run to fishing grounds. Chinook, Coho &amp; Pink seasons, hatchery rules, and sub-area quotas vary across MA 9 · verify current WDFW regulations for your target species before retaining.
@@ -1028,7 +1077,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Port Townsend Boat Haven Ramp</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Port Townsend Boat Haven Ramp today?</h3><p>For Fri 1/1, Port Townsend Boat Haven Ramp (Port Townsend) is rated 42 STEEP CHOP with 12–18 kt SSE marine wind (Wind-vs-Tide Chop). Wind Against Flood Chop · steep opposing rip</p></div><div class="qa-item"><h3>What time is slack tide near Port Townsend Boat Haven Ramp?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:00a–12:40p (Launch +8.6 ft · Haul-out +7.5 ft · ~20m run to fishing grounds), referenced to NOAA tide station Port Townsend (9444900) and current station Marrowstone Point, 0.8 mi. NE of (PUG1619).</p></div><div class="qa-item"><h3>How many lanes does Port Townsend Boat Haven Ramp have and what wind blows it out?</h3><p>Port Townsend Boat Haven Ramp features Heavy-Duty Concrete Ramp · 24h. Local exposure note: Protected marina basin · Watch NW rip outside harbor.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Port Townsend Boat Haven Ramp today?</h3><p>For Fri 1/1, Port Townsend Boat Haven Ramp (Port Townsend) is rated 88 GLASS LAUNCH with 6–9 kt SE marine wind (Glass Water). Calm water · light current</p></div><div class="qa-item"><h3>What time is slack tide near Port Townsend Boat Haven Ramp?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:00a–12:40p (Launch +8.6 ft · Haul-out +7.5 ft · ~20m run to fishing grounds), referenced to NOAA tide station Port Townsend (9444900) and current station Marrowstone Point, 0.8 mi. NE of (PUG1619).</p></div><div class="qa-item"><h3>How many lanes does Port Townsend Boat Haven Ramp have and what wind blows it out?</h3><p>Port Townsend Boat Haven Ramp features Heavy-Duty Concrete Ramp · 24h. Local exposure note: Protected marina basin · Watch NW rip outside harbor.</p></div>
             </section>
 
             <section class="panel">
@@ -1036,7 +1085,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">5.7 mi</span></div><div class="near-sub">9:05a–12:35p · 42 STEEP CHOP</div></a><a class="near-card" href="/ramps/camano-state-park/"><div class="near-top"><span class="near-name">Camano State Park</span><span class="near-dist">12.6 mi</span></div><div class="near-sub">10:33a–2:03p · 92 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/john-wayne-sequim/"><div class="near-top"><span class="near-name">John Wayne Marina</span><span class="near-dist">12.8 mi</span></div><div class="near-sub">8:33a–12:23p · 76 CALM LAUNCH</div></a><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">13.4 mi</span></div><div class="near-sub">10:44a–2:24p · 71 CALM LAUNCH</div></a><a class="near-card" href="/ramps/salisbury-point-ramp/"><div class="near-top"><span class="near-name">Salisbury Point</span><span class="near-dist">18.8 mi</span></div><div class="near-sub">9:08a–12:48p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/cornet-bay-ramp/"><div class="near-top"><span class="near-name">Cornet Bay Ramp</span><span class="near-dist">20.8 mi</span></div><div class="near-sub">2:30p–5:02p · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">5.7 mi</span></div><div class="near-sub">9:05a–12:35p · 64 MODERATE CHOP</div></a><a class="near-card" href="/ramps/camano-state-park/"><div class="near-top"><span class="near-name">Camano State Park</span><span class="near-dist">12.6 mi</span></div><div class="near-sub">10:33a–2:03p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/john-wayne-sequim/"><div class="near-top"><span class="near-name">John Wayne Marina</span><span class="near-dist">12.8 mi</span></div><div class="near-sub">8:33a–12:23p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">13.4 mi</span></div><div class="near-sub">10:44a–2:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/salisbury-point-ramp/"><div class="near-top"><span class="near-name">Salisbury Point</span><span class="near-dist">18.8 mi</span></div><div class="near-sub">9:08a–12:48p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/cornet-bay-ramp/"><div class="near-top"><span class="near-name">Cornet Bay Ramp</span><span class="near-dist">20.8 mi</span></div><div class="near-sub">2:30p–5:02p · 98 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1051,25 +1100,30 @@ footer {
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "port-townsend-haven"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "port-townsend-haven"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

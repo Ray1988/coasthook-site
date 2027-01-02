@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Shilshole Bay Boat Launch today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Shilshole Bay Boat Launch (Ballard) is rated 98 GLASS LAUNCH with 3\u20136 kt SSE marine wind (Glass Water). Calm water \u00b7 light current"
+            "text": "For Fri 1/1, Shilshole Bay Boat Launch (Ballard) is rated 96 GLASS LAUNCH with 2 kt NW marine wind (Glass Water). Calm water \u00b7 no opposing rip"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,25 +932,25 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">98 GLASS LAUNCH</span>
+                  <span class="pill" id="live-status">96 GLASS LAUNCH</span>
                   <span class="meta-loc">Area 10 &middot; Ballard, WA</span>
                 </div>
                 <h1>Shilshole Bay Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Shilshole Bay Boat Launch in Ballard (WDFW Area 10).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Light 3 kt SSE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
+            <div class="why-banner"><strong>Why 96 GLASS LAUNCH:</strong> Light 2 kt NW breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Slack &amp; Launch Window</div>
                 <div class="inst-v " id="live-window">9:16a–12:56p</div>
-                <div class="inst-s">Bite 9:36a–12:36p · Slack 11:06a</div>
+                <div class="inst-s">Window Passed · Bite 9:36a–12:36p · Slack 11:06a</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">3–6 kt SSE</div>
+                <div class="inst-v " id="live-wind">2 kt NW</div>
                 <div class="inst-s">Glass Water</div>
               </div>
               <div class="inst">
@@ -926,12 +975,12 @@ footer {
                         <div class="bite-card">
                           <div class="bite-card-top">
                             <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
-                            <span class="pill">98 GLASS LAUNCH</span>
+                            <span class="pill">96 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 9:36a–12:36p</div>
                           <div class="bite-card-slack">Slack 11:06a (Flood → Ebb)</div>
-                          <div class="bite-card-meta">Launch–Haul 9:16a–12:56p · Tide +10.3 → +10.6 ft · 3–6 kt SSE · Window max 0.6 kt Flood</div>
-                          <div class="bite-card-why">Light 3 kt SSE breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
+                          <div class="bite-card-meta">Launch–Haul 9:16a–12:56p · Tide +10.3 → +10.6 ft · 2 kt NW · Window max 0.6 kt Flood</div>
+                          <div class="bite-card-why">Light 2 kt NW breeze with no opposing tide rip · flat trolling water and easy ramp loading.</div>
                         </div>
                         </div>
                     </section>
@@ -981,7 +1030,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:16a–12:56p<span class="td-sub">Bite 9:36a–12:36p · Slack 11:06a</span></td><td class="td-mono">+10.3 → +10.6 ft</td><td>3–6 kt SSE · Glass Water</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">9:52a–1:32p<span class="td-sub">Bite 10:12a–1:12p · Slack 11:42a</span></td><td class="td-mono">+9.9 → +10.3 ft</td><td>6–10 kt S · Glass Water</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">6:32a–9:20a<span class="td-sub">Bite 6:52a–9:00a · Slack 7:30a</span></td><td class="td-mono">+8.9 ft</td><td>7–12 kt SSE · Glass Water</td><td><span class="pill">84 CALM LAUNCH</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:58a–10:38a<span class="td-sub">Bite 7:18a–10:18a · Slack 8:48a</span></td><td class="td-mono">+9.7 → +8.8 ft</td><td>7–11 kt SE · Partially Wind-Protected</td><td><span class="pill">84 CALM LAUNCH</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">8:00a–11:40a<span class="td-sub">Bite 8:20a–11:20a · Slack 9:50a</span></td><td class="td-mono">+9.6 → +8.8 ft</td><td>6–9 kt SE · Glass Water</td><td><span class="pill">EARLY · CALM OUTLOOK</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">8:52a–12:32p<span class="td-sub">Bite 9:12a–12:12p · Slack 10:42a</span></td><td class="td-mono">+9.3 → +8.8 ft</td><td>14–20 kt S · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">9:32a–1:12p<span class="td-sub">Bite 9:52a–12:52p · Slack 11:22a</span></td><td class="td-mono">+9.0 → +8.6 ft</td><td>17–23 kt S · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">9:16a–12:56p<span class="td-sub">Window Passed · Bite 9:36a–12:36p · Slack 11:06a</span></td><td class="td-mono">+10.3 → +10.6 ft</td><td>2 kt NW · Glass Water</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">9:52a–1:32p<span class="td-sub">Bite 10:12a–1:12p · Slack 11:42a</span></td><td class="td-mono">+9.9 → +10.3 ft</td><td>6–10 kt S · Glass Water</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_shilshole-ramp_7d_gate" href="/download/?ct=web_ramps_shilshole-ramp_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1004,7 +1053,7 @@ footer {
                 <div class="panel">
                   <div class="panel-head"><h2>Chop &amp; Regulations Check</h2></div>
                   <p style="font-size:13.8px;color:var(--muted);margin-bottom:10px;">
-                    <strong style="color:var(--text);">Wind vs. Current:</strong> Calm water · light current
+                    <strong style="color:var(--text);">Wind vs. Current:</strong> Calm water · no opposing rip
                   </p>
                   <p style="font-size:13.8px;color:var(--muted);">
                     <strong style="color:var(--text);">Run &amp; Rules:</strong> Launch +10.3 ft · Haul-out +10.6 ft · ~20m run to fishing grounds. Chinook, Coho &amp; Pink seasons, hatchery rules, and sub-area quotas vary across MA 10 · verify current WDFW regulations for your target species before retaining.
@@ -1028,7 +1077,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Shilshole Bay Boat Launch</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Shilshole Bay Boat Launch today?</h3><p>For Fri 1/1, Shilshole Bay Boat Launch (Ballard) is rated 98 GLASS LAUNCH with 3–6 kt SSE marine wind (Glass Water). Calm water · light current</p></div><div class="qa-item"><h3>What time is slack tide near Shilshole Bay Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:16a–12:56p (Launch +10.3 ft · Haul-out +10.6 ft · ~20m run to fishing grounds), referenced to NOAA tide station Seattle (9447130) and current station West Point, West of (PUG1515).</p></div><div class="qa-item"><h3>How many lanes does Shilshole Bay Boat Launch have and what wind blows it out?</h3><p>Shilshole Bay Boat Launch features 6-Lane Concrete Launch · 24h. Local exposure note: Breakwater sheltered basin · Paid trailer parking.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Shilshole Bay Boat Launch today?</h3><p>For Fri 1/1, Shilshole Bay Boat Launch (Ballard) is rated 96 GLASS LAUNCH with 2 kt NW marine wind (Glass Water). Calm water · no opposing rip</p></div><div class="qa-item"><h3>What time is slack tide near Shilshole Bay Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 9:16a–12:56p (Launch +10.3 ft · Haul-out +10.6 ft · ~20m run to fishing grounds), referenced to NOAA tide station Seattle (9447130) and current station West Point, West of (PUG1515).</p></div><div class="qa-item"><h3>How many lanes does Shilshole Bay Boat Launch have and what wind blows it out?</h3><p>Shilshole Bay Boat Launch features 6-Lane Concrete Launch · 24h. Local exposure note: Breakwater sheltered basin · Paid trailer parking.</p></div>
             </section>
 
             <section class="panel">
@@ -1036,7 +1085,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/don-armeni-ramp/"><div class="near-top"><span class="near-name">Don Armeni</span><span class="near-dist">6.4 mi</span></div><div class="near-sub">9:54a–1:24p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/kingston-marina/"><div class="near-top"><span class="near-name">Kingston Ramp</span><span class="near-dist">8.8 mi</span></div><div class="near-sub">6:38a–9:36a · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/edmonds-sling/"><div class="near-top"><span class="near-name">Edmonds Sling</span><span class="near-dist">8.8 mi</span></div><div class="near-sub">7:57a–11:27a · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">9.7 mi</span></div><div class="near-sub">9:52a–1:22p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/brownsville-marina/"><div class="near-top"><span class="near-name">Brownsville Marina</span><span class="near-dist">9.8 mi</span></div><div class="near-sub">9:44a–1:24p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/salisbury-point-ramp/"><div class="near-top"><span class="near-name">Salisbury Point</span><span class="near-dist">15.7 mi</span></div><div class="near-sub">9:08a–12:48p · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/don-armeni-ramp/"><div class="near-top"><span class="near-name">Don Armeni</span><span class="near-dist">6.4 mi</span></div><div class="near-sub">9:54a–1:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/kingston-marina/"><div class="near-top"><span class="near-name">Kingston Ramp</span><span class="near-dist">8.8 mi</span></div><div class="near-sub">6:38a–9:36a · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/edmonds-sling/"><div class="near-top"><span class="near-name">Edmonds Sling</span><span class="near-dist">8.8 mi</span></div><div class="near-sub">7:57a–11:27a · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">9.7 mi</span></div><div class="near-sub">9:52a–1:22p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/brownsville-marina/"><div class="near-top"><span class="near-name">Brownsville Marina</span><span class="near-dist">9.8 mi</span></div><div class="near-sub">9:44a–1:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/salisbury-point-ramp/"><div class="near-top"><span class="near-name">Salisbury Point</span><span class="near-dist">15.7 mi</span></div><div class="near-sub">9:08a–12:48p · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1051,25 +1100,30 @@ footer {
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "shilshole-ramp"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "shilshole-ramp"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Siuslaw River Flow (CFS) &amp; Steelhead (OR) | CoastHook</title>
-  <meta name="description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast for the Siuslaw River in Oregon." />
+  <meta name="description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast for the Siuslaw River in Oregon." />
   <link rel="canonical" href="https://coasthook.com/or/rivers/siuslaw-mapleton/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Siuslaw River Flow (CFS) &amp; Steelhead (OR) | CoastHook" />
-  <meta property="og:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast for the Siuslaw River in Oregon." />
+  <meta property="og:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast for the Siuslaw River in Oregon." />
   <meta property="og:url" content="https://coasthook.com/or/rivers/siuslaw-mapleton/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Siuslaw River Flow (CFS) &amp; Steelhead (OR) | CoastHook" />
-  <meta name="twitter:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast for the Siuslaw River in Oregon." />
+  <meta name="twitter:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast for the Siuslaw River in Oregon." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -75,7 +75,7 @@
           "name": "What is the Siuslaw River flowing at right now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The latest USGS reading is 6,890 CFS (+28% Rise), currently rated 35 SKIP."
+            "text": "The latest USGS reading is 5,900 CFS (-25% Drop), currently rated 67 FAIR."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "When is the best time to fish the Siuslaw River for winter steelhead?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse."
+            "text": "Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band (1.2k\u20134.2k CFS) after a rain pulse. Check ODFW Regs \u00b7 Large coastal basin"
           }
         }
       ]
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -879,30 +928,32 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill pill-red" id="live-status">35 SKIP</span>
+                  <span class="pill pill-amber" id="live-status">67 FAIR</span>
                   <span class="meta-loc">Central Coast &middot; Mapleton, OR</span>
                 </div>
                 <h1>Siuslaw River</h1>
-                <p class="lede">Live 15-minute USGS stream discharge (6,890 CFS), 48-hour recession trend, and 7-day weather &amp; rain-flow outlook for Siuslaw River in Oregon.</p>
+                <p class="lede">Live 15-minute USGS stream discharge (5,900 CFS), 48-hour recession trend, and weather &amp; rain-flow outlook for Siuslaw River in Oregon.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            
+            <div class="why-banner"><strong>ODFW Regulation Note:</strong> Check ODFW Regs · Large coastal basin</div>
             <section class="inst-grid" aria-label="Current conditions">
-              <div class="inst"><div class="inst-k">Current Flow</div><div class="inst-v " id="live-window">6,890 CFS</div><div class="inst-s">15-min USGS gage</div></div>
-              <div class="inst"><div class="inst-k">Flow Trend</div><div class="inst-v " id="live-wind">+28% Rise</div><div class="inst-s">48h hydrograph trend</div></div>
-              <div class="inst"><div class="inst-k">Fishable Band</div><div class="inst-v text-val" id="live-tide">1.2k–4.2k CFS</div><div class="inst-s">Target steelhead window</div></div>
+              <div class="inst"><div class="inst-k">Current Flow</div><div class="inst-v " id="live-window">5,900 CFS</div><div class="inst-s">Stage 9.12 ft · 15-min USGS</div></div>
+              <div class="inst"><div class="inst-k">Flow Trend</div><div class="inst-v " id="live-wind">-25% Drop</div><div class="inst-s">HIGH · DROPPING</div></div>
+              <div class="inst"><div class="inst-k">Fishable Band</div><div class="inst-v text-val" id="live-tide">1.2k–4.2k CFS</div><div class="inst-s">High/muddy &gt;6,500 CFS</div></div>
               <div class="inst"><div class="inst-k">Basin</div><div class="inst-v text-val">Central Coast</div><div class="inst-s">Mapleton, OR</div></div>
             </section>
             <section class="panel"><div class="panel-head"><h2>48-Hour USGS Flow Hydrograph</h2><span class="panel-note">Official NOAA / USGS</span></div>
     <div class="chart-box">
       <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="USGS 48-hour observed and NOAA 7-day forecast river flow hydrograph">
-        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">0</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">10.7k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">21.3k</text>
-        <rect x="52" y="128.4" width="610" height="19.0" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="128.4" x2="662" y2="128.4" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="147.4" x2="662" y2="147.4" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
-        <line x1="52" y1="113.9" x2="662" y2="113.9" stroke="#F87171" stroke-opacity="0.55" stroke-dasharray="4,3" stroke-width="1"/>
-        <polyline points="52.0,133.2 66.2,133.2 80.4,132.8 94.6,132.0 108.7,130.9 122.9,130.2 137.1,128.0 151.3,124.7 165.5,119.9 179.7,115.4 193.9,110.1 208.0,105.2 222.2,103.5 236.4,104.9 250.6,106.9 264.8,109.2 279.0,111.4" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="279.0,111.4 293.2,115.4 307.3,119.8 321.5,123.8 335.7,127.2 349.9,129.8 364.1,131.9 378.3,133.4 392.5,131.9 406.7,126.6 420.8,120.5 435.0,115.3 449.2,111.7 463.4,110.5 477.6,110.1 491.8,108.3 506.0,105.8 520.1,103.1 534.3,98.2 548.5,89.2 562.7,77.2 576.9,65.1 591.1,53.7 605.3,46.1 619.4,43.0 633.6,44.9 647.8,48.7 662.0,53.1" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="279.0" y1="20" x2="279.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="279.0" cy="111.4" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="279.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
-        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="279.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text><text x="364.1" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/03</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/08</text>
+        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">0</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">10.4k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">20.7k</text>
+        <rect x="52" y="127.6" width="610" height="19.599999999999994" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="127.6" x2="662" y2="127.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="147.2" x2="662" y2="147.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
+        <line x1="52" y1="112.6" x2="662" y2="112.6" stroke="#F87171" stroke-opacity="0.55" stroke-dasharray="4,3" stroke-width="1"/>
+        <polyline points="52.0,131.3 66.5,130.1 81.0,129.2 95.6,127.2 110.1,123.9 124.6,118.8 139.1,113.6 153.7,108.0 168.2,103.1 182.7,102.0 197.2,103.5 211.8,105.8 226.3,108.1 240.8,110.2 255.3,112.4 269.9,114.7 284.4,116.6" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="284.4,116.6 298.9,117.0 313.4,121.6 328.0,125.6 342.5,128.6 357.0,131.0 371.5,132.5 386.0,131.0 400.6,126.0 415.1,120.7 429.6,116.9 444.1,114.7 458.7,113.3 473.2,111.0 487.7,107.5 502.2,105.2 516.8,102.6 531.3,95.6 545.8,82.7 560.3,67.7 574.9,56.0 589.4,49.4 603.9,46.8 618.4,45.5 633.0,44.9 647.5,44.2 662.0,42.9" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="284.4" y1="20" x2="284.4" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="284.4" cy="116.6" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="284.4" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="284.4" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/02</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/03</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/08</text>
       </svg>
     </div>
     <div class="chart-legend">
@@ -911,9 +962,9 @@ footer {
       <span><i class="legend-dot" style="background:#34D399;"></i>Prime Fishable Band (1,200–4,200 CFS)</span>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Skip · High Water</td><td class="td-mono">6,890 CFS</td><td>Dry</td><td><span class="pill pill-red">35 SKIP</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">3,980 CFS</td><td>89% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">Fish Soft Edges</td><td class="td-mono">4,480 CFS</td><td>97% Rain</td><td><span class="pill pill-red">29 SKIP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">Skip · High Water</td><td class="td-mono">7,030 CFS</td><td>96% Rain</td><td><span class="pill pill-red">13 SKIP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">Skip · High Water</td><td class="td-mono">8,200 CFS</td><td>100% Rain</td><td><span class="pill pill-amber">HIGH WATER WATCH</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">Skip · High Water</td><td class="td-mono">14,200 CFS</td><td>99% Rain</td><td><span class="pill pill-amber">HIGH WATER WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">Skip · High Water</td><td class="td-mono">17,400 CFS</td><td>96% Rain</td><td><span class="pill pill-amber">HIGH WATER WATCH</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">5,900 CFS</td><td>Dry</td><td><span class="pill pill-amber">67 FAIR</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">4,050 CFS</td><td>93% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_or_rivers_siuslaw-mapleton_7d_gate" href="/download/?ct=web_or_rivers_siuslaw-mapleton_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -926,26 +977,37 @@ footer {
       </div>
     </section>
     
-            <section class="panel"><div class="panel-head"><h2>Common Questions for Siuslaw River</h2></div><div class="qa-item"><h3>What is the Siuslaw River flowing at right now?</h3><p>The latest USGS reading is 6,890 CFS (+28% Rise), currently rated 35 SKIP.</p></div><div class="qa-item"><h3>When is the best time to fish the Siuslaw River for winter steelhead?</h3><p>Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Oregon Coastal Steelhead Rivers</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/rivers/alsea-tidewater/"><div class="near-top"><span class="near-name">Alsea River</span><span class="near-dist">22.5 mi</span></div><div class="near-sub">Central Coast &middot; 53 FAIR</div></a><a class="near-card" href="/or/rivers/umpqua-elkton/"><div class="near-top"><span class="near-name">Umpqua River</span><span class="near-dist">36.7 mi</span></div><div class="near-sub">South Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="near-dist">45.1 mi</span></div><div class="near-sub">Central Coast &middot; 95 PRIME</div></a><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="near-dist">81.4 mi</span></div><div class="near-sub">South Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/nestucca-beaver/"><div class="near-top"><span class="near-name">Nestucca River</span><span class="near-dist">83.2 mi</span></div><div class="near-sub">North Coast &middot; 95 PRIME</div></a><a class="near-card" href="/or/rivers/trask-tillamook/"><div class="near-top"><span class="near-name">Trask River</span><span class="near-dist">96.0 mi</span></div><div class="near-sub">North Coast &middot; 95 PRIME</div></a></div></section>
-            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw</span><span class="near-dist">12.6 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 88 GLASS LAUNCH</div></a><a class="near-card" href="/or/piers/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw Crab Dock</span><span class="near-dist">12.7 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 94 PRIME</div></a><a class="near-card" href="/or/ramps/waldport-alsea/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Ramp</span><span class="near-dist">26.9 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 96 GLASS LAUNCH</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Common Questions for Siuslaw River</h2></div><div class="qa-item"><h3>What is the Siuslaw River flowing at right now?</h3><p>The latest USGS reading is 5,900 CFS (-25% Drop), currently rated 67 FAIR.</p></div><div class="qa-item"><h3>When is the best time to fish the Siuslaw River for winter steelhead?</h3><p>Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band (1.2k–4.2k CFS) after a rain pulse. Check ODFW Regs · Large coastal basin</p></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Oregon Coastal Steelhead Rivers</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/rivers/alsea-tidewater/"><div class="near-top"><span class="near-name">Alsea River</span><span class="near-dist">22.5 mi</span></div><div class="near-sub">Central Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/umpqua-elkton/"><div class="near-top"><span class="near-name">Umpqua River</span><span class="near-dist">36.7 mi</span></div><div class="near-sub">South Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="near-dist">45.1 mi</span></div><div class="near-sub">Central Coast &middot; 95 PRIME</div></a><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="near-dist">81.4 mi</span></div><div class="near-sub">South Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/nestucca-beaver/"><div class="near-top"><span class="near-name">Nestucca River</span><span class="near-dist">83.2 mi</span></div><div class="near-sub">North Coast &middot; 95 PRIME</div></a><a class="near-card" href="/or/rivers/trask-tillamook/"><div class="near-top"><span class="near-name">Trask River</span><span class="near-dist">96.0 mi</span></div><div class="near-sub">North Coast &middot; 95 PRIME</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw</span><span class="near-dist">12.6 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 92 GLASS LAUNCH</div></a><a class="near-card" href="/or/piers/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw Crab Dock</span><span class="near-dist">12.7 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 96 PRIME</div></a><a class="near-card" href="/or/ramps/waldport-alsea/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Ramp</span><span class="near-dist">26.9 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 92 GLASS LAUNCH</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=or-coast&fishery=steelhead";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "or-siuslaw-mapleton"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "or-siuslaw-mapleton"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
         var cfsVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
         set("live-window", cfsVal);
-        set("live-wind", s.trendLabel || s.windKtDisplay || s.windDisplay);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-wind", s.trendLabel || "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

@@ -79,7 +79,7 @@
           "name": "Is Steilacoom Pier (Clyde Davidson) out of the wind tonight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The pier faces WNW. Current forecast calls for 1 mph W, rated Calm Wind for keeping light squid jigs vertical."
+            "text": "The pier faces WNW. Current forecast calls for 1 mph N, rated Calm Wind for keeping light squid jigs vertical."
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -889,9 +938,9 @@ footer {
                 <h1>Steilacoom Pier (Clyde Davidson)</h1>
                 <p class="lede">Night tide height, dock orientation (Faces WNW), and wind exposure for squid jigging at Steilacoom Pier (Clyde Davidson) in Steilacoom (WDFW Area 13).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 89 PRIME:</strong> 1 mph W (Calm Wind), evening high +7.3 ft at .</div>
+            <div class="why-banner"><strong>Why 89 PRIME:</strong> 1 mph N (Calm Wind), evening high +7.3 ft.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
@@ -901,7 +950,7 @@ footer {
               </div>
               <div class="inst">
                 <div class="inst-k">Wind &amp; Pier Shelter</div>
-                <div class="inst-v " id="live-wind">1 mph W</div>
+                <div class="inst-v " id="live-wind">1 mph N</div>
                 <div class="inst-s">Calm Wind · Faces WNW</div>
               </div>
               <div class="inst">
@@ -962,7 +1011,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">8:30–11:30p</td><td class="td-mono">+7.3 ft</td><td>1 mph W · Calm Wind</td><td><span class="pill">89 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">1:45–4:45a</td><td class="td-mono">+11.2 ft @ 3:06a</td><td>1 mph SSE · Calm Wind</td><td><span class="pill">93 PRIME</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">10:15p–1:15a</td><td class="td-mono">+7.9 ft</td><td>6 mph S · Calm Wind</td><td><span class="pill">83 GOOD</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">3:45–6:45a</td><td class="td-mono">+13.6 ft @ 5:06a</td><td>5 mph SSE · Calm Wind</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">4:15–7:15a</td><td class="td-mono">+14.2 ft @ 5:42a</td><td>6 mph SE · Extended Wind</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">5:15–6:45p</td><td class="td-mono">+10.7 ft</td><td>13 mph S · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">5:15–7:15a</td><td class="td-mono">+14.4 ft @ 6:42a</td><td>12 mph SE · Extended Wind</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">8:30–11:30p</td><td class="td-mono">+7.3 ft</td><td>1 mph N · Calm Wind</td><td><span class="pill">89 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">1:45–4:45a</td><td class="td-mono">+11.2 ft @ 3:06a</td><td>1 mph E · Calm Wind</td><td><span class="pill">93 PRIME</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_piers_steilacoom-pier_7d_gate" href="/download/?ct=web_piers_steilacoom-pier_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -977,7 +1026,7 @@ footer {
                     <li><span class="kv-k">WDFW Catch Area</span><span class="kv-v mono">Area 13 (Steilacoom)</span></li>
                     <li><span class="kv-k">Dock Orientation</span><span class="kv-v">Faces WNW</span></li>
                     <li><span class="kv-k">Hours &amp; Lighting</span><span class="kv-v">Open 24h &middot; Pier Lights</span></li>
-                    <li><span class="kv-k">Evening Weather</span><span class="kv-v">41.0&deg;F &middot; Dry</span></li>
+                    <li><span class="kv-k">Evening Weather</span><span class="kv-v">40.0&deg;F &middot; Dry</span></li>
                     <li><span class="kv-k">Coordinates</span><span class="kv-v mono"><a href="https://www.google.com/maps/search/?api=1&amp;query=47.1727,-122.6036" target="_blank" rel="noopener">47.1727°N, 122.6036°W &nearr;</a></span></li>
                   </ul>
                 </div>
@@ -1008,7 +1057,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Steilacoom Pier (Clyde Davidson)</h2></div>
-              <div class="qa-item"><h3>When is the best tide to jig squid at Steilacoom Pier (Clyde Davidson)?</h3><p>At Steilacoom Pier (Clyde Davidson) (Area 13), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is 8:30–11:30p (Slow Flow · Slack 9:00p).</p></div><div class="qa-item"><h3>Is Steilacoom Pier (Clyde Davidson) out of the wind tonight?</h3><p>The pier faces WNW. Current forecast calls for 1 mph W, rated Calm Wind for keeping light squid jigs vertical.</p></div><div class="qa-item"><h3>Does Steilacoom Pier (Clyde Davidson) have night lighting and late hours?</h3><p>Listed dock access for Steilacoom Pier (Clyde Davidson) in Steilacoom: Open 24h (Pier Lights). Always check posted city or park signs at the trailhead for seasonal gate hours.</p></div>
+              <div class="qa-item"><h3>When is the best tide to jig squid at Steilacoom Pier (Clyde Davidson)?</h3><p>At Steilacoom Pier (Clyde Davidson) (Area 13), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is 8:30–11:30p (Slow Flow · Slack 9:00p).</p></div><div class="qa-item"><h3>Is Steilacoom Pier (Clyde Davidson) out of the wind tonight?</h3><p>The pier faces WNW. Current forecast calls for 1 mph N, rated Calm Wind for keeping light squid jigs vertical.</p></div><div class="qa-item"><h3>Does Steilacoom Pier (Clyde Davidson) have night lighting and late hours?</h3><p>Listed dock access for Steilacoom Pier (Clyde Davidson) in Steilacoom: Open 24h (Pier Lights). Always check posted city or park signs at the trailhead for seasonal gate hours.</p></div>
             </section>
 
             <section class="panel">
@@ -1016,7 +1065,7 @@ footer {
                 <h2>Closest Puget Sound Squid Piers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/piers/fox-island-pier/"><div class="near-top"><span class="near-name">Fox Island Pier</span><span class="near-dist">3.9 mi</span></div><div class="near-sub">10:30a–12:45p · 78 GOOD</div></a><a class="near-card" href="/piers/les-davis-pier/"><div class="near-top"><span class="near-name">Les Davis Pier</span><span class="near-dist">9.6 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/point-defiance-pier/"><div class="near-top"><span class="near-name">Pt. Defiance Pier</span><span class="near-dist">10.2 mi</span></div><div class="near-sub">10:15a–12:30p · 78 GOOD</div></a><a class="near-card" href="/piers/boston-harbor-pier/"><div class="near-top"><span class="near-name">Boston Harbor Pier</span><span class="near-dist">14.4 mi</span></div><div class="near-sub">8:15–11:15p · 89 PRIME</div></a><a class="near-card" href="/piers/redondo-pier/"><div class="near-top"><span class="near-name">Redondo Pier</span><span class="near-dist">17.8 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/des-moines-pier/"><div class="near-top"><span class="near-name">Des Moines Pier</span><span class="near-dist">20.4 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/piers/fox-island-pier/"><div class="near-top"><span class="near-name">Fox Island Pier</span><span class="near-dist">3.9 mi</span></div><div class="near-sub">Closes Dusk · CLOSES DUSK</div></a><a class="near-card" href="/piers/les-davis-pier/"><div class="near-top"><span class="near-name">Les Davis Pier</span><span class="near-dist">9.6 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/point-defiance-pier/"><div class="near-top"><span class="near-name">Pt. Defiance Pier</span><span class="near-dist">10.2 mi</span></div><div class="near-sub">Closes Dusk · CLOSES DUSK</div></a><a class="near-card" href="/piers/boston-harbor-pier/"><div class="near-top"><span class="near-name">Boston Harbor Pier</span><span class="near-dist">14.4 mi</span></div><div class="near-sub">8:15–11:15p · 89 PRIME</div></a><a class="near-card" href="/piers/redondo-pier/"><div class="near-top"><span class="near-name">Redondo Pier</span><span class="near-dist">17.8 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/des-moines-pier/"><div class="near-top"><span class="near-name">Des Moines Pier</span><span class="near-dist">20.4 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a></div>
             </section>
             
             <section class="panel">
@@ -1024,32 +1073,38 @@ footer {
                 <h2>Nearby Boat Ramps &amp; Rivers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/solo-point-ramp/"><div class="near-top"><span class="near-name">Solo Point (JBLM)</span><span class="near-dist">2.5 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/narrows-marina-ramp/"><div class="near-top"><span class="near-name">Narrows Marina</span><span class="near-dist">6.5 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/zittels-marina-ramp/"><div class="near-top"><span class="near-name">Zittel&#x27;s Marina</span><span class="near-dist">8.9 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/solo-point-ramp/"><div class="near-top"><span class="near-name">Solo Point (JBLM)</span><span class="near-dist">2.5 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/narrows-marina-ramp/"><div class="near-top"><span class="near-name">Narrows Marina</span><span class="near-dist">6.5 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/zittels-marina-ramp/"><div class="near-top"><span class="near-name">Zittel&#x27;s Marina</span><span class="near-dist">8.9 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=squid";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "steilacoom-pier"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "steilacoom-pier"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("squid" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        var tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace(/->/g, "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

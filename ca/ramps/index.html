@@ -406,6 +406,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -864,9 +913,9 @@ footer {
                 <h1>California Coastal Boat Launches &amp; Harbor Tides</h1>
                 <p class="lede">Major Northern, Central, and Southern California public saltwater ramps mapped to their nearest NOAA tide stations and afternoon wind patterns.</p>
               </div>
-              <div class="stamp">West Coast Directory<br/>Updated 2027-01-01</div>
+              <div class="stamp">West Coast Directory<br/>Updated 2027-01-02</div>
             </section>
-            <section class="panel"><div class="panel-head"><h2>Live California Boat Launches (12)</h2><span class="panel-note">Live NOAA / USGS / NWS</span></div><div class="nearby-grid"><a class="near-card" href="/ca/ramps/richmond-marina/"><div class="near-top"><span class="near-name">Richmond Marina Bay Launch</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/berkeley-marina/"><div class="near-top"><span class="near-name">Berkeley Marina Public Launch</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/emeryville-marina/"><div class="near-top"><span class="near-name">Emeryville Marina Launch</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Marina (South SF)</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/monterey-breakwater/"><div class="near-top"><span class="near-name">Monterey Breakwater / Coast Guard Ramp</span><span class="pill">71 CALM LAUNCH</span></div><div class="near-sub">Monterey Bay &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/crescent-city/"><div class="near-top"><span class="near-name">Crescent City Harbor Launch</span><span class="pill">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/humboldt-woodley/"><div class="near-top"><span class="near-name">Woodley Island / Humboldt Bay</span><span class="pill">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/noyo-harbor/"><div class="near-top"><span class="near-name">Noyo Harbor Launch (Fort Bragg)</span><span class="pill">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/bodega-westside/"><div class="near-top"><span class="near-name">Westside Park Launch (Bodega Bay)</span><span class="pill">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/pillar-point/"><div class="near-top"><span class="near-name">Pillar Point Harbor (Half Moon Bay)</span><span class="pill">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">Bay Area &middot; Live 7-Day Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/santa-cruz/"><div class="near-top"><span class="near-name">Santa Cruz Harbor Launch</span><span class="pill">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">Monterey Bay &middot; Live 7-Day Forecast &rarr;</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Live California Boat Launches (12)</h2><span class="panel-note">Live NOAA / USGS / NWS</span></div><div class="nearby-grid"><a class="near-card" href="/ca/ramps/richmond-marina/"><div class="near-top"><span class="near-name">Richmond Marina Bay Launch</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/berkeley-marina/"><div class="near-top"><span class="near-name">Berkeley Marina Public Launch</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/emeryville-marina/"><div class="near-top"><span class="near-name">Emeryville Marina Launch</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Marina (South SF)</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/monterey-breakwater/"><div class="near-top"><span class="near-name">Monterey Breakwater / Coast Guard Ramp</span><span class="pill">84 CALM LAUNCH</span></div><div class="near-sub">Monterey Bay &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="pill">76 CALM LAUNCH</span></div><div class="near-sub">Bay Area &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/crescent-city/"><div class="near-top"><span class="near-name">Crescent City Harbor Launch</span><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/humboldt-woodley/"><div class="near-top"><span class="near-name">Woodley Island / Humboldt Bay</span><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/noyo-harbor/"><div class="near-top"><span class="near-name">Noyo Harbor Launch (Fort Bragg)</span><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/bodega-westside/"><div class="near-top"><span class="near-name">Westside Park Launch (Bodega Bay)</span><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">North Coast &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/pillar-point/"><div class="near-top"><span class="near-name">Pillar Point Harbor (Half Moon Bay)</span><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">Bay Area &middot; Live Forecast &rarr;</div></a><a class="near-card" href="/ca/ramps/santa-cruz/"><div class="near-top"><span class="near-name">Santa Cruz Harbor Launch</span><span class="pill pill-red">CHECK USCG BAR · Heavy Swell</span></div><div class="near-sub">Monterey Bay &middot; Live Forecast &rarr;</div></a></div></section>
 
             <section class="panel">
               <div class="panel-head">

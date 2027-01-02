@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Rogue River Flow (CFS) &amp; Steelhead (OR) | CoastHook</title>
-  <meta name="description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast for the Rogue River in Oregon." />
+  <meta name="description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast for the Rogue River in Oregon." />
   <link rel="canonical" href="https://coasthook.com/or/rivers/rogue-agness/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Rogue River Flow (CFS) &amp; Steelhead (OR) | CoastHook" />
-  <meta property="og:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast for the Rogue River in Oregon." />
+  <meta property="og:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast for the Rogue River in Oregon." />
   <meta property="og:url" content="https://coasthook.com/or/rivers/rogue-agness/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rogue River Flow (CFS) &amp; Steelhead (OR) | CoastHook" />
-  <meta name="twitter:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and 7-day rain-flow forecast for the Rogue River in Oregon." />
+  <meta name="twitter:description" content="Live 15-minute USGS river discharge (CFS), 48-hour recession hydrograph, and rain-flow forecast for the Rogue River in Oregon." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -75,7 +75,7 @@
           "name": "What is the Rogue River flowing at right now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The latest USGS reading is 11,100 CFS (-17% Drop), currently rated 67 FAIR."
+            "text": "The latest USGS reading is 9,950 CFS (-26% Drop), currently rated 67 FAIR."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "When is the best time to fish the Rogue River for winter steelhead?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse."
+            "text": "Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band (2k\u20138.5k CFS) after a rain pulse. Check ODFW Regs \u00b7 Iconic year-round salmon & steelhead"
           }
         }
       ]
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,26 +932,28 @@ footer {
                   <span class="meta-loc">South Coast &middot; Agness, OR</span>
                 </div>
                 <h1>Rogue River</h1>
-                <p class="lede">Live 15-minute USGS stream discharge (11,100 CFS), 48-hour recession trend, and 7-day weather &amp; rain-flow outlook for Rogue River in Oregon.</p>
+                <p class="lede">Live 15-minute USGS stream discharge (9,950 CFS), 48-hour recession trend, and weather &amp; rain-flow outlook for Rogue River in Oregon.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            
+            <div class="why-banner"><strong>ODFW Regulation Note:</strong> Check ODFW Regs · Iconic year-round salmon &amp; steelhead</div>
             <section class="inst-grid" aria-label="Current conditions">
-              <div class="inst"><div class="inst-k">Current Flow</div><div class="inst-v " id="live-window">11,100 CFS</div><div class="inst-s">15-min USGS gage</div></div>
-              <div class="inst"><div class="inst-k">Flow Trend</div><div class="inst-v " id="live-wind">-17% Drop</div><div class="inst-s">48h hydrograph trend</div></div>
-              <div class="inst"><div class="inst-k">Fishable Band</div><div class="inst-v text-val" id="live-tide">2k–8.5k CFS</div><div class="inst-s">Target steelhead window</div></div>
+              <div class="inst"><div class="inst-k">Current Flow</div><div class="inst-v " id="live-window">9,950 CFS</div><div class="inst-s">Stage 9.51 ft · 15-min USGS</div></div>
+              <div class="inst"><div class="inst-k">Flow Trend</div><div class="inst-v " id="live-wind">-26% Drop</div><div class="inst-s">HIGH · DROPPING</div></div>
+              <div class="inst"><div class="inst-k">Fishable Band</div><div class="inst-v text-val" id="live-tide">2k–8.5k CFS</div><div class="inst-s">High/muddy &gt;13,000 CFS</div></div>
               <div class="inst"><div class="inst-k">Basin</div><div class="inst-v text-val">South Coast</div><div class="inst-s">Agness, OR</div></div>
             </section>
             <section class="panel"><div class="panel-head"><h2>48-Hour USGS Flow Hydrograph</h2><span class="panel-note">Official NOAA / USGS</span></div>
     <div class="chart-box">
       <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="USGS 48-hour observed and NOAA 7-day forecast river flow hydrograph">
-        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">0</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">25.3k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">50.6k</text>
-        <rect x="52" y="132.3" width="610" height="17.399999999999977" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="132.3" x2="662" y2="132.3" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="149.7" x2="662" y2="149.7" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
-        <line x1="52" y1="120.3" x2="662" y2="120.3" stroke="#F87171" stroke-opacity="0.55" stroke-dasharray="4,3" stroke-width="1"/>
-        <polyline points="52.0,132.5 66.2,130.0 80.4,129.2 94.6,128.5 108.7,127.2 122.9,124.0 137.1,121.6 151.3,120.3 165.5,119.2 179.7,118.4 193.9,118.4 208.0,120.0 222.2,120.8 236.4,122.4 250.6,123.8 264.8,124.8 279.0,125.4" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="279.0,125.4 293.2,124.6 307.3,127.0 321.5,129.3 335.7,131.2 349.9,132.9 364.1,134.3 378.3,134.5 392.5,131.4 406.7,126.2 420.8,120.8 435.0,116.0 449.2,113.3 463.4,113.1 477.6,114.1 491.8,116.0 506.0,117.1 520.1,115.7 534.3,111.2 548.5,103.7 562.7,80.0 576.9,54.9 591.1,43.4 605.3,48.5 619.4,53.0 633.6,58.6 647.8,65.0 662.0,71.7" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="279.0" y1="20" x2="279.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="279.0" cy="125.4" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="279.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
-        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="279.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text><text x="364.1" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/03</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/08</text>
+        <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">0</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">29.4k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">58.9k</text>
+        <rect x="52" y="135.5" width="610" height="14.900000000000006" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="135.5" x2="662" y2="135.5" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="150.4" x2="662" y2="150.4" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
+        <line x1="52" y1="125.2" x2="662" y2="125.2" stroke="#F87171" stroke-opacity="0.55" stroke-dasharray="4,3" stroke-width="1"/>
+        <polyline points="52.0,132.5 66.9,131.4 81.8,128.8 96.6,126.6 111.5,125.0 126.4,124.5 141.3,123.6 156.1,123.6 171.0,124.7 185.9,125.6 200.8,126.6 215.7,128.2 230.5,128.8 245.4,130.0 260.3,130.9 275.2,132.1 290.0,132.2" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="290.0,132.2 304.9,133.4 319.8,135.0 334.7,136.2 349.6,137.5 364.4,137.8 379.3,135.6 394.2,132.4 409.1,129.1 424.0,126.3 438.8,125.4 453.7,125.9 468.6,126.3 483.5,126.8 498.3,126.8 513.2,124.7 528.1,119.4 543.0,100.2 557.9,74.5 572.7,63.0 587.6,60.0 602.5,57.5 617.4,48.3 632.2,43.5 647.1,52.7 662.0,59.8" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="290.0" y1="20" x2="290.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="290.0" cy="132.2" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="290.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="290.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/02</text><text x="364.4" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/03</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/08</text>
       </svg>
     </div>
     <div class="chart-legend">
@@ -911,9 +962,9 @@ footer {
       <span><i class="legend-dot" style="background:#34D399;"></i>Prime Fishable Band (2,000–8,500 CFS)</span>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Late Morning – 3:30p</td><td class="td-mono">11,100 CFS</td><td>Dry</td><td><span class="pill pill-amber">67 FAIR</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">8,290 CFS</td><td>93% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">Skip · Rising</td><td class="td-mono">10,800 CFS</td><td>100% Rain</td><td><span class="pill pill-red">23 SKIP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">Skip · High Water</td><td class="td-mono">15,700 CFS</td><td>98% Rain</td><td><span class="pill pill-red">13 SKIP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">Skip · High Water</td><td class="td-mono">14,700 CFS</td><td>100% Rain</td><td><span class="pill pill-amber">HIGH WATER WATCH</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">Skip · High Water</td><td class="td-mono">37,500 CFS</td><td>98% Rain</td><td><span class="pill pill-amber">HIGH WATER WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">Skip · High Water</td><td class="td-mono">36,100 CFS</td><td>97% Rain</td><td><span class="pill pill-amber">HIGH WATER WATCH</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">9,950 CFS</td><td>Dry</td><td><span class="pill pill-amber">67 FAIR</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">8,180 CFS</td><td>90% Rain</td><td><span class="pill">71 GOOD</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_or_rivers_rogue-agness_7d_gate" href="/download/?ct=web_or_rivers_rogue-agness_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -926,26 +977,37 @@ footer {
       </div>
     </section>
     
-            <section class="panel"><div class="panel-head"><h2>Common Questions for Rogue River</h2></div><div class="qa-item"><h3>What is the Rogue River flowing at right now?</h3><p>The latest USGS reading is 11,100 CFS (-17% Drop), currently rated 67 FAIR.</p></div><div class="qa-item"><h3>When is the best time to fish the Rogue River for winter steelhead?</h3><p>Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band after a rain pulse.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Oregon Coastal Steelhead Rivers</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="near-dist">20.6 mi</span></div><div class="near-sub">South Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/chetco-brookings/"><div class="near-top"><span class="near-name">Chetco River</span><span class="near-dist">33.1 mi</span></div><div class="near-sub">South Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/umpqua-elkton/"><div class="near-top"><span class="near-name">Umpqua River</span><span class="near-dist">73.2 mi</span></div><div class="near-sub">South Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/siuslaw-mapleton/"><div class="near-top"><span class="near-name">Siuslaw River</span><span class="near-dist">101.9 mi</span></div><div class="near-sub">Central Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/alsea-tidewater/"><div class="near-top"><span class="near-name">Alsea River</span><span class="near-dist">124.4 mi</span></div><div class="near-sub">Central Coast &middot; 53 FAIR</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="near-dist">146.9 mi</span></div><div class="near-sub">Central Coast &middot; 95 PRIME</div></a></div></section>
-            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/gold-beach-rogue/"><div class="near-top"><span class="near-name">Gold Beach · Port of Gold Beach (Rogue)</span><span class="near-dist">21.5 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 88 GLASS LAUNCH</div></a><a class="near-card" href="/or/piers/brookings/"><div class="near-top"><span class="near-name">Port of Brookings Harbor Docks</span><span class="near-dist">39.1 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 84 GOOD</div></a><a class="near-card" href="/or/ramps/brookings-chetco/"><div class="near-top"><span class="near-name">Brookings Harbor (Chetco)</span><span class="near-dist">39.2 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 67 MODERATE CHOP</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Common Questions for Rogue River</h2></div><div class="qa-item"><h3>What is the Rogue River flowing at right now?</h3><p>The latest USGS reading is 9,950 CFS (-26% Drop), currently rated 67 FAIR.</p></div><div class="qa-item"><h3>When is the best time to fish the Rogue River for winter steelhead?</h3><p>Most Oregon coastal steelhead rivers fish best on a steady clearing drop into their prime CFS band (2k–8.5k CFS) after a rain pulse. Check ODFW Regs · Iconic year-round salmon &amp; steelhead</p></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Oregon Coastal Steelhead Rivers</h2><span class="panel-note">Live Oregon Coast &amp; Columbia</span></div><div class="nearby-grid"><a class="near-card" href="/or/rivers/coquille-powers/"><div class="near-top"><span class="near-name">S.F. Coquille River</span><span class="near-dist">20.6 mi</span></div><div class="near-sub">South Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/chetco-brookings/"><div class="near-top"><span class="near-name">Chetco River</span><span class="near-dist">33.1 mi</span></div><div class="near-sub">South Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/umpqua-elkton/"><div class="near-top"><span class="near-name">Umpqua River</span><span class="near-dist">73.2 mi</span></div><div class="near-sub">South Coast &middot; 35 SKIP</div></a><a class="near-card" href="/or/rivers/siuslaw-mapleton/"><div class="near-top"><span class="near-name">Siuslaw River</span><span class="near-dist">101.9 mi</span></div><div class="near-sub">Central Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/alsea-tidewater/"><div class="near-top"><span class="near-name">Alsea River</span><span class="near-dist">124.4 mi</span></div><div class="near-sub">Central Coast &middot; 67 FAIR</div></a><a class="near-card" href="/or/rivers/siletz-siletz/"><div class="near-top"><span class="near-name">Siletz River</span><span class="near-dist">146.9 mi</span></div><div class="near-sub">Central Coast &middot; 95 PRIME</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Nearby Oregon Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/or/ramps/gold-beach-rogue/"><div class="near-top"><span class="near-name">Gold Beach · Port of Gold Beach (Rogue)</span><span class="near-dist">21.5 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 51 ROUGH WATER</div></a><a class="near-card" href="/or/piers/brookings/"><div class="near-top"><span class="near-name">Port of Brookings Harbor Docks</span><span class="near-dist">39.1 mi</span></div><div class="near-sub">Oregon Public Piers &middot; 96 PRIME</div></a><a class="near-card" href="/or/ramps/brookings-chetco/"><div class="near-top"><span class="near-name">Brookings Harbor (Chetco)</span><span class="near-dist">39.2 mi</span></div><div class="near-sub">Oregon Boat Launches &middot; 84 CALM LAUNCH</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=or-coast&fishery=steelhead";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "or-rogue-agness"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "or-rogue-agness"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
         var cfsVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
         set("live-window", cfsVal);
-        set("live-wind", s.trendLabel || s.windKtDisplay || s.windDisplay);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-wind", s.trendLabel || "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

@@ -60,50 +60,50 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Satsop River",
-          "url": "https://coasthook.com/rivers/satsop-satsop/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Snohomish River",
-          "url": "https://coasthook.com/rivers/snohomish-monroe/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Skykomish River",
-          "url": "https://coasthook.com/rivers/skykomish-goldbar/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "Skagit River",
-          "url": "https://coasthook.com/rivers/skagit-mtvernon/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
           "name": "Humptulips River",
           "url": "https://coasthook.com/rivers/humptulips-hwy101/"
         },
         {
           "@type": "ListItem",
-          "position": 8,
-          "name": "Bogachiel River",
-          "url": "https://coasthook.com/rivers/bogachiel-forks/"
+          "position": 4,
+          "name": "Satsop River",
+          "url": "https://coasthook.com/rivers/satsop-satsop/"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 5,
+          "name": "Calawah River",
+          "url": "https://coasthook.com/rivers/calawah-forks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
           "name": "Hoh River",
           "url": "https://coasthook.com/rivers/hoh-hwy101/"
         },
         {
           "@type": "ListItem",
+          "position": 7,
+          "name": "Bogachiel River",
+          "url": "https://coasthook.com/rivers/bogachiel-forks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Snohomish River",
+          "url": "https://coasthook.com/rivers/snohomish-monroe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Skykomish River",
+          "url": "https://coasthook.com/rivers/skykomish-goldbar/"
+        },
+        {
+          "@type": "ListItem",
           "position": 10,
-          "name": "Calawah River",
-          "url": "https://coasthook.com/rivers/calawah-forks/"
+          "name": "Skagit River",
+          "url": "https://coasthook.com/rivers/skagit-mtvernon/"
         }
       ]
     }
@@ -446,6 +446,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -904,7 +953,7 @@ footer {
             <h1>Washington Steelhead &amp; Salmon Rivers</h1>
             <p class="lede">15-minute USGS river discharge (CFS), 48-hour recession curves, NOAA rain-flow projections, and WDFW access points on 10 Washington rivers.</p>
           </div>
-          <div class="stamp">Updated Jan 1, 8:07 AM PT<br/>NOAA + NWS 2.5km + USGS</div>
+          <div class="stamp">Updated Jan 1, 4:57 PM PT<br/>NOAA + NWS 2.5km + USGS</div>
         </section>
         
         
@@ -926,10 +975,10 @@ footer {
                 </div>
                 <div class="river-row">
                   <div>
-                    <div class="river-cfs mono">904 CFS</div>
-                    <div class="river-meta">-15% 24h · Stage 58.03 ft</div>
+                    <div class="river-cfs mono">892 CFS</div>
+                    <div class="river-meta">-14% 24h · Stage 58.01 ft</div>
                   </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,28.9 6.0,28.9 7.9,29.0 9.9,28.9 11.8,29.0 13.8,29.0 15.7,28.6 17.7,28.6 19.6,28.6 21.6,28.6 23.5,28.6 25.5,28.9 27.4,29.9 29.4,29.8 31.3,29.8 33.3,29.8 35.3,29.8" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,29.8 37.2,29.1 39.2,29.1 41.1,29.1 43.1,29.2 45.0,29.4 47.0,29.5 48.9,29.6 50.9,29.7 52.8,29.8 54.8,29.8 56.7,29.9 58.7,30.0 60.7,30.0 62.6,30.0 64.6,29.8 66.5,29.5 68.5,28.9 70.4,27.9 72.4,26.0 74.3,22.1 76.3,15.5 78.2,9.7 80.2,6.3 82.1,4.6 84.1,4.0 86.0,4.3 88.0,5.2" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="29.8" r="2.6" fill="#34D399"/></svg>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,28.6 6.0,28.7 8.0,28.7 10.0,28.2 12.0,28.2 14.0,28.2 16.0,28.3 18.0,28.3 20.0,28.4 22.0,29.6 24.0,29.7 26.0,29.7 28.0,29.7 30.0,29.8 32.0,29.8 34.0,29.8 36.0,29.9" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.0,29.9 38.0,29.8 40.0,29.7 42.0,29.6 44.0,29.7 46.0,29.8 48.0,29.9 50.0,30.0 52.0,30.0 54.0,30.0 56.0,30.0 58.0,30.0 60.0,30.0 62.0,29.9 64.0,29.9 66.0,29.5 68.0,28.8 70.0,27.5 72.0,25.4 74.0,21.0 76.0,13.8 78.0,7.6 80.0,4.7 82.0,4.0 84.0,4.6 86.0,5.4 88.0,5.2" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.0" cy="29.9" r="2.6" fill="#34D399"/></svg>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -949,14 +998,37 @@ footer {
                 </div>
                 <div class="river-row">
                   <div>
-                    <div class="river-cfs mono">7,080 CFS</div>
-                    <div class="river-meta">-10% 24h · Stage 34.77 ft</div>
+                    <div class="river-cfs mono">6,870 CFS</div>
+                    <div class="river-meta">-9% 24h · Stage 34.7 ft</div>
                   </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,24.0 6.0,24.3 7.9,24.6 9.9,24.9 11.8,24.9 13.8,24.7 15.7,24.8 17.7,25.1 19.6,25.4 21.6,25.6 23.5,26.0 25.5,26.2 27.4,26.5 29.4,26.7 31.3,26.9 33.3,27.1 35.3,27.3" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,27.3 37.2,27.7 39.2,28.1 41.1,28.5 43.1,28.9 45.0,29.2 47.0,29.5 48.9,29.8 50.9,30.0 52.8,29.7 54.8,29.0 56.7,28.4 58.7,28.0 60.7,27.6 62.6,26.5 64.6,25.0 66.5,23.6 68.5,22.2 70.4,19.9 72.4,17.4 74.3,14.6 76.3,11.1 78.2,7.7 80.2,5.4 82.1,4.2 84.1,4.0 86.0,4.5 88.0,4.9" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="27.3" r="2.6" fill="#34D399"/></svg>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,23.9 6.0,24.0 8.0,24.0 10.0,23.9 12.0,24.2 14.0,24.7 16.0,25.0 18.0,25.3 20.0,25.5 22.0,25.9 24.0,26.1 26.0,26.3 28.0,26.5 30.0,26.8 32.0,27.1 34.0,27.3 36.0,27.5" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.0,27.5 38.0,27.7 40.0,28.2 42.0,28.7 44.0,29.0 46.0,29.5 48.0,29.8 50.0,30.0 52.0,29.9 54.0,29.5 56.0,29.1 58.0,29.0 60.0,28.7 62.0,27.6 64.0,25.8 66.0,24.0 68.0,22.0 70.0,19.0 72.0,15.4 74.0,12.2 76.0,8.6 78.0,5.4 80.0,4.0 82.0,4.0 84.0,4.3 86.0,4.3 88.0,4.0" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.0" cy="27.5" r="2.6" fill="#34D399"/></svg>
                 </div>
               </div>
               <div class="hub-metrics">
                 <span>Prime <strong>4k–10k CFS</strong></span>
+                <span class="details-pill">Details &rsaquo;</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/rivers/humptulips-hwy101/" data-group="puget" data-search="humptulips river sw wa hwy 101 95 prime">
+              <div>
+                <div class="hub-card-top">
+                  <div>
+                    <h3>Humptulips River</h3>
+                    <div class="hub-region">Hwy 101 &middot; Winter Steelhead · Late Coho</div>
+                  </div>
+                  <span class="pill">95 PRIME</span>
+                </div>
+                <div class="river-row">
+                  <div>
+                    <div class="river-cfs mono">1,920 CFS</div>
+                    <div class="river-meta">-15% 24h · Stage 12.4 ft</div>
+                  </div>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,4.0 9.2,6.0 14.5,6.9 19.8,6.5 25.0,5.0 30.2,8.4 35.5,9.4 40.8,11.8 46.0,12.3 51.2,15.8 56.5,18.2 61.8,18.7 67.0,21.2 72.2,21.7 77.5,26.6 82.8,29.0 88.0,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="30.0" r="2.6" fill="#34D399"/></svg>
+                </div>
+              </div>
+              <div class="hub-metrics">
+                <span>Prime <strong>600–2.5k CFS</strong></span>
                 <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
@@ -972,14 +1044,83 @@ footer {
                 </div>
                 <div class="river-row">
                   <div>
-                    <div class="river-cfs mono">2,410 CFS</div>
-                    <div class="river-meta">-12% 24h · Stage 30.51 ft</div>
+                    <div class="river-cfs mono">2,280 CFS</div>
+                    <div class="river-meta">-12% 24h · Stage 30.4 ft</div>
                   </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,24.5 6.0,24.7 7.9,25.1 9.9,25.5 11.8,25.8 13.8,26.1 15.7,26.4 17.7,26.6 19.6,26.7 21.6,26.9 23.5,27.2 25.5,27.2 27.4,27.4 29.4,27.6 31.3,27.7 33.3,27.9 35.3,28.1" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,28.1 37.2,27.9 39.2,28.2 41.1,28.4 43.1,28.7 45.0,29.0 47.0,29.4 48.9,29.8 50.9,30.0 52.8,29.9 54.8,29.6 56.7,29.2 58.7,28.9 60.7,28.5 62.6,27.8 64.6,26.6 66.5,25.1 68.5,23.5 70.4,22.1 72.4,20.3 74.3,15.6 76.3,10.0 78.2,5.9 80.2,4.3 82.1,4.0 84.1,5.1 86.0,6.7 88.0,7.7" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="28.1" r="2.6" fill="#34D399"/></svg>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,24.7 6.0,25.0 8.1,25.4 10.1,25.7 12.2,26.1 14.2,26.2 16.3,26.4 18.3,26.8 20.4,26.9 22.4,27.1 24.5,27.3 26.5,27.5 28.6,27.8 30.6,28.0 32.7,28.3 34.7,28.6 36.8,28.7" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.8,28.7 38.8,28.7 40.9,29.0 42.9,29.3 45.0,29.5 47.0,29.8 49.1,29.9 51.1,30.0 53.2,29.7 55.2,29.4 57.3,29.0 59.3,28.8 61.4,28.3 63.4,26.9 65.5,25.0 67.5,23.0 69.6,20.9 71.6,18.7 73.7,12.2 75.7,5.9 77.8,4.0 79.8,5.0 81.9,6.5 83.9,7.6 86.0,8.2 88.0,6.5" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.8" cy="28.7" r="2.6" fill="#34D399"/></svg>
                 </div>
               </div>
               <div class="hub-metrics">
                 <span>Prime <strong>800–3k CFS</strong></span>
+                <span class="details-pill">Details &rsaquo;</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/rivers/calawah-forks/" data-group="olympic" data-search="calawah river olympic pen. forks 95 prime">
+              <div>
+                <div class="hub-card-top">
+                  <div>
+                    <h3>Calawah River</h3>
+                    <div class="hub-region">Forks &middot; Winter Steelhead</div>
+                  </div>
+                  <span class="pill">95 PRIME</span>
+                </div>
+                <div class="river-row">
+                  <div>
+                    <div class="river-cfs mono">1,730 CFS</div>
+                    <div class="river-meta">-12% 24h · Stage 5.57 ft</div>
+                  </div>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,28.6 6.0,28.5 8.0,28.3 10.0,27.8 12.0,27.9 14.0,28.0 16.0,28.2 18.0,28.4 20.0,28.4 22.0,28.5 24.0,28.6 26.0,28.7 28.0,28.8 30.0,28.9 32.0,28.8 34.0,28.9 36.0,29.1" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.0,29.1 38.0,29.0 40.0,28.7 42.0,28.6 44.0,28.8 46.0,29.2 48.0,29.6 50.0,29.9 52.0,30.0 54.0,29.9 56.0,29.8 58.0,29.7 60.0,29.8 62.0,29.9 64.0,29.2 66.0,27.9 68.0,27.0 70.0,26.2 72.0,21.6 74.0,4.0 76.0,10.7 78.0,18.6 80.0,22.9 82.0,24.3 84.0,24.8 86.0,24.8 88.0,24.1" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.0" cy="29.1" r="2.6" fill="#34D399"/></svg>
+                </div>
+              </div>
+              <div class="hub-metrics">
+                <span>Prime <strong>500–2.2k CFS</strong></span>
+                <span class="details-pill">Details &rsaquo;</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/rivers/hoh-hwy101/" data-group="puget" data-search="hoh river olympic pen. hwy 101 95 prime">
+              <div>
+                <div class="hub-card-top">
+                  <div>
+                    <h3>Hoh River</h3>
+                    <div class="hub-region">Hwy 101 &middot; Winter Steelhead · Fall Chinook</div>
+                  </div>
+                  <span class="pill">95 PRIME</span>
+                </div>
+                <div class="river-row">
+                  <div>
+                    <div class="river-cfs mono">3,040 CFS</div>
+                    <div class="river-meta">-11% 24h · Stage 3.94 ft</div>
+                  </div>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,17.5 9.2,15.4 14.5,11.4 19.8,4.0 25.0,5.1 30.2,8.8 35.5,13.6 40.8,17.5 46.0,20.7 51.2,21.5 56.5,23.6 61.8,25.0 67.0,27.6 72.2,28.9 77.5,28.1 82.8,29.5 88.0,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="30.0" r="2.6" fill="#34D399"/></svg>
+                </div>
+              </div>
+              <div class="hub-metrics">
+                <span>Prime <strong>1.2k–4k CFS</strong></span>
+                <span class="details-pill">Details &rsaquo;</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="/rivers/bogachiel-forks/" data-group="olympic" data-search="bogachiel river olympic pen. forks 95 prime">
+              <div>
+                <div class="hub-card-top">
+                  <div>
+                    <h3>Bogachiel River</h3>
+                    <div class="hub-region">Forks &middot; Winter Steelhead · Fall Salmon</div>
+                  </div>
+                  <span class="pill">95 PRIME</span>
+                </div>
+                <div class="river-row">
+                  <div>
+                    <div class="river-cfs mono">1,490 CFS</div>
+                    <div class="river-meta">-11% 24h · Stage 11.74 ft</div>
+                  </div>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,24.3 9.2,21.2 14.5,15.5 19.8,4.0 25.0,4.8 30.2,9.0 35.5,14.7 40.8,18.9 46.0,21.6 51.2,22.0 56.5,23.9 61.8,25.8 67.0,28.9 72.2,30.0 77.5,26.2 82.8,25.8 88.0,28.1" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="28.1" r="2.6" fill="#34D399"/></svg>
+                </div>
+              </div>
+              <div class="hub-metrics">
+                <span>Prime <strong>800–3.2k CFS</strong></span>
                 <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>
@@ -995,10 +1136,10 @@ footer {
                 </div>
                 <div class="river-row">
                   <div>
-                    <div class="river-cfs mono">7,680 CFS</div>
-                    <div class="river-meta">-11% 24h · Stage 3.33 ft</div>
+                    <div class="river-cfs mono">7,380 CFS</div>
+                    <div class="river-meta">-11% 24h · Stage 3.22 ft</div>
                   </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,28.2 6.0,28.1 7.9,28.0 9.9,28.1 11.8,28.2 13.8,28.3 15.7,28.3 17.7,28.3 19.6,28.5 21.6,28.7 23.5,28.8 25.5,29.0 27.4,29.3 29.4,29.4 31.3,29.6 33.3,29.8 35.3,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,30.0 37.2,29.2 39.2,29.2 41.1,29.3 43.1,29.3 45.0,29.3 47.0,29.4 48.9,29.4 50.9,29.4 52.8,29.5 54.8,29.6 56.7,29.8 58.7,29.9 60.7,30.0 62.6,29.8 64.6,29.7 66.5,29.7 68.5,29.2 70.4,28.2 72.4,26.4 74.3,23.3 76.3,18.6 78.2,13.0 80.2,8.9 82.1,6.1 84.1,4.6 86.0,4.0 88.0,4.0" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="30.0" r="2.6" fill="#34D399"/></svg>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,27.0 6.0,27.2 8.1,27.3 10.1,27.3 12.2,27.4 14.2,27.5 16.3,27.8 18.3,27.9 20.4,28.2 22.4,28.5 24.5,28.7 26.5,28.9 28.6,29.3 30.6,29.4 32.7,29.7 34.7,29.8 36.8,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.8,30.0 38.8,29.9 40.9,29.9 42.9,29.9 45.0,29.8 47.0,29.8 49.1,29.7 51.1,29.5 53.2,29.5 55.2,29.5 57.3,29.5 59.3,29.5 61.4,29.2 63.4,29.0 65.5,28.9 67.5,28.6 69.6,27.7 71.6,25.7 73.7,22.6 75.7,18.3 77.8,12.7 79.8,8.3 81.9,5.7 83.9,4.6 86.0,4.2 88.0,4.0" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.8" cy="30.0" r="2.6" fill="#34D399"/></svg>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1018,10 +1159,10 @@ footer {
                 </div>
                 <div class="river-row">
                   <div>
-                    <div class="river-cfs mono">2,140 CFS</div>
-                    <div class="river-meta">-10% 24h · Stage 6.14 ft</div>
+                    <div class="river-cfs mono">2,050 CFS</div>
+                    <div class="river-meta">-11% 24h · Stage 6.07 ft</div>
                   </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,27.7 6.0,27.8 7.9,27.9 9.9,27.9 11.8,27.8 13.8,27.8 15.7,27.7 17.7,27.8 19.6,27.9 21.6,28.0 23.5,28.1 25.5,28.1 27.4,28.3 29.4,28.4 31.3,28.4 33.3,28.5 35.3,28.6" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,28.6 37.2,28.6 39.2,28.8 41.1,28.9 43.1,29.0 45.0,29.1 47.0,29.3 48.9,29.4 50.9,29.5 52.8,29.6 54.8,29.7 56.7,29.8 58.7,29.9 60.7,29.9 62.6,30.0 64.6,30.0 66.5,29.6 68.5,29.0 70.4,27.6 72.4,24.2 74.3,18.6 76.3,12.2 78.2,7.9 80.2,5.6 82.1,4.3 84.1,4.0 86.0,4.6 88.0,4.9" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="28.6" r="2.6" fill="#34D399"/></svg>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,27.1 6.0,27.1 8.0,27.0 10.0,26.9 12.0,27.1 14.0,27.2 16.0,27.4 18.0,27.4 20.0,27.6 22.0,27.7 24.0,27.8 26.0,27.9 28.0,28.0 30.0,28.1 32.0,28.2 34.0,28.3 36.0,28.5" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.0,28.5 38.0,28.5 40.0,28.6 42.0,28.8 44.0,28.9 46.0,29.0 48.0,29.1 50.0,29.2 52.0,29.3 54.0,29.5 56.0,29.6 58.0,29.7 60.0,29.8 62.0,29.9 64.0,30.0 66.0,29.7 68.0,29.4 70.0,27.9 72.0,24.4 74.0,18.7 76.0,11.9 78.0,7.2 80.0,5.1 82.0,4.8 84.0,5.4 86.0,5.1 88.0,4.0" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.0" cy="28.5" r="2.6" fill="#34D399"/></svg>
                 </div>
               </div>
               <div class="hub-metrics">
@@ -1041,106 +1182,14 @@ footer {
                 </div>
                 <div class="river-row">
                   <div>
-                    <div class="river-cfs mono">10,800 CFS</div>
-                    <div class="river-meta">-6% 24h · Stage 12.68 ft</div>
+                    <div class="river-cfs mono">10,600 CFS</div>
+                    <div class="river-meta">-7% 24h · Stage 12.58 ft</div>
                   </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,25.2 6.0,25.3 7.9,26.1 9.9,26.6 11.8,26.7 13.8,26.8 15.7,26.8 17.7,26.9 19.6,27.1 21.6,26.8 23.5,26.8 25.5,27.2 27.4,27.4 29.4,27.6 31.3,27.7 33.3,27.8 35.3,27.9" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,27.9 37.2,28.6 39.2,28.8 41.1,28.9 43.1,29.1 45.0,29.3 47.0,29.4 48.9,29.6 50.9,29.6 52.8,29.7 54.8,29.7 56.7,29.8 58.7,29.9 60.7,30.0 62.6,29.6 64.6,29.2 66.5,28.9 68.5,28.7 70.4,27.8 72.4,25.7 74.3,21.9 76.3,19.3 78.2,15.2 80.2,9.3 82.1,5.0 84.1,4.0 86.0,4.1 88.0,4.9" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="27.9" r="2.6" fill="#34D399"/></svg>
+                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,25.8 6.0,25.9 8.1,26.1 10.1,26.1 12.2,26.2 14.2,26.4 16.3,26.2 18.3,25.9 20.4,26.5 22.4,26.7 24.5,27.0 26.5,27.1 28.6,27.3 30.6,27.4 32.7,27.6 34.7,27.4 36.8,27.7" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.8,27.7 38.8,28.2 40.9,28.5 42.9,28.8 45.0,29.1 47.0,29.3 49.1,29.5 51.1,29.6 53.2,29.6 55.2,29.7 57.3,29.8 59.3,30.0 61.4,29.7 63.4,29.2 65.5,28.8 67.5,28.6 69.6,27.7 71.6,25.8 73.7,23.5 75.7,20.5 77.8,17.7 79.8,13.9 81.9,10.8 83.9,8.1 86.0,4.8 88.0,4.0" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="36.8" cy="27.7" r="2.6" fill="#34D399"/></svg>
                 </div>
               </div>
               <div class="hub-metrics">
                 <span>Prime <strong>8k–22k CFS</strong></span>
-                <span class="details-pill">Details &rsaquo;</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/rivers/humptulips-hwy101/" data-group="puget" data-search="humptulips river sw wa hwy 101 83 good">
-              <div>
-                <div class="hub-card-top">
-                  <div>
-                    <h3>Humptulips River</h3>
-                    <div class="hub-region">Hwy 101 &middot; Winter Steelhead · Late Coho</div>
-                  </div>
-                  <span class="pill">83 GOOD</span>
-                </div>
-                <div class="river-row">
-                  <div>
-                    <div class="river-cfs mono">2,090 CFS</div>
-                    <div class="river-meta">-14% 24h · Stage 12.56 ft</div>
-                  </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,4.0 9.2,4.0 14.5,12.3 19.8,15.1 25.0,18.9 30.2,17.6 35.5,16.8 40.8,15.1 46.0,20.1 51.2,16.4 56.5,22.2 61.8,22.6 67.0,26.3 72.2,25.9 77.5,30.0 82.8,29.6 88.0,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="30.0" r="2.6" fill="#34D399"/></svg>
-                </div>
-              </div>
-              <div class="hub-metrics">
-                <span>Prime <strong>600–2.5k CFS</strong></span>
-                <span class="details-pill">Details &rsaquo;</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/rivers/bogachiel-forks/" data-group="olympic" data-search="bogachiel river olympic pen. forks 71 good">
-              <div>
-                <div class="hub-card-top">
-                  <div>
-                    <h3>Bogachiel River</h3>
-                    <div class="hub-region">Forks &middot; Winter Steelhead · Fall Salmon</div>
-                  </div>
-                  <span class="pill">71 GOOD</span>
-                </div>
-                <div class="river-row">
-                  <div>
-                    <div class="river-cfs mono">1,450 CFS</div>
-                    <div class="river-meta">-26% 24h · Stage 11.7 ft</div>
-                  </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,18.5 9.2,21.8 14.5,23.7 19.8,24.4 25.0,21.8 30.2,13.3 35.5,4.0 40.8,6.2 46.0,12.2 51.2,15.5 56.5,19.6 61.8,22.6 67.0,22.9 72.2,25.5 77.5,27.4 82.8,28.9 88.0,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="30.0" r="2.6" fill="#34D399"/></svg>
-                </div>
-              </div>
-              <div class="hub-metrics">
-                <span>Prime <strong>800–3.2k CFS</strong></span>
-                <span class="details-pill">Details &rsaquo;</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/rivers/hoh-hwy101/" data-group="puget" data-search="hoh river olympic pen. hwy 101 71 good">
-              <div>
-                <div class="hub-card-top">
-                  <div>
-                    <h3>Hoh River</h3>
-                    <div class="hub-region">Hwy 101 &middot; Winter Steelhead · Fall Chinook</div>
-                  </div>
-                  <span class="pill">71 GOOD</span>
-                </div>
-                <div class="river-row">
-                  <div>
-                    <div class="river-cfs mono">3,100 CFS</div>
-                    <div class="river-meta">-19% 24h · Stage 3.97 ft</div>
-                  </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,10.9 9.2,15.0 14.5,17.6 19.8,17.6 25.0,16.4 30.2,9.8 35.5,4.0 40.8,5.7 46.0,9.8 51.2,14.4 56.5,18.7 61.8,21.6 67.0,23.6 72.2,25.4 77.5,27.4 82.8,29.1 88.0,30.0" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88.0" cy="30.0" r="2.6" fill="#34D399"/></svg>
-                </div>
-              </div>
-              <div class="hub-metrics">
-                <span>Prime <strong>1.2k–4k CFS</strong></span>
-                <span class="details-pill">Details &rsaquo;</span>
-              </div>
-            </a>
-            
-            <a class="hub-card" href="/rivers/calawah-forks/" data-group="olympic" data-search="calawah river olympic pen. forks 71 good">
-              <div>
-                <div class="hub-card-top">
-                  <div>
-                    <h3>Calawah River</h3>
-                    <div class="hub-region">Forks &middot; Winter Steelhead</div>
-                  </div>
-                  <span class="pill">71 GOOD</span>
-                </div>
-                <div class="river-row">
-                  <div>
-                    <div class="river-cfs mono">1,780 CFS</div>
-                    <div class="river-meta">-16% 24h · Stage 5.64 ft</div>
-                  </div>
-                  <svg class="spark-svg" viewBox="0 0 92 34" aria-hidden="true"><polyline points="4.0,28.1 6.0,28.3 7.9,28.4 9.9,28.4 11.8,28.2 13.8,28.1 15.7,27.6 17.7,27.7 19.6,28.0 21.6,28.1 23.5,28.2 25.5,28.3 27.4,28.3 29.4,28.5 31.3,28.5 33.3,28.7 35.3,28.8" fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="35.3,28.8 37.2,29.5 39.2,29.7 41.1,29.5 43.1,29.2 45.0,29.4 47.0,29.7 48.9,29.9 50.9,30.0 52.8,29.8 54.8,29.4 56.7,29.1 58.7,28.9 60.7,29.0 62.6,28.9 64.6,28.2 66.5,27.1 68.5,26.4 70.4,25.4 72.4,17.3 74.3,4.0 76.3,14.7 78.2,21.2 80.2,23.5 82.1,23.9 84.1,24.1 86.0,24.1 88.0,23.9" fill="none" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="3,2.5" stroke-linecap="round"/><circle cx="35.3" cy="28.8" r="2.6" fill="#34D399"/></svg>
-                </div>
-              </div>
-              <div class="hub-metrics">
-                <span>Prime <strong>500–2.2k CFS</strong></span>
                 <span class="details-pill">Details &rsaquo;</span>
               </div>
             </a>

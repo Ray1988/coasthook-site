@@ -406,6 +406,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -864,9 +913,9 @@ footer {
                 <h1>Oregon Bay Crabbing: High-Slack Windows &amp; Salinity Timing</h1>
                 <p class="lede">High-slack soak windows, rain-runoff salinity checks, and public bay crabbing access across Oregon&#x27;s six top Dungeness estuaries.</p>
               </div>
-              <div class="stamp">West Coast Directory<br/>Updated 2027-01-01</div>
+              <div class="stamp">West Coast Directory<br/>Updated 2027-01-02</div>
             </section>
-            <section class="panel"><div class="panel-head"><h2>Live Oregon Crabbing Pier &amp; Bay Launch Forecasts (12)</h2><span class="panel-note">High-Slack &amp; Wind Checks</span></div><div class="nearby-grid"><a class="near-card" href="/or/piers/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw Crab Dock</span><span class="pill">94 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Central Coast &rarr;</div></a><a class="near-card" href="/or/piers/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor Crab Docks</span><span class="pill">93 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/piers/garibaldi/"><div class="near-top"><span class="near-name">Port of Garibaldi Public Pier</span><span class="pill">91 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/piers/astoria-17th/"><div class="near-top"><span class="near-name">Astoria 17th St. / Basin Dock</span><span class="pill">90 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/piers/south-beach/"><div class="near-top"><span class="near-name">Newport · South Beach Public Fishing Pier</span><span class="pill">90 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Central Coast &rarr;</div></a><a class="near-card" href="/or/piers/waldport-dock/"><div class="near-top"><span class="near-name">Waldport · Alsea Bay Dock</span><span class="pill">87 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Central Coast &rarr;</div></a><a class="near-card" href="/or/ramps/hammond-basin/"><div class="near-top"><span class="near-name">Hammond Boat Basin (Columbia / Buoy 10)</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/ramps/garibaldi-basin/"><div class="near-top"><span class="near-name">Garibaldi Boat Basin (Tillamook Bay)</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/ramps/south-beach-newport/"><div class="near-top"><span class="near-name">Newport · South Beach Marina (Yaquina)</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Central Coast &rarr;</div></a><a class="near-card" href="/or/ramps/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor (Umpqua)</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/ramps/warrenton-marina/"><div class="near-top"><span class="near-name">Warrenton Boat Basin</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/ramps/netarts-landing/"><div class="near-top"><span class="near-name">Netarts Bay Landing</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Live Oregon Crabbing Pier &amp; Bay Launch Forecasts (12)</h2><span class="panel-note">High-Slack &amp; Wind Checks</span></div><div class="nearby-grid"><a class="near-card" href="/or/piers/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor Crab Docks</span><span class="pill">99 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/piers/florence-siuslaw/"><div class="near-top"><span class="near-name">Florence · Port of Siuslaw Crab Dock</span><span class="pill">96 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Central Coast &rarr;</div></a><a class="near-card" href="/or/piers/brookings/"><div class="near-top"><span class="near-name">Port of Brookings Harbor Docks</span><span class="pill">96 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/piers/garibaldi/"><div class="near-top"><span class="near-name">Port of Garibaldi Public Pier</span><span class="pill">91 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/piers/south-beach/"><div class="near-top"><span class="near-name">Newport · South Beach Public Fishing Pier</span><span class="pill">90 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Central Coast &rarr;</div></a><a class="near-card" href="/or/piers/charleston/"><div class="near-top"><span class="near-name">Charleston Marina Crabbing Docks</span><span class="pill">90 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/ramps/hammond-basin/"><div class="near-top"><span class="near-name">Hammond Boat Basin (Columbia / Buoy 10)</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/ramps/warrenton-marina/"><div class="near-top"><span class="near-name">Warrenton Boat Basin</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/ramps/garibaldi-basin/"><div class="near-top"><span class="near-name">Garibaldi Boat Basin (Tillamook Bay)</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; North Coast &rarr;</div></a><a class="near-card" href="/or/ramps/winchester-bay/"><div class="near-top"><span class="near-name">Winchester Bay · Salmon Harbor (Umpqua)</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/ramps/charleston-coos/"><div class="near-top"><span class="near-name">Charleston Marina (Coos Bay)</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; South Coast &rarr;</div></a><a class="near-card" href="/or/ramps/bandon-coquille/"><div class="near-top"><span class="near-name">Bandon Boat Launch (Coquille)</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; South Coast &rarr;</div></a></div></section>
 
             <section class="panel">
               <div class="panel-head">

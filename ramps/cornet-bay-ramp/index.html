@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Cornet Bay Boat Launch today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Cornet Bay Boat Launch (Deception Pass) is rated 98 GLASS LAUNCH with 3\u20139 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind \u00b7 calm water"
+            "text": "For Fri 1/1, Cornet Bay Boat Launch (Deception Pass) is rated 98 GLASS LAUNCH with 2\u20136 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind \u00b7 calm water"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -889,9 +938,9 @@ footer {
                 <h1>Cornet Bay Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Cornet Bay Boat Launch in Deception Pass (WDFW Area 8-1).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Shoreline buffers 8 kt SE (14 kt gusts) at the dock with manageable tidal flow · calm small-boat launch.</div>
+            <div class="why-banner"><strong>Why 98 GLASS LAUNCH:</strong> Shoreline blocks 2 kt SE (6 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
@@ -901,7 +950,7 @@ footer {
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">3–9 kt SE</div>
+                <div class="inst-v " id="live-wind">2–6 kt SE</div>
                 <div class="inst-s">Wind-Protected Ramp</div>
               </div>
               <div class="inst">
@@ -923,26 +972,26 @@ footer {
                         <span class="panel-note">1h Before &middot; Slack Turn &middot; 1h After</span>
                       </div>
                       <div class="bite-grid">
-                        <div class="bite-card is-warn">
+                        <div class="bite-card">
                           <div class="bite-card-top">
-                            <span class="bite-card-kicker">BEST BITE · MORNING WINDOW</span>
-                            <span class="pill pill-amber">76 MODERATE CHOP</span>
+                            <span class="bite-card-kicker">MORNING WINDOW</span>
+                            <span class="pill">96 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 8:22a–11:22a</div>
                           <div class="bite-card-slack">Slack 9:52a (Ebb → Flood)</div>
-                          <div class="bite-card-meta">Launch–Haul 8:02a–11:42a · Tide +7.5 → +10.4 ft · 8–14 kt SE · Window max 1.8 kt Flood</div>
-                          <div class="bite-card-why">Shoreline buffers 8 kt SE (14 kt gusts) at the dock with manageable tidal flow · calm small-boat launch.</div>
+                          <div class="bite-card-meta">Launch–Haul 8:02a–11:42a · Tide +7.5 → +10.4 ft · 3–6 kt SE · Window max 1.8 kt Flood</div>
+                          <div class="bite-card-why">Shoreline blocks 3 kt SE (6 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
                         </div>
                         
                         <div class="bite-card">
                           <div class="bite-card-top">
-                            <span class="bite-card-kicker">EVENING WINDOW</span>
+                            <span class="bite-card-kicker">BEST BITE · EVENING WINDOW</span>
                             <span class="pill">98 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 2:50p–4:42p</div>
                           <div class="bite-card-slack">Slack 4:20p (Flood → Ebb)</div>
-                          <div class="bite-card-meta">Launch–Haul 2:30p–5:02p · Tide +7.5 → +2.5 ft · 3–9 kt SE · Window max 1.5 kt Flood · Day max 1.9 kt</div>
-                          <div class="bite-card-why">Shoreline blocks 3 kt SE (9 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+                          <div class="bite-card-meta">Launch–Haul 2:30p–5:02p · Tide +7.5 → +2.5 ft · 2–6 kt SE · Window max 1.5 kt Flood · Day max 1.9 kt</div>
+                          <div class="bite-card-why">Shoreline blocks 2 kt SE (6 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
                         </div>
                         </div>
                     </section>
@@ -992,7 +1041,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">2:30p–5:02p<span class="td-sub">Bite 8:22a–11:22a · Slack 9:52a</span></td><td class="td-mono">+7.5 → +2.5 ft</td><td>3–9 kt SE · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">8:52a–12:32p<span class="td-sub">Bite 9:12a–12:12p · Slack 10:42a</span></td><td class="td-mono">+8.0 → +10.0 ft</td><td>5–9 kt SE · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">9:40a–1:20p<span class="td-sub">Bite 10:00a–1:00p · Slack 11:30a</span></td><td class="td-mono">+8.1 → +9.6 ft</td><td>11–19 kt SE · Partially Wind-Protected</td><td><span class="pill pill-red">48 ROUGH WATER</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">6:35a–8:50a<span class="td-sub">Bite 6:55a–8:30a · Slack 7:00a</span></td><td class="td-mono">+9.4 → +8.2 ft</td><td>10–19 kt ESE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">40 STEEP CHOP</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">6:35a–9:45a<span class="td-sub">Bite 6:55a–9:25a · Slack 7:55a</span></td><td class="td-mono">+10.2 → +8.1 ft</td><td>8–19 kt SE · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">6:57a–10:37a<span class="td-sub">Bite 7:17a–10:17a · Slack 8:47a</span></td><td class="td-mono">+10.4 → +7.8 ft</td><td>12–24 kt SSE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">7:45a–11:25a<span class="td-sub">Bite 8:05a–11:05a · Slack 9:35a</span></td><td class="td-mono">+10.2 → +7.6 ft</td><td>10–27 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">2:30p–5:02p<span class="td-sub">Bite 2:50p–4:42p · Slack 4:20p</span></td><td class="td-mono">+7.5 → +2.5 ft</td><td>2–6 kt SE · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">8:52a–12:32p<span class="td-sub">Bite 9:12a–12:12p · Slack 10:42a</span></td><td class="td-mono">+8.0 → +10.0 ft</td><td>5–11 kt SE · Wind-Protected Ramp</td><td><span class="pill">98 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_cornet-bay-ramp_7d_gate" href="/download/?ct=web_ramps_cornet-bay-ramp_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1039,7 +1088,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Cornet Bay Boat Launch</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Cornet Bay Boat Launch today?</h3><p>For Fri 1/1, Cornet Bay Boat Launch (Deception Pass) is rated 98 GLASS LAUNCH with 3–9 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind · calm water</p></div><div class="qa-item"><h3>What time is slack tide near Cornet Bay Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 2:30p–5:02p (Launch +7.5 ft · Haul-out +2.5 ft · ~20m run to fishing grounds), referenced to NOAA tide station Cornet Bay, Deception Pass (9447995) and current station Skagit Bay channel, SW of Hope Island (PUG1628).</p></div><div class="qa-item"><h3>How many lanes does Cornet Bay Boat Launch have and what wind blows it out?</h3><p>Cornet Bay Boat Launch features 4-Lane State Ramp · Dawn–Dusk. Local exposure note: Discover Pass · Extreme Deception Pass tidal current rip.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Cornet Bay Boat Launch today?</h3><p>For Fri 1/1, Cornet Bay Boat Launch (Deception Pass) is rated 98 GLASS LAUNCH with 2–6 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind · calm water</p></div><div class="qa-item"><h3>What time is slack tide near Cornet Bay Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 2:30p–5:02p (Launch +7.5 ft · Haul-out +2.5 ft · ~20m run to fishing grounds), referenced to NOAA tide station Cornet Bay, Deception Pass (9447995) and current station Skagit Bay channel, SW of Hope Island (PUG1628).</p></div><div class="qa-item"><h3>How many lanes does Cornet Bay Boat Launch have and what wind blows it out?</h3><p>Cornet Bay Boat Launch features 4-Lane State Ramp · Dawn–Dusk. Local exposure note: Discover Pass · Extreme Deception Pass tidal current rip.</p></div>
             </section>
 
             <section class="panel">
@@ -1047,7 +1096,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">7.8 mi</span></div><div class="near-sub">10:44a–2:24p · 71 CALM LAUNCH</div></a><a class="near-card" href="/ramps/anacortes-wash-park/"><div class="near-top"><span class="near-name">Anacortes Wash. Park</span><span class="near-dist">7.9 mi</span></div><div class="near-sub">2:19p–5:02p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/cap-sante-anacortes/"><div class="near-top"><span class="near-name">Cap Sante (Anacortes)</span><span class="near-dist">8.2 mi</span></div><div class="near-sub">9:29a–1:09p · 76 CALM LAUNCH</div></a><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">16.6 mi</span></div><div class="near-sub">9:05a–12:35p · 42 STEEP CHOP</div></a><a class="near-card" href="/ramps/camano-state-park/"><div class="near-top"><span class="near-name">Camano State Park</span><span class="near-dist">19.4 mi</span></div><div class="near-sub">10:33a–2:03p · 92 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/friday-harbor-ramp/"><div class="near-top"><span class="near-name">Friday Harbor</span><span class="near-dist">19.9 mi</span></div><div class="near-sub">9:19a–12:49p · 44 STEEP CHOP</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">7.8 mi</span></div><div class="near-sub">10:44a–2:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/anacortes-wash-park/"><div class="near-top"><span class="near-name">Anacortes Wash. Park</span><span class="near-dist">7.9 mi</span></div><div class="near-sub">2:19p–5:02p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/cap-sante-anacortes/"><div class="near-top"><span class="near-name">Cap Sante (Anacortes)</span><span class="near-dist">8.2 mi</span></div><div class="near-sub">9:29a–1:09p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">16.6 mi</span></div><div class="near-sub">9:05a–12:35p · 64 MODERATE CHOP</div></a><a class="near-card" href="/ramps/camano-state-park/"><div class="near-top"><span class="near-name">Camano State Park</span><span class="near-dist">19.4 mi</span></div><div class="near-sub">10:33a–2:03p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/friday-harbor-ramp/"><div class="near-top"><span class="near-name">Friday Harbor</span><span class="near-dist">19.9 mi</span></div><div class="near-sub">9:19a–12:49p · 88 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1055,32 +1104,37 @@ footer {
                 <h2>Nearby Piers &amp; Steelhead Rivers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">13.5 mi</span></div><div class="near-sub">Steelhead River · 10,800 CFS</div></a><a class="near-card" href="/piers/mukilteo-pier/"><div class="near-top"><span class="near-name">Mukilteo Pier</span><span class="near-dist">34.1 mi</span></div><div class="near-sub">Squid Pier · 74 GOOD</div></a><a class="near-card" href="/piers/edmonds-pier/"><div class="near-top"><span class="near-name">Edmonds Pier</span><span class="near-dist">41.7 mi</span></div><div class="near-sub">Squid Pier · 97 PRIME</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">13.5 mi</span></div><div class="near-sub">Steelhead River · 10,600 CFS</div></a><a class="near-card" href="/piers/mukilteo-pier/"><div class="near-top"><span class="near-name">Mukilteo Pier</span><span class="near-dist">34.1 mi</span></div><div class="near-sub">Squid Pier · 74 GOOD</div></a><a class="near-card" href="/piers/edmonds-pier/"><div class="near-top"><span class="near-name">Edmonds Pier</span><span class="near-dist">41.7 mi</span></div><div class="near-sub">Squid Pier · 97 PRIME</div></a></div>
             </section>
             
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "cornet-bay-ramp"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "cornet-bay-ramp"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

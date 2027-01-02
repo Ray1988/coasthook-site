@@ -79,7 +79,7 @@
           "name": "Is Des Moines Marina Pier out of the wind tonight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The pier faces W. Current forecast calls for 1 mph WSW, rated Calm Wind for keeping light squid jigs vertical."
+            "text": "The pier faces W. Current forecast calls for 1 mph ENE, rated Calm Wind for keeping light squid jigs vertical."
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -889,9 +938,9 @@ footer {
                 <h1>Des Moines Marina Pier</h1>
                 <p class="lede">Night tide height, dock orientation (Faces W), and wind exposure for squid jigging at Des Moines Marina Pier in Des Moines (WDFW Area 11).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 93 PRIME:</strong> 1 mph WSW (Calm Wind), evening high +8.1 ft at 11:56p.</div>
+            <div class="why-banner"><strong>Why 93 PRIME:</strong> 1 mph ENE (Calm Wind), evening high +8.1 ft at 11:56p.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
@@ -901,7 +950,7 @@ footer {
               </div>
               <div class="inst">
                 <div class="inst-k">Wind &amp; Pier Shelter</div>
-                <div class="inst-v " id="live-wind">1 mph WSW</div>
+                <div class="inst-v " id="live-wind">1 mph ENE</div>
                 <div class="inst-s">Calm Wind · Faces W</div>
               </div>
               <div class="inst">
@@ -962,7 +1011,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">10:30p–12:00a</td><td class="td-mono">+8.1 ft @ 11:56p</td><td>1 mph WSW · Calm Wind</td><td><span class="pill">93 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">1:00–3:15a</td><td class="td-mono">+9.7 ft @ 2:14a</td><td>1 mph SSE · Calm Wind</td><td><span class="pill">98 PRIME</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">10:30p–12:00a</td><td class="td-mono">+5.4 ft @ 11:56p</td><td>2–6 mph S · Calm Wind</td><td><span class="pill">87 PRIME</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">12:15–2:45p</td><td class="td-mono">+10.9 ft @ 1:38p</td><td>7–15 mph ESE · Likely Sheltered</td><td><span class="pill">71 GOOD</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">12:45–3:15p</td><td class="td-mono">+10.6 ft @ 2:20p</td><td>10–14 mph SE · Extended Wind</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">1:30–4:00p</td><td class="td-mono">+10.5 ft @ 3:02p</td><td>10 mph S · Extended Wind</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">4:45–7:00a</td><td class="td-mono">+12.3 ft @ 6:02a</td><td>10–14 mph SE · Extended Wind</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">10:30p–12:00a</td><td class="td-mono">+8.1 ft @ 11:56p</td><td>1 mph ENE · Calm Wind</td><td><span class="pill">93 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">1:00–3:15a</td><td class="td-mono">+9.7 ft @ 2:14a</td><td>1 mph E · Calm Wind</td><td><span class="pill">98 PRIME</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_piers_des-moines-pier_7d_gate" href="/download/?ct=web_piers_des-moines-pier_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1008,7 +1057,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Des Moines Marina Pier</h2></div>
-              <div class="qa-item"><h3>When is the best tide to jig squid at Des Moines Marina Pier?</h3><p>At Des Moines Marina Pier (Area 11), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is 10:30p–12:00a (Rising Flood).</p></div><div class="qa-item"><h3>Is Des Moines Marina Pier out of the wind tonight?</h3><p>The pier faces W. Current forecast calls for 1 mph WSW, rated Calm Wind for keeping light squid jigs vertical.</p></div><div class="qa-item"><h3>Does Des Moines Marina Pier have night lighting and late hours?</h3><p>Listed dock access for Des Moines Marina Pier in Des Moines: Pier 24h (Lot 10p (Pass)). Always check posted city or park signs at the trailhead for seasonal gate hours.</p></div>
+              <div class="qa-item"><h3>When is the best tide to jig squid at Des Moines Marina Pier?</h3><p>At Des Moines Marina Pier (Area 11), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is 10:30p–12:00a (Rising Flood).</p></div><div class="qa-item"><h3>Is Des Moines Marina Pier out of the wind tonight?</h3><p>The pier faces W. Current forecast calls for 1 mph ENE, rated Calm Wind for keeping light squid jigs vertical.</p></div><div class="qa-item"><h3>Does Des Moines Marina Pier have night lighting and late hours?</h3><p>Listed dock access for Des Moines Marina Pier in Des Moines: Pier 24h (Lot 10p (Pass)). Always check posted city or park signs at the trailhead for seasonal gate hours.</p></div>
             </section>
 
             <section class="panel">
@@ -1016,7 +1065,7 @@ footer {
                 <h2>Closest Puget Sound Squid Piers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/piers/redondo-pier/"><div class="near-top"><span class="near-name">Redondo Pier</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/les-davis-pier/"><div class="near-top"><span class="near-name">Les Davis Pier</span><span class="near-dist">10.8 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/point-defiance-pier/"><div class="near-top"><span class="near-name">Pt. Defiance Pier</span><span class="near-dist">10.9 mi</span></div><div class="near-sub">10:15a–12:30p · 78 GOOD</div></a><a class="near-card" href="/piers/harper-pier/"><div class="near-top"><span class="near-name">Harper Pier</span><span class="near-dist">12.0 mi</span></div><div class="near-sub">10:30p–1:30a · 97 PRIME</div></a><a class="near-card" href="/piers/seacrest-pier/"><div class="near-top"><span class="near-name">Seacrest Pier</span><span class="near-dist">13.1 mi</span></div><div class="near-sub">7:30–10:30p · 74 GOOD</div></a><a class="near-card" href="/piers/seattle-pier-62/"><div class="near-top"><span class="near-name">Pier 62</span><span class="near-dist">14.3 mi</span></div><div class="near-sub">7:30–10:00p · 74 GOOD</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/piers/redondo-pier/"><div class="near-top"><span class="near-name">Redondo Pier</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/les-davis-pier/"><div class="near-top"><span class="near-name">Les Davis Pier</span><span class="near-dist">10.8 mi</span></div><div class="near-sub">10:30p–12:00a · 93 PRIME</div></a><a class="near-card" href="/piers/point-defiance-pier/"><div class="near-top"><span class="near-name">Pt. Defiance Pier</span><span class="near-dist">10.9 mi</span></div><div class="near-sub">Closes Dusk · CLOSES DUSK</div></a><a class="near-card" href="/piers/harper-pier/"><div class="near-top"><span class="near-name">Harper Pier</span><span class="near-dist">12.0 mi</span></div><div class="near-sub">10:30p–1:30a · 97 PRIME</div></a><a class="near-card" href="/piers/seacrest-pier/"><div class="near-top"><span class="near-name">Seacrest Pier</span><span class="near-dist">13.1 mi</span></div><div class="near-sub">7:30–10:30p · 74 GOOD</div></a><a class="near-card" href="/piers/seattle-pier-62/"><div class="near-top"><span class="near-name">Pier 62</span><span class="near-dist">14.3 mi</span></div><div class="near-sub">7:30–10:00p · 74 GOOD</div></a></div>
             </section>
             
             <section class="panel">
@@ -1024,32 +1073,38 @@ footer {
                 <h2>Nearby Boat Ramps &amp; Rivers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/des-moines-marina/"><div class="near-top"><span class="near-name">Des Moines Marina</span><span class="near-dist">0.0 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/redondo-ramp/"><div class="near-top"><span class="near-name">Redondo Ramp</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">Boat Ramp · 91 GLASS LAUNCH</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">8.6 mi</span></div><div class="near-sub">Steelhead River · 904 CFS</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/des-moines-marina/"><div class="near-top"><span class="near-name">Des Moines Marina</span><span class="near-dist">0.0 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/redondo-ramp/"><div class="near-top"><span class="near-name">Redondo Ramp</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">Boat Ramp · 87 GLASS LAUNCH</div></a><a class="near-card" href="/rivers/green-auburn/"><div class="near-top"><span class="near-name">Green River</span><span class="near-dist">8.6 mi</span></div><div class="near-sub">Steelhead River · 892 CFS</div></a></div>
             </section>
             
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=squid";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "des-moines-pier"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "des-moines-pier"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("squid" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        var tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace(/->/g, "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

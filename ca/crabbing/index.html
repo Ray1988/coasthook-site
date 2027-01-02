@@ -406,6 +406,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -864,9 +913,9 @@ footer {
                 <h1>California Dungeness &amp; Rock Crabbing: Tides &amp; Rules Check</h1>
                 <p class="lede">Incoming tide windows, swell safety, and CDFW trap-vs-snare regulation checkpoints across Northern and Central California&#x27;s top crabbing zones.</p>
               </div>
-              <div class="stamp">West Coast Directory<br/>Updated 2027-01-01</div>
+              <div class="stamp">West Coast Directory<br/>Updated 2027-01-02</div>
             </section>
-            <section class="panel"><div class="panel-head"><h2>Live California Crabbing Pier &amp; Bay Launch Forecasts (12)</h2><span class="panel-note">High-Slack &amp; Wind Checks</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/emeryville/"><div class="near-top"><span class="near-name">Emeryville Marina Public Pier</span><span class="pill">91 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/piers/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Fishing Pier (South SF)</span><span class="pill">90 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/piers/capitola/"><div class="near-top"><span class="near-name">Capitola Wharf</span><span class="pill">86 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Monterey Bay &rarr;</div></a><a class="near-card" href="/ca/piers/point-pinole/"><div class="near-top"><span class="near-name">Point Pinole Pier (San Pablo Bay)</span><span class="pill">80 GOOD</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/piers/santa-cruz/"><div class="near-top"><span class="near-name">Santa Cruz Municipal Wharf</span><span class="pill">75 GOOD</span></div><div class="near-sub">Crabbing Pier &middot; Monterey Bay &rarr;</div></a><a class="near-card" href="/ca/piers/johnson/"><div class="near-top"><span class="near-name">Johnson Pier (Pillar Point Harbor)</span><span class="pill pill-amber">65 FAIR</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/richmond-marina/"><div class="near-top"><span class="near-name">Richmond Marina Bay Launch</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/berkeley-marina/"><div class="near-top"><span class="near-name">Berkeley Marina Public Launch</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/emeryville-marina/"><div class="near-top"><span class="near-name">Emeryville Marina Launch</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Marina (South SF)</span><span class="pill">92 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/monterey-breakwater/"><div class="near-top"><span class="near-name">Monterey Breakwater / Coast Guard Ramp</span><span class="pill">71 CALM LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Monterey Bay &rarr;</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Live California Crabbing Pier &amp; Bay Launch Forecasts (12)</h2><span class="panel-note">High-Slack &amp; Wind Checks</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/emeryville/"><div class="near-top"><span class="near-name">Emeryville Marina Public Pier</span><span class="pill">91 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/piers/capitola/"><div class="near-top"><span class="near-name">Capitola Wharf</span><span class="pill">91 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Monterey Bay &rarr;</div></a><a class="near-card" href="/ca/piers/santa-cruz/"><div class="near-top"><span class="near-name">Santa Cruz Municipal Wharf</span><span class="pill">86 PRIME</span></div><div class="near-sub">Crabbing Pier &middot; Monterey Bay &rarr;</div></a><a class="near-card" href="/ca/piers/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Fishing Pier (South SF)</span><span class="pill">82 GOOD</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/piers/monterey-2/"><div class="near-top"><span class="near-name">Monterey Municipal Wharf #2</span><span class="pill">79 GOOD</span></div><div class="near-sub">Crabbing Pier &middot; Monterey Bay &rarr;</div></a><a class="near-card" href="/ca/piers/johnson/"><div class="near-top"><span class="near-name">Johnson Pier (Pillar Point Harbor)</span><span class="pill pill-amber">64 FAIR</span></div><div class="near-sub">Crabbing Pier &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/richmond-marina/"><div class="near-top"><span class="near-name">Richmond Marina Bay Launch</span><span class="pill">98 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/berkeley-marina/"><div class="near-top"><span class="near-name">Berkeley Marina Public Launch</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/emeryville-marina/"><div class="near-top"><span class="near-name">Emeryville Marina Launch</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Marina (South SF)</span><span class="pill">96 GLASS LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a><a class="near-card" href="/ca/ramps/monterey-breakwater/"><div class="near-top"><span class="near-name">Monterey Breakwater / Coast Guard Ramp</span><span class="pill">84 CALM LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Monterey Bay &rarr;</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="pill">76 CALM LAUNCH</span></div><div class="near-sub">Bay Launch &middot; Bay Area &rarr;</div></a></div></section>
 
             <section class="panel">
               <div class="panel-head">

@@ -71,7 +71,7 @@
           "name": "How are launch conditions at Camano Island State Park Boat Launch today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Fri 1/1, Camano Island State Park Boat Launch (Camano Island) is rated 92 GLASS LAUNCH with 7\u201312 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind \u00b7 calm water"
+            "text": "For Fri 1/1, Camano Island State Park Boat Launch (Camano Island) is rated 96 GLASS LAUNCH with 3 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind \u00b7 calm water"
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,25 +932,25 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">92 GLASS LAUNCH</span>
+                  <span class="pill" id="live-status">96 GLASS LAUNCH</span>
                   <span class="meta-loc">Area 8-1 &middot; Camano Island, WA</span>
                 </div>
                 <h1>Camano Island State Park Boat Launch</h1>
                 <p class="lede">Morning launch wind, wind-against-current chop check, and ramp tide stages for Camano Island State Park Boat Launch in Camano Island (WDFW Area 8-1).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 92 GLASS LAUNCH:</strong> Shoreline blocks 7 kt SE (12 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+            <div class="why-banner"><strong>Why 96 GLASS LAUNCH:</strong> Shoreline blocks 3 kt SE at the ramp and current is gentle · flat water for trolling and solo docking.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Slack &amp; Launch Window</div>
                 <div class="inst-v " id="live-window">10:33a–2:03p</div>
-                <div class="inst-s">Bite 10:48a–1:48p · Slack 12:18p</div>
+                <div class="inst-s">Window Passed · Bite 10:48a–1:48p · Slack 12:18p</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Marine Wind &amp; Lee</div>
-                <div class="inst-v " id="live-wind">7–12 kt SE</div>
+                <div class="inst-v " id="live-wind">3 kt SE</div>
                 <div class="inst-s">Wind-Protected Ramp</div>
               </div>
               <div class="inst">
@@ -926,12 +975,12 @@ footer {
                         <div class="bite-card">
                           <div class="bite-card-top">
                             <span class="bite-card-kicker">BEST BITE · AFTERNOON WINDOW</span>
-                            <span class="pill">92 GLASS LAUNCH</span>
+                            <span class="pill">96 GLASS LAUNCH</span>
                           </div>
                           <div class="bite-card-main mono">Bite 10:48a–1:48p</div>
                           <div class="bite-card-slack">Slack 12:18p (Flood → Ebb)</div>
-                          <div class="bite-card-meta">Launch–Haul 10:33a–2:03p · Tide +11.7 → +8.7 ft · 7–12 kt SE · Window max 0.2 kt Flood</div>
-                          <div class="bite-card-why">Shoreline blocks 7 kt SE (12 kt gusts) at the ramp and current is gentle · flat water for trolling and solo docking.</div>
+                          <div class="bite-card-meta">Launch–Haul 10:33a–2:03p · Tide +11.7 → +8.7 ft · 3 kt SE · Window max 0.2 kt Flood</div>
+                          <div class="bite-card-why">Shoreline blocks 3 kt SE at the ramp and current is gentle · flat water for trolling and solo docking.</div>
                         </div>
                         </div>
                     </section>
@@ -981,7 +1030,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">10:33a–2:03p<span class="td-sub">Bite 10:48a–1:48p · Slack 12:18p</span></td><td class="td-mono">+11.7 → +8.7 ft</td><td>7–12 kt SE · Wind-Protected Ramp</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:39a–9:03a<span class="td-sub">Bite 6:54a–8:48a · Slack 7:18a</span></td><td class="td-mono">+7.7 → +9.5 ft</td><td>5–8 kt SSE · Glass Water</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">12:06p–3:36p<span class="td-sub">Bite 7:00a–10:00a · Slack 8:30a</span></td><td class="td-mono">+11.2 → +7.8 ft</td><td>13–19 kt SSE · Open Fetch</td><td><span class="pill pill-amber">53 MODERATE CHOP</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">7:33a–11:03a<span class="td-sub">Bite 7:48a–10:48a · Slack 9:18a</span></td><td class="td-mono">+8.8 → +9.8 ft</td><td>13–20 kt SE · Partially Wind-Protected</td><td><span class="pill pill-red">49 ROUGH WATER</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">8:09a–11:39a<span class="td-sub">Bite 8:24a–11:24a · Slack 9:54a</span></td><td class="td-mono">+9.0 → +9.5 ft</td><td>12–18 kt SE · Open Fetch</td><td><span class="pill">EARLY · MARINE OUTLOOK</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">1:57p–5:08p<span class="td-sub">Bite 8:51a–11:51a · Slack 10:21a</span></td><td class="td-mono">+10.5 → +8.3 ft</td><td>14–21 kt SSE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">9:03a–12:33p<span class="td-sub">Bite 9:18a–12:18p · Slack 10:48a</span></td><td class="td-mono">+9.2 → +8.7 ft</td><td>17–26 kt SE · Wind-vs-Tide Chop</td><td><span class="pill pill-amber">EARLY · CHOP WATCH</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">10:33a–2:03p<span class="td-sub">Window Passed · Bite 10:48a–1:48p · Slack 12:18p</span></td><td class="td-mono">+11.7 → +8.7 ft</td><td>3 kt SE · Wind-Protected Ramp</td><td><span class="pill">96 GLASS LAUNCH</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:39a–9:03a<span class="td-sub">Bite 6:54a–8:48a · Slack 7:18a</span></td><td class="td-mono">+7.7 → +9.5 ft</td><td>5–8 kt SSE · Glass Water</td><td><span class="pill">92 GLASS LAUNCH</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ramps_camano-state-park_7d_gate" href="/download/?ct=web_ramps_camano-state-park_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1028,7 +1077,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Camano Island State Park Boat Launch</h2></div>
-              <div class="qa-item"><h3>How are launch conditions at Camano Island State Park Boat Launch today?</h3><p>For Fri 1/1, Camano Island State Park Boat Launch (Camano Island) is rated 92 GLASS LAUNCH with 7–12 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind · calm water</p></div><div class="qa-item"><h3>What time is slack tide near Camano Island State Park Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 10:33a–2:03p (Launch +11.7 ft · Haul-out +8.7 ft · ~15m run to fishing grounds), referenced to NOAA tide station Green Bank (9447883) and current station West of Camano Island (PUG1622).</p></div><div class="qa-item"><h3>How many lanes does Camano Island State Park Boat Launch have and what wind blows it out?</h3><p>Camano Island State Park Boat Launch features 2-Lane Beach Launch · Low-Tide Limit. Local exposure note: Discover Pass · Shallow below +1.0 ft; watch S/NW fetch.</p></div>
+              <div class="qa-item"><h3>How are launch conditions at Camano Island State Park Boat Launch today?</h3><p>For Fri 1/1, Camano Island State Park Boat Launch (Camano Island) is rated 96 GLASS LAUNCH with 3 kt SE marine wind (Wind-Protected Ramp). Ramp sheltered from SE wind · calm water</p></div><div class="qa-item"><h3>What time is slack tide near Camano Island State Park Boat Launch?</h3><p>The primary launch-to-haul salmon window for Fri 1/1 is 10:33a–2:03p (Launch +11.7 ft · Haul-out +8.7 ft · ~15m run to fishing grounds), referenced to NOAA tide station Green Bank (9447883) and current station West of Camano Island (PUG1622).</p></div><div class="qa-item"><h3>How many lanes does Camano Island State Park Boat Launch have and what wind blows it out?</h3><p>Camano Island State Park Boat Launch features 2-Lane Beach Launch · Low-Tide Limit. Local exposure note: Discover Pass · Shallow below +1.0 ft; watch S/NW fetch.</p></div>
             </section>
 
             <section class="panel">
@@ -1036,7 +1085,7 @@ footer {
                 <h2>Closest Puget Sound &amp; Strait Boat Ramps</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">8.1 mi</span></div><div class="near-sub">9:05a–12:35p · 42 STEEP CHOP</div></a><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">12.4 mi</span></div><div class="near-sub">10:44a–2:24p · 71 CALM LAUNCH</div></a><a class="near-card" href="/ramps/port-townsend-haven/"><div class="near-top"><span class="near-name">Port Townsend</span><span class="near-dist">12.6 mi</span></div><div class="near-sub">9:00a–12:40p · 42 STEEP CHOP</div></a><a class="near-card" href="/ramps/mukilteo-lighthouse/"><div class="near-top"><span class="near-name">Mukilteo Launch</span><span class="near-dist">15.2 mi</span></div><div class="near-sub">10:18a–1:48p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/everett-10th-ramp/"><div class="near-top"><span class="near-name">Everett 10th St.</span><span class="near-dist">15.5 mi</span></div><div class="near-sub">9:56a–1:46p · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/salisbury-point-ramp/"><div class="near-top"><span class="near-name">Salisbury Point</span><span class="near-dist">19.2 mi</span></div><div class="near-sub">9:08a–12:48p · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/fort-casey-keystone/"><div class="near-top"><span class="near-name">Fort Casey (Whidbey)</span><span class="near-dist">8.1 mi</span></div><div class="near-sub">9:05a–12:35p · 64 MODERATE CHOP</div></a><a class="near-card" href="/ramps/oak-harbor-marina/"><div class="near-top"><span class="near-name">Oak Harbor Marina</span><span class="near-dist">12.4 mi</span></div><div class="near-sub">10:44a–2:24p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/port-townsend-haven/"><div class="near-top"><span class="near-name">Port Townsend</span><span class="near-dist">12.6 mi</span></div><div class="near-sub">9:00a–12:40p · 88 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/mukilteo-lighthouse/"><div class="near-top"><span class="near-name">Mukilteo Launch</span><span class="near-dist">15.2 mi</span></div><div class="near-sub">10:18a–1:48p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/everett-10th-ramp/"><div class="near-top"><span class="near-name">Everett 10th St.</span><span class="near-dist">15.5 mi</span></div><div class="near-sub">9:56a–1:46p · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/salisbury-point-ramp/"><div class="near-top"><span class="near-name">Salisbury Point</span><span class="near-dist">19.2 mi</span></div><div class="near-sub">9:08a–12:48p · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             <section class="panel">
@@ -1051,25 +1100,30 @@ footer {
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=salmon";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "camano-state-park"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "camano-state-park"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("salmon" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
-        set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windKtDisplay || s.windDisplay || "");
+        set("live-tide", s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

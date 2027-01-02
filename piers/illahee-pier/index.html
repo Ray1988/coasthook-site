@@ -71,7 +71,7 @@
           "name": "When is the best tide to jig squid at Illahee State Park Pier?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At Illahee State Park Pier (Area 10), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is 10:00a\u201312:15p (Daytime \u00b7 High Slack \u00b7 11:18a High \u00b7 Closes Dusk)."
+            "text": "At Illahee State Park Pier (Area 10), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is Closes Dusk (Today's daytime window passed \u00b7 Next daytime window tomorrow)."
           }
         },
         {
@@ -79,7 +79,7 @@
           "name": "Is Illahee State Park Pier out of the wind tonight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The pier faces E. Current forecast calls for 1 mph SSW, rated Calm Wind for keeping light squid jigs vertical."
+            "text": "The pier faces E. Current forecast calls for 0 mph VRB, rated Calm Wind for keeping light squid jigs vertical."
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,25 +932,25 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">78 GOOD</span>
+                  <span class="pill pill-amber" id="live-status">CLOSES DUSK</span>
                   <span class="meta-loc">Area 10 &middot; Bremerton, WA</span>
                 </div>
                 <h1>Illahee State Park Pier</h1>
                 <p class="lede">Night tide height, dock orientation (Faces E), and wind exposure for squid jigging at Illahee State Park Pier in Bremerton (WDFW Area 10).</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 78 GOOD:</strong> 1 mph SSW (Calm Wind), evening high +12.0 ft at 11:18a.</div>
+            <div class="why-banner"><strong>Why CLOSES DUSK:</strong> 0 mph VRB (Calm Wind), evening high +12.0 ft at 11:18a.</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Tonight&#x27;s Squid Window</div>
-                <div class="inst-v " id="live-window">10:00a–12:15p</div>
-                <div class="inst-s">Daytime · High Slack · 11:18a High · Closes Dusk</div>
+                <div class="inst-v " id="live-window">Closes Dusk</div>
+                <div class="inst-s">Today&#x27;s daytime window passed · Next daytime window tomorrow</div>
               </div>
               <div class="inst">
                 <div class="inst-k">Wind &amp; Pier Shelter</div>
-                <div class="inst-v " id="live-wind">1 mph SSW</div>
+                <div class="inst-v " id="live-wind">0 mph VRB</div>
                 <div class="inst-s">Calm Wind · Faces E</div>
               </div>
               <div class="inst">
@@ -933,11 +982,11 @@ footer {
             <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
           </linearGradient>
         </defs>
-        <line x1="52" y1="129.2" x2="662" y2="129.2" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="133.2" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+1.0ft</text><line x1="52" y1="85.3" x2="662" y2="85.3" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="89.3" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+6.5ft</text><line x1="52" y1="41.3" x2="662" y2="41.3" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="45.3" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+12.0ft</text>
-        <polygon points="52.0,145 52.0,83.7 95.6,77.3 139.1,67.7 182.7,57.3 226.3,46.9 269.9,41.3 313.4,42.9 357.0,50.1 400.6,63.7 444.1,79.7 487.7,98.8 531.3,115.6 574.9,126.0 618.4,129.2 662.0,125.2 662.0,145" fill="url(#tideGrad-squid)"/>
-        <polyline points="52.0,83.7 95.6,77.3 139.1,67.7 182.7,57.3 226.3,46.9 269.9,41.3 313.4,42.9 357.0,50.1 400.6,63.7 444.1,79.7 487.7,98.8 531.3,115.6 574.9,126.0 618.4,129.2 662.0,125.2" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="269.9" cy="41.3" r="3.8" fill="#38BDF8" stroke="#0A1220" stroke-width="1.5"/><text x="269.9" y="32.3" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="10.5" font-weight="600">+12.0ft</text><circle cx="618.4" cy="129.2" r="3.8" fill="#94A3B8" stroke="#0A1220" stroke-width="1.5"/><text x="618.4" y="142" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10.5" font-weight="600">+1.0ft</text>
-        <text x="52.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">6a</text><text x="139.1" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">8a</text><text x="226.3" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">10a</text><text x="313.4" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12p</text><text x="400.6" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">2p</text><text x="487.7" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">4p</text><text x="574.9" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">6p</text><text x="662.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">8p</text>
+        <line x1="52" y1="129.2" x2="662" y2="129.2" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="133.2" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+1.0ft</text><line x1="52" y1="85.3" x2="662" y2="85.3" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="89.3" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+2.9ft</text><line x1="52" y1="41.3" x2="662" y2="41.3" stroke="#192C3E" stroke-dasharray="3,3" stroke-width="1"/><text x="45" y="45.3" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">+4.8ft</text>
+        <polygon points="52.0,145 52.0,41.3 153.7,89.9 255.3,119.9 357.0,129.2 458.7,117.6 560.3,87.6 662.0,46.0 662.0,145" fill="url(#tideGrad-squid)"/>
+        <polyline points="52.0,41.3 153.7,89.9 255.3,119.9 357.0,129.2 458.7,117.6 560.3,87.6 662.0,46.0" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="41.3" r="3.8" fill="#38BDF8" stroke="#0A1220" stroke-width="1.5"/><text x="52.0" y="32.3" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="10.5" font-weight="600">+4.8ft</text><circle cx="357.0" cy="129.2" r="3.8" fill="#94A3B8" stroke="#0A1220" stroke-width="1.5"/><text x="357.0" y="142" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10.5" font-weight="600">+1.0ft</text>
+        <text x="52.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">4p</text><text x="153.7" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">5p</text><text x="255.3" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">6p</text><text x="357.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">7p</text><text x="458.7" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">8p</text><text x="560.3" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">9p</text><text x="662.0" y="167" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">10p</text>
       </svg>
     </div>
     
@@ -962,7 +1011,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">10:00a–12:15p</td><td class="td-mono">+12.0 ft @ 11:18a</td><td>1 mph SSW · Calm Wind</td><td><span class="pill">78 GOOD</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">10:45a–1:00p</td><td class="td-mono">+11.5 ft @ 12:06p</td><td>3–9 mph S · Calm Wind</td><td><span class="pill">78 GOOD</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">11:30a–1:45p</td><td class="td-mono">+11.1 ft @ 12:48p</td><td>6–12 mph S · Calm Wind</td><td><span class="pill">84 GOOD</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">12:00–2:30p</td><td class="td-mono">+10.7 ft @ 1:36p</td><td>3–9 mph SSE · Calm Wind</td><td><span class="pill">84 GOOD</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">1:00–3:30p</td><td class="td-mono">+10.4 ft @ 2:24p</td><td>5 mph SSE · Extended Wind</td><td><span class="pill">EARLY · GOOD TIDE</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">1:00–4:00p</td><td class="td-mono">+10.3 ft @ 3:06p</td><td>13 mph S · Extended Wind</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">1:45–4:45p</td><td class="td-mono">+10.2 ft @ 3:48p</td><td>15–22 mph S · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Closes Dusk</td><td class="td-mono">+12.0 ft @ 11:18a</td><td>0 mph VRB · Calm Wind</td><td><span class="pill pill-amber">CLOSES DUSK</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">10:45a–1:00p</td><td class="td-mono">+11.5 ft @ 12:06p</td><td>6 mph S · Calm Wind</td><td><span class="pill">78 GOOD</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_piers_illahee-pier_7d_gate" href="/download/?ct=web_piers_illahee-pier_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -977,7 +1026,7 @@ footer {
                     <li><span class="kv-k">WDFW Catch Area</span><span class="kv-v mono">Area 10 (Bremerton)</span></li>
                     <li><span class="kv-k">Dock Orientation</span><span class="kv-v">Faces E</span></li>
                     <li><span class="kv-k">Hours &amp; Lighting</span><span class="kv-v">8a–Dusk &middot; Discover Pass</span></li>
-                    <li><span class="kv-k">Evening Weather</span><span class="kv-v">40.0&deg;F &middot; Dry</span></li>
+                    <li><span class="kv-k">Evening Weather</span><span class="kv-v">42.0&deg;F &middot; Dry</span></li>
                     <li><span class="kv-k">Coordinates</span><span class="kv-v mono"><a href="https://www.google.com/maps/search/?api=1&amp;query=47.6,-122.5949" target="_blank" rel="noopener">47.6000°N, 122.5949°W &nearr;</a></span></li>
                   </ul>
                 </div>
@@ -1008,7 +1057,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Illahee State Park Pier</h2></div>
-              <div class="qa-item"><h3>When is the best tide to jig squid at Illahee State Park Pier?</h3><p>At Illahee State Park Pier (Area 10), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is 10:00a–12:15p (Daytime · High Slack · 11:18a High · Closes Dusk).</p></div><div class="qa-item"><h3>Is Illahee State Park Pier out of the wind tonight?</h3><p>The pier faces E. Current forecast calls for 1 mph SSW, rated Calm Wind for keeping light squid jigs vertical.</p></div><div class="qa-item"><h3>Does Illahee State Park Pier have night lighting and late hours?</h3><p>Listed dock access for Illahee State Park Pier in Bremerton: 8a–Dusk (Discover Pass). Always check posted city or park signs at the trailhead for seasonal gate hours.</p></div>
+              <div class="qa-item"><h3>When is the best tide to jig squid at Illahee State Park Pier?</h3><p>At Illahee State Park Pier (Area 10), squid action usually builds on the incoming evening flood and peaks within 60 to 90 minutes of high slack after dark. For Fri 1/1, the primary window is Closes Dusk (Today&#x27;s daytime window passed · Next daytime window tomorrow).</p></div><div class="qa-item"><h3>Is Illahee State Park Pier out of the wind tonight?</h3><p>The pier faces E. Current forecast calls for 0 mph VRB, rated Calm Wind for keeping light squid jigs vertical.</p></div><div class="qa-item"><h3>Does Illahee State Park Pier have night lighting and late hours?</h3><p>Listed dock access for Illahee State Park Pier in Bremerton: 8a–Dusk (Discover Pass). Always check posted city or park signs at the trailhead for seasonal gate hours.</p></div>
             </section>
 
             <section class="panel">
@@ -1024,32 +1073,38 @@ footer {
                 <h2>Nearby Boat Ramps &amp; Rivers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">2.8 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/brownsville-marina/"><div class="near-top"><span class="near-name">Brownsville Marina</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/don-armeni-ramp/"><div class="near-top"><span class="near-name">Don Armeni</span><span class="near-dist">9.9 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/manchester-ramp/"><div class="near-top"><span class="near-name">Manchester Ramp</span><span class="near-dist">2.8 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/brownsville-marina/"><div class="near-top"><span class="near-name">Brownsville Marina</span><span class="near-dist">3.7 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/don-armeni-ramp/"><div class="near-top"><span class="near-name">Don Armeni</span><span class="near-dist">9.9 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=squid";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "illahee-pier"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "illahee-pier"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("squid" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        var tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace(/->/g, "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

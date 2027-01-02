@@ -7,17 +7,17 @@
   <link rel="icon" type="image/png" href="/assets/coasthook-icon.png" />
   <link rel="apple-touch-icon" href="/assets/coasthook-icon.png" />
   <title>Spud Point Public Pier: Tide &amp; Wind (CA) | CoastHook</title>
-  <meta name="description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Spud Point Public Pier (Bodega) (North Coast, CA)." />
+  <meta name="description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Spud Point Public Pier (Bodega) (North Coast, CA)." />
   <link rel="canonical" href="https://coasthook.com/ca/piers/spud-point/" />
   <meta property="og:site_name" content="CoastHook" />
   <meta property="og:title" content="Spud Point Public Pier: Tide &amp; Wind (CA) | CoastHook" />
-  <meta property="og:description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Spud Point Public Pier (Bodega) (North Coast, CA)." />
+  <meta property="og:description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Spud Point Public Pier (Bodega) (North Coast, CA)." />
   <meta property="og:url" content="https://coasthook.com/ca/piers/spud-point/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spud Point Public Pier: Tide &amp; Wind (CA) | CoastHook" />
-  <meta name="twitter:description" content="Live NOAA tide windows, coastal wind shelter, and 7-day fishing and crabbing forecast for Spud Point Public Pier (Bodega) (North Coast, CA)." />
+  <meta name="twitter:description" content="Live NOAA tide windows, coastal wind shelter, and fishing &amp; crabbing forecast for Spud Point Public Pier (Bodega) (North Coast, CA)." />
   <meta name="twitter:image" content="https://coasthook.com/assets/don-armeni-5am-launch.jpg" />
   <script type="application/ld+json">
 {
@@ -427,6 +427,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,13 +932,15 @@ footer {
                   <span class="meta-loc">North Coast &middot; Bodega Harbor, CA</span>
                 </div>
                 <h1>Spud Point Public Pier (Bodega)</h1>
-                <p class="lede">Live NOAA tide windows, coastal wind forecast, and 7-day outlook for Spud Point Public Pier (Bodega) in North Coast, California.</p>
+                <p class="lede">Live NOAA tide windows, coastal wind forecast, and outlook for Spud Point Public Pier (Bodega) in North Coast, California.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
+            
+            
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst"><div class="inst-k">Best Window</div><div class="inst-v " id="live-window">5:30–8:30p</div><div class="inst-s">High-slack window</div></div>
-              <div class="inst"><div class="inst-k">Pier Wind</div><div class="inst-v " id="live-wind">20–24 mph NW</div><div class="inst-s">NWS coastal wind</div></div>
+              <div class="inst"><div class="inst-k">Pier Wind</div><div class="inst-v " id="live-wind">20–25 mph NNW</div><div class="inst-s">Windy</div></div>
               <div class="inst"><div class="inst-k">High Tide</div><div class="inst-v " id="live-tide">+3.6 ft</div><div class="inst-s">7:30p</div></div>
               <div class="inst"><div class="inst-k">Region</div><div class="inst-v text-val">North Coast</div><div class="inst-s">Bodega Harbor, CA</div></div>
             </section>
@@ -910,9 +961,9 @@ footer {
       </svg>
     </div>
     </section>
-            <section class="panel"><div class="panel-head"><h2>7-Day Forecast</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
-                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Status</th><th>Window / Flow</th><th>Wind / Weather</th></tr></thead>
-                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">5:30–8:30p</td><td class="td-mono">+3.6 ft @ 7:30p</td><td>20–24 mph NW · Windy</td><td><span class="pill pill-red">48 SKIP</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:45–9:45p</td><td class="td-mono">+3.9 ft @ 8:42p</td><td>10–14 mph SSW · Exposed Wind</td><td><span class="pill">72 GOOD</span></td></tr><tr><td class="td-day">Sun 1/3</td><td class="td-mono">8:15–10:45p</td><td class="td-mono">+4.2 ft @ 9:42p</td><td>7 mph WSW · Likely Sheltered</td><td><span class="pill">91 PRIME</span></td></tr><tr><td class="td-day">Mon 1/4</td><td class="td-mono">7:00–8:45a</td><td class="td-mono">+6.0 ft @ 7:48a</td><td>10–14 mph S · Exposed Wind</td><td><span class="pill pill-amber">63 FAIR</span></td></tr><tr><td class="td-day">Tue 1/5</td><td class="td-mono">9:30p–12:00a</td><td class="td-mono">+4.5 ft @ 11:06p</td><td>25–41 mph S · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr><tr><td class="td-day">Wed 1/6</td><td class="td-mono">10:00p–12:30a</td><td class="td-mono">+4.5 ft @ 11:36p</td><td>28–46 mph S · Extended Wind</td><td><span class="pill">EARLY · MARGINAL</span></td></tr><tr><td class="td-day">Thu 1/7</td><td class="td-mono">10:30p–1:00a</td><td class="td-mono">+4.5 ft @ 12:06a</td><td>11–16 mph S · 12h Area Outlook</td><td><span class="pill pill-amber">EARLY · WATCH WIND</span></td></tr></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Today &amp; 7-Day Outlook</h2><span class="panel-note">NOAA / NWS / USGS</span></div>
+                <div class="table-wrap"><table class="outlook"><thead><tr><th>Day</th><th>Best Window</th><th>Tide / Flow</th><th>Wind / Weather</th><th>Rating</th></tr></thead>
+                <tbody><tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">5:30–8:30p</td><td class="td-mono">+3.6 ft @ 7:30p</td><td>20–25 mph NNW · Windy</td><td><span class="pill pill-red">48 SKIP</span></td></tr><tr><td class="td-day">Sat 1/2 · Tomorrow</td><td class="td-mono">6:45–9:45p</td><td class="td-mono">+3.9 ft @ 8:42p</td><td>15 mph S · Windy</td><td><span class="pill pill-red">48 SKIP</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_ca_piers_spud-point_7d_gate" href="/download/?ct=web_ca_piers_spud-point_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr></tbody></table></div></section>
             
     <section class="app-strip">
       <div class="app-strip-copy">
@@ -926,31 +977,37 @@ footer {
     </section>
     
             <section class="panel"><div class="panel-head"><h2>Common Questions for Spud Point Public Pier</h2></div><div class="qa-item"><h3>When is the best tide window at Spud Point Public Pier today?</h3><p>Today&#x27;s highlighted window is 5:30–8:30p (48 SKIP) with high tide +3.6 ft.</p></div><div class="qa-item"><h3>Is Spud Point Public Pier covered in the CoastHook mobile app?</h3><p>Yes — CoastHook v1.3.0 includes full 7-day Northern California &amp; SF Bay forecasts for launches, piers, and steelhead rivers.</p></div></section>
-            <section class="panel"><div class="panel-head"><h2>Closest Northern California Ocean &amp; Bay Piers</h2><span class="panel-note">Live Northern California &amp; SF Bay</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/point-pinole/"><div class="near-top"><span class="near-name">Point Pinole Pier (San Pablo Bay)</span><span class="near-dist">43.3 mi</span></div><div class="near-sub">Bay Area &middot; 80 GOOD</div></a><a class="near-card" href="/ca/piers/fort-baker/"><div class="near-top"><span class="near-name">Fort Baker Pier (Golden Gate)</span><span class="near-dist">46.6 mi</span></div><div class="near-sub">Bay Area &middot; 63 FAIR</div></a><a class="near-card" href="/ca/piers/torpedo-wharf/"><div class="near-top"><span class="near-name">Torpedo Wharf (Crissy Field)</span><span class="near-dist">48.1 mi</span></div><div class="near-sub">Bay Area &middot; 51 FAIR</div></a><a class="near-card" href="/ca/piers/emeryville/"><div class="near-top"><span class="near-name">Emeryville Marina Public Pier</span><span class="near-dist">52.5 mi</span></div><div class="near-sub">Bay Area &middot; 91 PRIME</div></a><a class="near-card" href="/ca/piers/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Fishing Pier (South SF)</span><span class="near-dist">59.0 mi</span></div><div class="near-sub">Bay Area &middot; 90 PRIME</div></a><a class="near-card" href="/ca/piers/johnson/"><div class="near-top"><span class="near-name">Johnson Pier (Pillar Point Harbor)</span><span class="near-dist">65.2 mi</span></div><div class="near-sub">Bay Area &middot; 65 FAIR</div></a></div></section>
-            <section class="panel"><div class="panel-head"><h2>Nearby California Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/ca/ramps/bodega-westside/"><div class="near-top"><span class="near-name">Westside Park Launch (Bodega Bay)</span><span class="near-dist">0.9 mi</span></div><div class="near-sub">California Boat Launches &middot; CHECK USCG BAR · Heavy Swell</div></a><a class="near-card" href="/ca/rivers/russian/"><div class="near-top"><span class="near-name">Russian River</span><span class="near-dist">14.2 mi</span></div><div class="near-sub">California Steelhead Rivers &middot; 35 SKIP</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="near-dist">46.5 mi</span></div><div class="near-sub">California Boat Launches &middot; 92 GLASS LAUNCH</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Closest Northern California Ocean &amp; Bay Piers</h2><span class="panel-note">Live Northern California &amp; SF Bay</span></div><div class="nearby-grid"><a class="near-card" href="/ca/piers/point-pinole/"><div class="near-top"><span class="near-name">Point Pinole Pier (San Pablo Bay)</span><span class="near-dist">43.3 mi</span></div><div class="near-sub">Bay Area &middot; CLOSES DUSK</div></a><a class="near-card" href="/ca/piers/fort-baker/"><div class="near-top"><span class="near-name">Fort Baker Pier (Golden Gate)</span><span class="near-dist">46.6 mi</span></div><div class="near-sub">Bay Area &middot; 63 FAIR</div></a><a class="near-card" href="/ca/piers/torpedo-wharf/"><div class="near-top"><span class="near-name">Torpedo Wharf (Crissy Field)</span><span class="near-dist">48.1 mi</span></div><div class="near-sub">Bay Area &middot; 48 SKIP</div></a><a class="near-card" href="/ca/piers/emeryville/"><div class="near-top"><span class="near-name">Emeryville Marina Public Pier</span><span class="near-dist">52.5 mi</span></div><div class="near-sub">Bay Area &middot; 91 PRIME</div></a><a class="near-card" href="/ca/piers/oyster-point/"><div class="near-top"><span class="near-name">Oyster Point Fishing Pier (South SF)</span><span class="near-dist">59.0 mi</span></div><div class="near-sub">Bay Area &middot; 82 GOOD</div></a><a class="near-card" href="/ca/piers/johnson/"><div class="near-top"><span class="near-name">Johnson Pier (Pillar Point Harbor)</span><span class="near-dist">65.2 mi</span></div><div class="near-sub">Bay Area &middot; 64 FAIR</div></a></div></section>
+            <section class="panel"><div class="panel-head"><h2>Nearby California Waters</h2><span class="panel-note">Ramps, Rivers &amp; Piers</span></div><div class="nearby-grid"><a class="near-card" href="/ca/ramps/bodega-westside/"><div class="near-top"><span class="near-name">Westside Park Launch (Bodega Bay)</span><span class="near-dist">0.9 mi</span></div><div class="near-sub">California Boat Launches &middot; CHECK USCG BAR · Heavy Swell</div></a><a class="near-card" href="/ca/rivers/russian/"><div class="near-top"><span class="near-name">Russian River</span><span class="near-dist">14.2 mi</span></div><div class="near-sub">California Steelhead Rivers &middot; 35 SKIP</div></a><a class="near-card" href="/ca/ramps/sausalito-horseshoe/"><div class="near-top"><span class="near-name">Horseshoe Cove / Sausalito Launch</span><span class="near-dist">46.5 mi</span></div><div class="near-sub">California Boat Launches &middot; 76 CALM LAUNCH</div></a></div></section>
             
     <script>
     (function() {
       var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?regionId=ca-north&fishery=squid";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "ca-pier-spud-point"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "ca-pier-spud-point"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
-        set("live-window", (s.bestWindow || "").replace("->", "→"));
-        set("live-wind", s.windKtDisplay || s.windDisplay || s.trendLabel);
-        var tideVal = "";
-        if ("squid" === "squid") {
-          tideVal = s.peakHighDisplay ? (s.peakHighDisplay.replace("->", "→") + (s.peakTimeDisplay ? " @ " + s.peakTimeDisplay : "")) : "";
-        } else {
-          tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace("->", "→") : "";
-        }
+        set("live-window", (s.bestWindow || "").replace(/->/g, "→"));
+        set("live-wind", s.windDisplay || s.windKtDisplay || "");
+        var tideVal = s.peakHighDisplay ? s.peakHighDisplay.replace(/->/g, "→") : "";
         set("live-tide", tideVal);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();

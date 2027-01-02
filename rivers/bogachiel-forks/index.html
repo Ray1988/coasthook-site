@@ -79,7 +79,7 @@
           "name": "Is the Bogachiel River dropping or rising today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latest 15-minute USGS reading is 1,450 CFS at 11.7 ft (-26% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 800\u20133.2k CFS."
+            "text": "Latest 15-minute USGS reading is 1,490 CFS at 11.74 ft (-11% Drop, DROPPING \u00b7 PRIME). Dropping on green recession inside 800\u20133.2k CFS."
           }
         },
         {
@@ -431,6 +431,55 @@ table.outlook td {
 }
 table.outlook tr:last-child td { border-bottom: none; }
 table.outlook tr:hover td { background: rgba(56, 189, 248, 0.04); }
+tr.outlook-gate-row td {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(15, 26, 44, 0.94));
+  border-top: 1px dashed rgba(56, 189, 248, 0.38);
+  padding: 15px 14px;
+}
+.outlook-gate-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outlook-gate-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 720;
+  margin-bottom: 2px;
+}
+.outlook-gate-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.outlook-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-deep));
+  color: #FFFFFF;
+  font-size: 12.8px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+.outlook-gate-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.bar-alert-banner {
+  margin: 14px 0 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FEE2E2;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.bar-alert-banner strong { color: #FCA5A5; }
 .td-day { font-weight: 700; color: var(--text); white-space: nowrap; }
 .td-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 
@@ -883,25 +932,25 @@ footer {
             <section class="spot-head">
               <div class="spot-head-main">
                 <div class="eyebrow-row">
-                  <span class="pill" id="live-status">71 GOOD</span>
+                  <span class="pill" id="live-status">95 PRIME</span>
                   <span class="meta-loc">Olympic Pen. &middot; Forks, WA</span>
                 </div>
                 <h1>Bogachiel River</h1>
                 <p class="lede">Live USGS discharge and river stage near Forks (USGS 12042800), benchmarked against the 800–3.2k CFS steelhead and salmon flow band.</p>
               </div>
-              <div class="stamp" id="live-updated">Snapshot Jan 1, 8:07 AM PT<br/>Fri 1/1</div>
+              <div class="stamp" id="live-updated">Snapshot Jan 1, 4:57 PM PT<br/>Fri 1/1</div>
             </section>
-            <div class="why-banner"><strong>Why 71 GOOD:</strong> USGS 1,450 CFS (-26% Drop (-26% in 24h)) against the 800–3.2k CFS prime flow band. Dropping on green recession inside 800–3.2k CFS</div>
+            <div class="why-banner"><strong>Why 95 PRIME:</strong> USGS 1,490 CFS (-11% Drop) against the 800–3.2k CFS prime flow band. Dropping on green recession inside 800–3.2k CFS</div>
             
             <section class="inst-grid" aria-label="Current conditions">
               <div class="inst">
                 <div class="inst-k">Live USGS Discharge</div>
-                <div class="inst-v " id="live-window">1,450 CFS</div>
-                <div class="inst-s">Stage 11.7 ft (-26% in 24h)</div>
+                <div class="inst-v " id="live-window">1,490 CFS</div>
+                <div class="inst-s">Stage 11.74 ft (-11% in 24h)</div>
               </div>
               <div class="inst">
                 <div class="inst-k">24-Hour River Trend</div>
-                <div class="inst-v " id="live-wind">-26% Drop</div>
+                <div class="inst-v " id="live-wind">-11% Drop</div>
                 <div class="inst-s">DROPPING · PRIME</div>
               </div>
               <div class="inst">
@@ -930,10 +979,10 @@ footer {
         <line x1="52" y1="155.0" x2="662" y2="155.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="159.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">368</text><line x1="52" y1="87.5" x2="662" y2="87.5" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="91.5" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">2.0k</text><line x1="52" y1="20.0" x2="662" y2="20.0" stroke="#192C3E" stroke-dasharray="2,3" stroke-width="1"/><text x="45" y="24.0" text-anchor="end" fill="#6E8499" font-family="monospace" font-size="10.5">3.7k</text>
         <rect x="52" y="41.2" width="610" height="96.39999999999999" fill="#34D399" fill-opacity="0.10"/><line x1="52" y1="41.2" x2="662" y2="41.2" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/><line x1="52" y1="137.6" x2="662" y2="137.6" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4,3" stroke-width="1"/>
         
-        <polyline points="52.0,99.1 90.1,102.7 128.2,104.7 166.4,105.5 204.5,102.7 242.6,93.4 280.8,83.4 318.9,85.8 357.0,92.2 395.1,95.9 433.2,100.3 471.4,103.5 509.5,103.9 547.6,106.7 585.8,108.7 623.9,110.3 662.0,111.5" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="52.0,105.9 90.1,102.7 128.2,96.7 166.4,84.6 204.5,85.4 242.6,89.8 280.8,95.9 318.9,100.3 357.0,103.1 395.1,103.5 433.2,105.5 471.4,107.5 509.5,110.7 547.6,111.9 585.8,107.9 623.9,107.5 662.0,109.9" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         
-        <line x1="662.0" y1="20" x2="662.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="662.0" cy="111.5" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="662.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
-        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/30</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text>
+        <line x1="662.0" y1="20" x2="662.0" y2="155" stroke="#8A9EB2" stroke-opacity="0.35" stroke-width="1"/><circle cx="662.0" cy="109.9" r="3.8" fill="#2DD4BF" stroke="#081119" stroke-width="1.5"/><text x="662.0" y="15" text-anchor="middle" fill="#8A9EB2" font-family="monospace" font-size="10">NOW</text>
+        <text x="52.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">12/31</text><text x="357.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text><text x="662.0" y="177" text-anchor="middle" fill="#7F95AA" font-family="monospace" font-size="10.5">01/01</text>
       </svg>
     </div>
     <div class="chart-legend">
@@ -963,7 +1012,7 @@ footer {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">First Light – 2:00p</td><td class="td-mono">1,450 CFS</td><td>71% Rain</td><td><span class="pill">71 GOOD</span></td></tr>
+                        <tr><td class="td-day">Fri 1/1 · Today</td><td class="td-mono">Daylight Ended · Check Tmrw</td><td class="td-mono">1,490 CFS</td><td>23% Cloudy</td><td><span class="pill">95 PRIME</span></td></tr><tr><td class="td-day">Sat 1/2</td><td class="td-mono">Watch Live Gauge</td><td class="td-mono">Live Gauge Only</td><td>23% Cloudy</td><td><span class="pill pill-amber">LIVE GAUGE ONLY</span></td></tr><tr class="outlook-gate-row"><td colspan="5"><div class="outlook-gate-box"><div class="outlook-gate-copy"><strong>Days 3&ndash;7 (Sun–Thu) + Free Prime-Window Push Alerts</strong><span>Open the free CoastHook iOS &amp; Android app for the full 7-day forecast and automatic prime-window alerts.</span></div><a class="outlook-gate-btn" data-store-cta="smart" data-campaign="web_rivers_bogachiel-forks_7d_gate" href="/download/?ct=web_rivers_bogachiel-forks_7d_gate">Unlock 7-Day in App &rarr;</a></div></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -976,7 +1025,7 @@ footer {
                   <div class="panel-head"><h2>Gage &amp; Watershed Benchmarks</h2></div>
                   <ul class="kv-list">
                     <li><span class="kv-k">USGS Gage Reference</span><span class="kv-v mono">USGS 12042800</span></li>
-                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">11.7 ft (1,450 CFS)</span></li>
+                    <li><span class="kv-k">Current Stage</span><span class="kv-v mono">11.74 ft (1,490 CFS)</span></li>
                     <li><span class="kv-k">Green Water Band</span><span class="kv-v mono">800–3.2k CFS</span></li>
                     <li><span class="kv-k">High / Muddy Threshold</span><span class="kv-v mono">4,500 CFS</span></li>
                     <li><span class="kv-k">WDFW River Code</span><span class="kv-v mono">398</span></li>
@@ -1008,7 +1057,7 @@ footer {
 
             <section class="panel">
               <div class="panel-head"><h2>Common Questions for Bogachiel River</h2></div>
-              <div class="qa-item"><h3>What CFS flow fishes best on the Bogachiel River?</h3><p>On the Bogachiel River at Forks (USGS 12042800), bank and drift-boat anglers typically look for flows inside 800–3.2k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 4,500 CFS.</p></div><div class="qa-item"><h3>Is the Bogachiel River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 1,450 CFS at 11.7 ft (-26% Drop, DROPPING · PRIME). Dropping on green recession inside 800–3.2k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Bogachiel River?</h3><p>Public launches and walk-ins include Vannausdle, Thomas, Rearing Pond, Wilson. Check WDFW OP Rules · Selective gear &amp; barbless</p></div>
+              <div class="qa-item"><h3>What CFS flow fishes best on the Bogachiel River?</h3><p>On the Bogachiel River at Forks (USGS 12042800), bank and drift-boat anglers typically look for flows inside 800–3.2k CFS, especially on a dropping green recession after rain. Clarity usually degrades above 4,500 CFS.</p></div><div class="qa-item"><h3>Is the Bogachiel River dropping or rising today?</h3><p>Latest 15-minute USGS reading is 1,490 CFS at 11.74 ft (-11% Drop, DROPPING · PRIME). Dropping on green recession inside 800–3.2k CFS.</p></div><div class="qa-item"><h3>Where are the public WDFW access points on the Bogachiel River?</h3><p>Public launches and walk-ins include Vannausdle, Thomas, Rearing Pond, Wilson. Check WDFW OP Rules · Selective gear &amp; barbless</p></div>
             </section>
 
             <section class="panel">
@@ -1016,7 +1065,7 @@ footer {
                 <h2>Closest Washington Steelhead &amp; Salmon Rivers</h2>
                 <span class="panel-note">Sorted by straight-line distance</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">4.8 mi</span></div><div class="near-sub">1,780 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">7.8 mi</span></div><div class="near-sub">3,100 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">49.2 mi</span></div><div class="near-sub">2,090 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">73.7 mi</span></div><div class="near-sub">2,410 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">100.6 mi</span></div><div class="near-sub">10,800 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">107.1 mi</span></div><div class="near-sub">7,680 CFS · DROPPING · PRIME</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/rivers/calawah-forks/"><div class="near-top"><span class="near-name">Calawah River</span><span class="near-dist">4.8 mi</span></div><div class="near-sub">1,730 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/hoh-hwy101/"><div class="near-top"><span class="near-name">Hoh River</span><span class="near-dist">7.8 mi</span></div><div class="near-sub">3,040 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/humptulips-hwy101/"><div class="near-top"><span class="near-name">Humptulips River</span><span class="near-dist">49.2 mi</span></div><div class="near-sub">1,920 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/satsop-satsop/"><div class="near-top"><span class="near-name">Satsop River</span><span class="near-dist">73.7 mi</span></div><div class="near-sub">2,280 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/skagit-mtvernon/"><div class="near-top"><span class="near-name">Skagit River</span><span class="near-dist">100.6 mi</span></div><div class="near-sub">10,600 CFS · DROPPING · PRIME</div></a><a class="near-card" href="/rivers/snohomish-monroe/"><div class="near-top"><span class="near-name">Snohomish River</span><span class="near-dist">107.1 mi</span></div><div class="near-sub">7,380 CFS · DROPPING · PRIME</div></a></div>
             </section>
             
             <section class="panel">
@@ -1024,26 +1073,37 @@ footer {
                 <h2>Nearby Boat Ramps &amp; Squid Piers</h2>
                 <span class="panel-note">Plan backup water nearby</span>
               </div>
-              <div class="nearby-grid"><a class="near-card" href="/ramps/sekiu-masons/"><div class="near-top"><span class="near-name">Sekiu Mason&#x27;s</span><span class="near-dist">27.9 mi</span></div><div class="near-sub">Boat Ramp · 84 CALM LAUNCH</div></a><a class="near-card" href="/ramps/neah-bay-marina/"><div class="near-top"><span class="near-name">Neah Bay Marina</span><span class="near-dist">34.8 mi</span></div><div class="near-sub">Boat Ramp · 75 CALM LAUNCH</div></a><a class="near-card" href="/ramps/port-angeles-boat-haven/"><div class="near-top"><span class="near-name">Port Angeles Haven</span><span class="near-dist">44.8 mi</span></div><div class="near-sub">Boat Ramp · 98 GLASS LAUNCH</div></a></div>
+              <div class="nearby-grid"><a class="near-card" href="/ramps/sekiu-masons/"><div class="near-top"><span class="near-name">Sekiu Mason&#x27;s</span><span class="near-dist">27.9 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/neah-bay-marina/"><div class="near-top"><span class="near-name">Neah Bay Marina</span><span class="near-dist">34.8 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a><a class="near-card" href="/ramps/port-angeles-boat-haven/"><div class="near-top"><span class="near-name">Port Angeles Haven</span><span class="near-dist">44.8 mi</span></div><div class="near-sub">Boat Ramp · 96 GLASS LAUNCH</div></a></div>
             </section>
             
             
     <script>
     (function() {
-      var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=rivers";
+      var api = "https://weather-gemini-backend-j4akgfjmya-uc.a.run.app/planner/7day?fishery=steelhead";
+      function pillClass(txt, tier) {
+        var b = String(txt || "").toUpperCase();
+        var t = String(tier || "").toUpperCase();
+        if (/USCG|BAR|SWELL|HEAVY|DANGEROUS|HAZARD|BLOWN|ROUGH|STEEP|CLOSED|AVOID|POOR|SKIP|MUDDY/.test(b)) return "pill pill-red";
+        if (/CLOSES|LIVE GAUGE|CAUTION|ADVISORY|FAIR|CHOP|EXPOSED|WIND|HIGH|RISING|LOW|SLOW|WAIT/.test(b)) return "pill pill-amber";
+        if (t === "SKIP" || t === "DANGEROUS" || t === "AVOID" || t === "BLOWN_OUT") return "pill pill-red";
+        if (t === "FAIR" || t === "CAUTION" || t === "MARGINAL") return "pill pill-amber";
+        return "pill";
+      }
       fetch(api, { mode: "cors" }).then(function(r) {
         return r.ok ? r.json() : null;
       }).then(function(data) {
-        if (!data || !data.days || !data.days[0] || !data.days[0].spots) return;
-        var s = data.days[0].spots.find(function(x) { return x.id === "bogachiel-forks"; });
+        if (!data || !data.days || !data.days[0]) return;
+        var allSpots = (data.days[0].spots || []).concat(data.days[0].observedOnlySpots || []);
+        var s = allSpots.find(function(x) { return (x.id || x.spotId) === "bogachiel-forks"; });
         if (!s) return;
         var set = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+        var setStatus = function(v, tier) { var el = document.getElementById("live-status"); if (el && v) { el.textContent = v; el.className = pillClass(v, tier); } };
         
         var cfsVal = s.currentObservedCfs ? Math.round(s.currentObservedCfs).toLocaleString() + " CFS" : "";
         set("live-window", cfsVal);
-        set("live-wind", s.trendLabel || s.windKtDisplay || s.windDisplay);
-        set("live-status", s.ratingBadge || s.windowSubLabel);
-        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today\)/i, "");
+        set("live-wind", s.trendLabel || "");
+        setStatus(s.ratingBadge || s.windowSubLabel, s.ratingTier);
+        var dLbl = (data.days[0].fullLabel || "Today").replace(/\s*\(Today(?:\s+Live)?\)/i, "");
         set("live-updated", "Live NOAA/USGS sync · " + dLbl);
       }).catch(function() {});
     })();
